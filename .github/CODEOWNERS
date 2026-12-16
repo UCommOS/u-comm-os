@@ -1,0 +1,34 @@
+# Code owners (docs/06-repository.md, GOVERNANCE.md section 5).
+#
+# Only handles verified on GitHub are listed. While the organisation has one
+# member this file is informative: it documents ownership and becomes a required
+# review as soon as a second owner exists (story S02.02.03).
+
+# CI, agent workflow, merge and release policy
+/.github/                @desmondc9
+
+# Operational definitions: CI dependencies, rulesets, repository settings
+/docs/operations/        @desmondc9
+
+# Repository tooling: the backlog importer and the CI scripts
+/scripts/                @desmondc9
+
+# Policy documents and the agent entry point
+/AGENTS.md               @desmondc9
+/CONTRIBUTING.md         @desmondc9
+/GOVERNANCE.md           @desmondc9
+/SECURITY.md             @desmondc9
+/AI_POLICY.md            @desmondc9
+/CLEAN_ROOM.md           @desmondc9
+/LICENSING.md            @desmondc9
+/THIRD_PARTY_NOTICES.md  @desmondc9
+
+# Licences and dependencies
+/LICENSE-MIT             @desmondc9
+/LICENSE-APACHE          @desmondc9
+/LICENSES/               @desmondc9
+/REUSE.toml              @desmondc9
+/deny.toml               @desmondc9
+/Cargo.toml              @desmondc9
+/Cargo.lock              @desmondc9
+/rust-toolchain.toml     @desmondc9

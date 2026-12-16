@@ -1,0 +1,44 @@
+# REUSE 3.x bulk annotations (https://reuse.software/spec/).
+# Copyright and licence for groups of files; a file that matches no group
+# carries its own SPDX-License-Identifier line. Policy: LICENSING.md.
+version = 1
+
+# Original source code, scripts, workflows and package configuration:
+# MIT OR Apache-2.0.
+[[annotations]]
+path = [
+    "crates/**",
+    "scripts/**",
+    ".github/**",
+    "Cargo.toml",
+    "deny.toml",
+    "rust-toolchain.toml",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 UCommOS contributors <https://github.com/UCommOS>"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+# Trivial repository configuration and the lock file carry no copyrightable
+# content: CC0-1.0.
+[[annotations]]
+path = [
+    ".gitignore",
+    ".gitattributes",
+    ".editorconfig",
+    "Cargo.lock",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 UCommOS contributors <https://github.com/UCommOS>"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Documentation: the top-level pages, the imported planning pack and the task
+# plans (AGENTS.md is the entry point of the documentation). CC-BY-4.0.
+[[annotations]]
+path = [
+    "docs/**",
+    "plans/**",
+    "*.md",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 UCommOS contributors <https://github.com/UCommOS>"
+SPDX-License-Identifier = "CC-BY-4.0"

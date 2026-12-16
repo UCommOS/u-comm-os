@@ -9,12 +9,22 @@
 
 ## Order of work (tests first)
 
-- [ ] T1 Add the test files of `spec.md` §12.1 one module at a time; watch each fail, then implement the module.
-- [ ] T2 `model` + `render` + `reconcile` with their tests.
-- [ ] T3 `gh` (runner, pagination, retries, pacer) with a fake `gh` executable in the tests — no network in unit tests.
-- [ ] T4 `sync` and `verify` against the fake runner; `cli` with the plan-hash gate.
-- [ ] T5 Run the whole suite: `cd scripts/github && python3 -m unittest discover -s tests -v` → all green.
-- [ ] T6 `validate` on the real seed (must reproduce the inspection result) and `plan --out plan.json --report report.md`.
+- [x] T1 Add the test files of `spec.md` §12.1 one module at a time; watch each fail, then implement the module.
+      Done 2026-12-16: each module was written test-first; the first run failed with `ModuleNotFoundError`,
+      the Rust-free stubs then failed on assertions.
+- [x] T2 `model` + `render` + `reconcile` with their tests.
+- [x] T3 `gh` (runner, pagination, retries, pacer) with a fake `gh` executable in the tests — no network in unit tests.
+      `tests/fakegh.py` is a stand-in for the `gh` binary (modes selected by environment variables, every
+      invocation logged) and holds an in-memory GitHub (`FakeClient`) for the sync tests.
+- [x] T4 `sync` and `verify` against the fake runner; `cli` with the plan-hash gate.
+- [x] T5 Run the whole suite: `cd scripts/github && python3 -m unittest discover -s tests -v` → all green.
+      98 tests, 2.7 s, no network (73 before the independent review).
+- [x] T6 `validate` on the real seed (must reproduce the inspection result) and `plan --out plan.json --report report.md`.
+      `validate`: 34 waves == computed, epics=16 features=32 stories=70, parent_links=102, dependency_edges=117,
+      areas=16, research=12, optional=1, stories per milestone M0:6 M1:23 M2:13 M3:9 M4:9 M5:7 M6:3, no warnings,
+      no errors — identical to `inspection-record.md` §3. `plan` against the live (empty) repository:
+      7 milestones, 26 labels, 118 creates, 0 updates, 102 sub-issue links, 117 blocked-by links,
+      0 ambiguous / review / conflicts / orphans.
 - [ ] **Checkpoint B.** Owner reviews the tool diff and the dry-run report and records the plan hash.
 - [ ] T7 `apply --plan plan.json --approved-plan-sha <hash> --only issues` in the background; monitor the journal.
 - [ ] T8 While T7 runs: Phases 3–5. When T7 ends: `verify --out verify-issues.json`; second `apply` → 0 writes.
@@ -22,6 +32,40 @@
       Views: create through the API if supported; otherwise write `docs/backlog/github-project-views.md`
       with exact filter/group/sort specifications for the eleven views.
 - [ ] T10 Commit `docs/backlog/issue-map.json`, the tool and tests; attach `verify` output to the `S00.02.02` issue.
+
+## Decisions taken while implementing (2026-12-16)
+
+| Topic | Decision | Why |
+|---|---|---|
+| Numbers in bodies | Dependencies, parent epic and feature are linked with real issue numbers; stories are created in the seed's declared wave order, so every blocker exists before a body links to it | spec §4.6 "dependencies with real issue numbers" |
+| Children in epic and feature bodies | Listed as `` `ID — Title` `` without links | parents are created before their children; navigation uses native sub-issues; linking children would change every parent body on the next run and break idempotency |
+| What the plan hash covers | the whole plan document including the snapshot time; bodies are rendered at apply time from the seed the plan was built from (seed sha256 bound as well) | issue numbers are unknown at plan time |
+| Lost answers | creates are sent once; the outcome is resolved from live state (adopt, refuse on duplicates, repeat only when nothing was created) | independent review finding B1: GitHub does not deduplicate titles or markers |
+| Precondition of updates | `apply` rebuilds the plan from its own snapshot and refuses when live state changed since the approval | independent review finding B2: a hand edit between plan and apply must never be overwritten |
+| Label count | 26, not the 27 estimated in spec §9 | no story carries `risk:R0`; the importer creates only the labels the seed uses |
+| Issue types | `type:*` labels | the organisation has only `Task`, `Bug`, `Feature`; creating `Epic`/`Story` is an organisation-level change for the owner |
+
+Total planned writes for the issue part: **370** = 7 + 26 + 118 + 102 + 117 (spec §9 estimated 371).
+
+## Independent review before the import (2026-12-16)
+
+A separate read-only agent session reviewed `scripts/github/` against spec §4.6, §9, §12.1 and the verified
+API facts before any write. Findings and their resolution (commit `b51c6b0`):
+
+| Finding | Severity | Resolution |
+|---|---|---|
+| Creates were retried blindly on a lost answer, which could duplicate an issue or milestone | blocking (M0 import) | creates are sent once; outcome resolved from live state; duplicates refuse the run; links and labels with a lost answer are re-read |
+| `apply` executed approved updates without re-checking what the plan relied on | blocking (later re-imports) | `apply` rebuilds the plan from its own snapshot and refuses on any change |
+| Oversized bodies/titles failed only inside `apply` | should-fix | checked in `plan`; limit measured with the widest links |
+| An all-skipped run did not write the ID map | should-fix | map written after every run, with a real baseline hash |
+| No guard against two concurrent `apply` runs | should-fix | lock file next to the journal |
+| Server errors were mistaken for "no issue types" / "Project not applicable" | should-fix | only 403/404 and unreadable-Project errors fall back; others are API failures |
+| `validate` crashed on some malformed seeds | should-fix | reports errors instead; also checks area-label collisions, malformed gate ids, control text in prose, title length |
+| Test gaps (update branches, lost answers, reset header, truncation, issue types) | should-fix | 25 tests added; 98 in total |
+
+Not verifiable offline, to be confirmed by the import itself: whether GitHub returns bodies byte-exact (the
+comparisons ignore a trailing newline), and whether milestone titles are deduplicated server-side (the tool
+treats duplicate titles as an error either way).
 
 ## Module changes
 
