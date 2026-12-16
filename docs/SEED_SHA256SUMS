@@ -1,8 +1,9 @@
 # sha256 of the planning pack as it was imported unchanged on 2026-12-16 (commit 3a8abcb).
 # This is the provenance of that import, not an integrity check of the current tree:
-# documents may change afterwards through reviewed pull requests (MASTER_PLAN.md
-# and docs/adr/README.md have). The backlog seed is the part the importer reads; verify it with:
-#     rg " docs/backlog/" docs/SEED_SHA256SUMS | sha256sum -c -
+# documents may change afterwards through reviewed pull requests. Three have so far:
+# MASTER_PLAN.md, docs/adr/README.md and docs/backlog/README.md. The files the importer
+# reads are backlog.json and the epic files; check them with:
+#     rg '  docs/backlog/(E[0-9]+\.md|backlog\.json)$' docs/SEED_SHA256SUMS | sha256sum -c -
 b25d568bece722cc506976f0489b549bc9ce1fe6dc7f89aa4574f2a5deeb4a4e  AGENTS.md
 701cf373564819e5ba3d478f903e104dcdc4b08c6ca510b40c8c72ff4f1547c2  MASTER_PLAN.md
 119a512d15a197e8af959e4bae6edc3c1455b1667e87ad90107147ad0f396292  docs/01-architecture.md
