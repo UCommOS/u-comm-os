@@ -29,7 +29,7 @@ def run(backlog, snapshot, *, id_map=None, project=None, type_mode="labels") -> 
     by_marker = snapshot.by_marker()
     numbers = snapshot.number_by_id()
     marked = [issue for issue in snapshot.issues if render.marker_id(issue["body"])]
-    parent_links_ok = dependencies_ok = 0
+    parent_links_ok = dependencies_ok = dependency_links_ok = 0
 
     for record in model.creation_order(backlog):
         rid = record["id"]
@@ -66,6 +66,8 @@ def run(backlog, snapshot, *, id_map=None, project=None, type_mode="labels") -> 
             elif numbers[dep] not in actual:
                 complete = False
                 problem("missing-dependency", rid, f"{dep} (#{numbers[dep]})")
+            else:
+                dependency_links_ok += 1
         unexpected = sorted(actual - {numbers[dep] for dep in dependencies if dep in numbers})
         for number in unexpected:
             complete = False
@@ -104,7 +106,8 @@ def run(backlog, snapshot, *, id_map=None, project=None, type_mode="labels") -> 
 
     return _report(backlog, snapshot, problems, section, {
         "parent_links_ok": parent_links_ok,
-        "dependencies_ok": dependencies_ok,
+        "dependencies_ok": dependencies_ok,            # stories whose dependencies are all linked
+        "dependency_links_ok": dependency_links_ok,    # individual blocked-by links verified
     })
 
 

@@ -168,6 +168,20 @@ class TestReconcile(unittest.TestCase):
         self.assertEqual(plan.operations, [])
         self.assertFalse(plan.has_blocking_findings)
 
+    def test_oversized_records_are_rejected_before_planning(self):
+        seed = seedfactory.clone(self.seed)
+        seed["stories"][0]["scope"] = "x" * 70000
+        with self.assertRaises(ValueError):
+            reconcile.build_plan(model.from_doc(seed, sha256="0" * 64), snap())
+        [problem] = reconcile.oversized(model.from_doc(seed, sha256="0" * 64))
+        self.assertTrue(problem.startswith("S00.01.01: the body has about 7"), problem)
+        self.assertTrue(problem.endswith("characters, the limit is 60000"), problem)
+        seed = seedfactory.clone(self.seed)
+        seed["stories"][0]["title"] = "t" * 250
+        with self.assertRaisesRegex(ValueError, "too long"):
+            reconcile.build_plan(model.from_doc(seed, sha256="0" * 64), snap())
+        self.assertEqual(reconcile.oversized(self.backlog), [])
+
     def test_snapshot_indexes(self):
         snapshot, _ = seedfactory.populated(self.seed, self.backlog)
         self.assertEqual(snapshot.number_by_id()["S01.01.01"], 7)

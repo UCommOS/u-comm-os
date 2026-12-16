@@ -30,6 +30,15 @@ def _respond(status, reason, headers, body):
     sys.stdout.flush()
 
 
+def _rate_headers():
+    headers = dict(RATE_HEADERS)
+    if "FAKE_GH_REMAINING" in os.environ:
+        headers["X-Ratelimit-Remaining"] = os.environ["FAKE_GH_REMAINING"]
+    if "FAKE_GH_RESET" in os.environ:
+        headers["X-Ratelimit-Reset"] = os.environ["FAKE_GH_RESET"]
+    return headers
+
+
 def _counter(path):
     value = 0
     if os.path.exists(path):
@@ -70,7 +79,7 @@ def main(argv=None):
         return 1
     if mode == "rate_limit_once" and seen == 0:
         retry_after = os.environ.get("FAKE_GH_RETRY_AFTER", "120")
-        headers = dict(RATE_HEADERS, **{"Retry-After": retry_after, "X-Ratelimit-Remaining": "0"})
+        headers = dict(_rate_headers(), **{"Retry-After": retry_after, "X-Ratelimit-Remaining": "0"})
         _respond(403, "Forbidden", headers, '{"message":"You have exceeded a secondary rate limit."}')
         sys.stderr.write("gh: You have exceeded a secondary rate limit. (HTTP 403)\n")
         return 1
@@ -80,7 +89,7 @@ def main(argv=None):
     if mode == "pages":
         return _pages(endpoint)
     if method == "GET":
-        _respond(200, "OK", RATE_HEADERS, os.environ.get("FAKE_GH_BODY", "{}"))
+        _respond(200, "OK", _rate_headers(), os.environ.get("FAKE_GH_BODY", "{}"))
     else:
         payload = json.loads(stdin) if stdin else {}
         created = {"echo": payload, "number": 1, "id": 500001, "name": payload.get("name"),
@@ -97,7 +106,10 @@ def _pages(endpoint):
     total = int(os.environ.get("FAKE_GH_TOTAL", "250"))
     start = (page - 1) * size
     items = [{"n": n} for n in range(start, min(start + size, total))]
-    headers = dict(RATE_HEADERS)
+    if "milestones" in endpoint and os.environ.get("FAKE_GH_MILESTONES"):
+        _respond(200, "OK", _rate_headers(), os.environ["FAKE_GH_MILESTONES"])
+        return 0
+    headers = _rate_headers()
     if start + size < total:
         base = endpoint.split("?")[0]
         headers["Link"] = f'<https://api.github.com/{base}?per_page={size}&page={page + 1}>; rel="next"'
@@ -139,59 +151,101 @@ def _graphql(stdin):
             }
         }
     }
-    _respond(200, "OK", RATE_HEADERS, json.dumps(body))
+    if os.environ.get("FAKE_GH_TRUNCATE"):
+        for node in nodes:
+            node["blockedBy"] = {"totalCount": 5, "nodes": []}
+    _respond(200, "OK", _rate_headers(), json.dumps(body))
     return 0
 
 
 class FakeClient:
     """In-memory GitHub with the write surface of ``ucomm_backlog.gh.GhClient``."""
 
-    def __init__(self, repository="example/org-repo", *, fail_at=None):
+    def __init__(
+        self, repository="example/org-repo", *, fail_at=None, lose_response_at=(), reject_at=(),
+        vanish_at=(), reject_before_at=(),
+    ):
         from ucomm_backlog import reconcile
+        from ucomm_backlog.gh import GhError
 
+        self._gh_error = GhError
         self._snapshot_type = reconcile.Snapshot
         self.repository = repository
-        self.milestones = {}
+        self.milestones = []  # GitHub does not deduplicate milestone titles
         self.labels = set()
         self.issues = {}
         self.next_number = 1
         self.calls = []
-        self.fail_at = fail_at
         self.writes = 0
+        # Faults, by ordinal number of the write call:
+        self.fail_at = fail_at  # the call fails before anything is applied
+        self.lose_response_at = set(lose_response_at)  # applied, then the answer is lost
+        self.reject_at = set(reject_at)  # applied, then GitHub answers 422
+        self.vanish_at = set(vanish_at)  # never reaches GitHub; the answer is lost
+        self.reject_before_at = set(reject_before_at)  # GitHub answers 422 and applies nothing
+        self.item_numbers = None  # set() enables project_item_numbers()
 
     def snapshot(self, max_pages=50):
-        issues = []
-        for number in sorted(self.issues):
-            issue = dict(self.issues[number])
-            issues.append(issue)
+        issues = [dict(self.issues[number]) for number in sorted(self.issues)]
         return self._snapshot_type(
             repository=self.repository,
             taken_at="2026-12-16T00:00:00Z",
             issues=issues,
             labels=sorted(self.labels),
-            milestones={title: m["number"] for title, m in self.milestones.items()},
+            milestones={m["title"]: m["number"] for m in self.milestones},
         )
+
+    def milestone_titles(self):
+        return [m["title"] for m in self.milestones]
+
+    def list_labels(self):
+        return sorted(self.labels)
+
+    def project_item_numbers(self, number):
+        if self.item_numbers is None:
+            raise self._gh_error("project #1: INSUFFICIENT_SCOPES")
+        return set(self.item_numbers)
 
     def _write(self, name, *args, **kwargs):
         self.calls.append((name, args, kwargs))
         self.writes += 1
         if self.fail_at == self.writes:
             raise RuntimeError("simulated API failure")
+        return self.writes
+
+    def _before(self, number):
+        """Faults that occur before GitHub applies the write."""
+        if number in self.vanish_at:
+            raise self._gh_error("simulated: the request vanished and the answer was lost", outcome_unknown=True)
+        if number in self.reject_before_at:
+            raise self._gh_error("simulated: HTTP 422: Validation failed, nothing applied", status=422)
+
+    def _after(self, number):
+        """Faults that occur after GitHub applied the write."""
+        if number in self.lose_response_at:
+            raise self._gh_error("simulated: the answer was lost", outcome_unknown=True)
+        if number in self.reject_at:
+            raise self._gh_error("simulated: HTTP 422: Validation failed", status=422)
 
     def create_milestone(self, title, description):
-        self._write("create_milestone", title, description)
+        number_ = self._write("create_milestone", title, description)
+        self._before(number_)
         number = len(self.milestones) + 1
-        self.milestones[title] = {"number": number, "id": 500 + number, "title": title, "description": description}
+        self.milestones.append({"number": number, "id": 500 + number, "title": title, "description": description})
+        self._after(number_)
         return {"number": number, "id": 500 + number}
 
     def create_label(self, name, color, description):
-        self._write("create_label", name, color, description)
+        number = self._write("create_label", name, color, description)
+        self._before(number)
         self.labels.add(name)
+        self._after(number)
         return {"name": name}
 
     def create_issue(self, title, body, labels, milestone_title=None, type_name=None):
-        self._write("create_issue", title, body, labels, milestone_title, type_name)
-        if milestone_title is not None and milestone_title not in self.milestones:
+        number_ = self._write("create_issue", title, body, labels, milestone_title, type_name)
+        self._before(number_)
+        if milestone_title is not None and milestone_title not in {m["title"] for m in self.milestones}:
             raise RuntimeError("unknown milestone")
         number = self.next_number
         self.next_number += 1
@@ -207,23 +261,29 @@ class FakeClient:
             "blocked_by": [],
             "state": "OPEN",
         }
+        self._after(number_)
         return {"number": number, "id": 1000 + number, "html_url": self.issues[number]["url"]}
 
     def add_sub_issue(self, parent_number, child_database_id):
-        self._write("add_sub_issue", parent_number, child_database_id)
+        number = self._write("add_sub_issue", parent_number, child_database_id)
+        self._before(number)
         for issue in self.issues.values():
             if issue["id"] == child_database_id:
                 issue["parent"] = parent_number
+                self._after(number)
                 return
         raise RuntimeError("unknown child")
 
     def add_blocked_by(self, issue_number, blocker_database_id):
-        self._write("add_blocked_by", issue_number, blocker_database_id)
+        number = self._write("add_blocked_by", issue_number, blocker_database_id)
+        self._before(number)
         blocker = next(n for n, issue in self.issues.items() if issue["id"] == blocker_database_id)
         self.issues[issue_number]["blocked_by"].append(blocker)
+        self._after(number)
 
     def update_issue(self, number, title=None, body=None, labels=None, milestone_title=None):
-        self._write("update_issue", number, title, body, labels, milestone_title)
+        write = self._write("update_issue", number, title, body, labels, milestone_title)
+        self._before(write)
         issue = self.issues[number]
         if title is not None:
             issue["title"] = title
@@ -233,6 +293,7 @@ class FakeClient:
             issue["labels"] = list(labels)
         if milestone_title is not None:
             issue["milestone"] = milestone_title
+        self._after(write)
 
 
 if __name__ == "__main__":

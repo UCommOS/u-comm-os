@@ -55,13 +55,19 @@ query($owner: String!, $name: String!, $endCursor: String) {
 
 
 class GhError(Exception):
-    """A ``gh api`` call failed and must not be retried blindly."""
+    """A ``gh api`` call failed and must not be retried blindly.
 
-    def __init__(self, message, *, status=None, endpoint=None, stderr=None):
+    ``outcome_unknown`` is true when the request may have been processed before
+    the answer was lost (timeout, connection dropped, 5xx): a create must then be
+    resolved from live state, never simply repeated.
+    """
+
+    def __init__(self, message, *, status=None, endpoint=None, stderr=None, outcome_unknown=False):
         super().__init__(message)
         self.status = status
         self.endpoint = endpoint
         self.stderr = stderr or ""
+        self.outcome_unknown = outcome_unknown
 
 
 class GhRetryExhausted(GhError):
@@ -272,19 +278,24 @@ class GhRunner:
         return command, method, endpoint, input_source
 
     # ---- execution ------------------------------------------------------------
-    def run(self, args, *, input_text=None) -> GhResponse:
+    def run(self, args, *, input_text=None, idempotent=True) -> GhResponse:
+        """One call. ``idempotent=False`` (creates) disables automatic retries:
+        a lost answer is then raised with ``outcome_unknown`` so the caller can
+        resolve it from live state instead of risking a duplicate."""
         command, method, endpoint, input_source = self._command(args)
         if input_text is not None and input_source != "-":
             raise ValueError("input_text requires `--input -`")
         payload = input_text.encode("utf-8") if input_text is not None else None
         env = {**os.environ, **self.env} if self.env else None
-        for attempt in range(1, self.max_attempts + 1):
-            retryable = True
+        attempts = self.max_attempts if idempotent else 1
+        for attempt in range(1, attempts + 1):
+            retryable, unknown = True, False
             headers, stderr = {}, ""
             try:
                 proc = subprocess.run(command, input=payload, capture_output=True, timeout=self.timeout, env=env, shell=False)
             except subprocess.TimeoutExpired:
                 failure, status, body = f"no response within {self.timeout:g} s", None, ""
+                unknown = True  # the request was sent; only the answer is missing
             except OSError as exc:
                 raise GhError(f"cannot start {command[0]!r}: {exc}", endpoint=endpoint) from exc
             else:
@@ -300,11 +311,17 @@ class GhRunner:
                 failure = f"HTTP {status}: {(stderr.strip() or body[:200]).strip()}" if status is not None else f"gh failed: {stderr.strip()[:200]}"
                 if status is None:
                     retryable = bool(NETWORK_ERROR.search(stderr))  # unknown local failures are not hammered
+                    unknown = retryable  # a dropped connection may follow a processed request
                 elif status not in TRANSIENT_STATUS and not (status == 403 and RATE_LIMITED.search(stderr + body)):
                     retryable = False  # a definite answer (404, 422, ...): retrying cannot help
-            if not retryable or attempt == self.max_attempts:
+                else:
+                    unknown = status >= 500  # a server or proxy error says nothing about the write
+            if not retryable or attempt == attempts:
                 error_class = GhRetryExhausted if retryable else GhError
-                raise error_class(f"{method} {endpoint}: {failure}", status=status, endpoint=endpoint, stderr=stderr.strip())
+                raise error_class(
+                    f"{method} {endpoint}: {failure}", status=status, endpoint=endpoint, stderr=stderr.strip(),
+                    outcome_unknown=unknown,
+                )
             self._sleeper(self._delay(headers, attempt, stderr + body))
 
     def _delay(self, headers, attempt, text) -> float:
@@ -355,21 +372,22 @@ class GhClient:
         self.repository = validate_repo(repository)
         self.labels = []
         self.milestones = {}
+        self._milestones_raw = []
 
     @property
     def _base(self) -> str:
         owner, name = self.repository.split("/")
         return f"repos/{owner}/{name}"
 
-    def _call(self, method, endpoint, payload=None):
+    def _call(self, method, endpoint, payload=None, idempotent=True):
         args = ["--method", method]
         if payload is not None:
             args += ["--input", "-"]
         args.append(endpoint)
-        return self.runner.run(args, input_text=json.dumps(payload) if payload is not None else None).data
+        return self.runner.run(args, input_text=json.dumps(payload) if payload is not None else None, idempotent=idempotent).data
 
-    def _json(self, method, endpoint, payload=None):
-        data = self._call(method, endpoint, payload)
+    def _json(self, method, endpoint, payload=None, idempotent=True):
+        data = self._call(method, endpoint, payload, idempotent=idempotent)
         if not isinstance(data, dict):
             raise GhError(f"{method} {endpoint}: expected a JSON object", endpoint=endpoint)
         return data
@@ -380,8 +398,10 @@ class GhClient:
         owner = self.repository.split("/")[0]
         try:
             data = self.runner.run([f"orgs/{owner}/issue-types"]).data
-        except GhError:
-            return []
+        except GhError as exc:
+            if exc.status in (403, 404):  # a user account, or no right to list: labels are the fallback
+                return []
+            raise
         if not isinstance(data, list):
             return []
         return sorted(item["name"] for item in data if item.get("is_enabled", True))
@@ -424,14 +444,24 @@ class GhClient:
         self.labels = [label["name"] for label in self.runner.paginate(f"{self._base}/labels")]
         return self.labels
 
-    def list_milestones(self) -> dict:
-        milestones = self.runner.paginate(f"{self._base}/milestones?state=all")
-        self.milestones = {milestone["title"]: milestone["number"] for milestone in milestones}
-        return self.milestones
+    def list_milestones(self) -> list:
+        """The raw milestone list; ``self.milestones`` maps title → number."""
+        self._milestones_raw = self.runner.paginate(f"{self._base}/milestones?state=all")
+        self.milestones = {milestone["title"]: milestone["number"] for milestone in self._milestones_raw}
+        return self._milestones_raw
+
+    def milestone_titles(self) -> list:
+        """Milestone titles, duplicates included (GitHub does not deduplicate them)."""
+        return [milestone["title"] for milestone in self.list_milestones()]
 
     def snapshot(self, *, max_pages=50) -> Snapshot:
         labels = list(self.list_labels())
-        milestones = dict(self.list_milestones())
+        raw_milestones = self.list_milestones()
+        titles = [milestone["title"] for milestone in raw_milestones]
+        duplicates = sorted({title for title in titles if titles.count(title) > 1})
+        if duplicates:
+            raise GhError(f"{self.repository}: duplicate milestone titles {duplicates}", endpoint=f"{self._base}/milestones")
+        milestones = dict(self.milestones)
         owner, name = self.repository.split("/")
         issues = []
         cursor = None
@@ -442,6 +472,8 @@ class GhClient:
             repository = (data.get("data") or {}).get("repository")
             if repository is None:
                 raise GhError(f"{self.repository}: repository not found", endpoint="graphql")
+            if not repository.get("hasIssuesEnabled", True):
+                raise GhError(f"{self.repository}: issues are disabled", endpoint="graphql")
             page = repository["issues"]
             issues.extend(_issue_from_node(node) for node in page["nodes"])
             if not page["pageInfo"]["hasNextPage"]:
@@ -450,13 +482,17 @@ class GhClient:
         raise GhError("graphql: stopped after the issue page cap", endpoint="graphql")
 
     # ---- writes ---------------------------------------------------------------
+    # Creates are not retried by the runner (idempotent=False): GitHub does not
+    # deduplicate titles or markers, so a lost answer is resolved by sync.apply
+    # from live state before anything is repeated.
     def create_milestone(self, title, description) -> dict:
-        data = self._json("POST", f"{self._base}/milestones", {"title": title, "state": "open", "description": description})
+        data = self._json("POST", f"{self._base}/milestones", {"title": title, "state": "open", "description": description}, idempotent=False)
         self.milestones[title] = data["number"]
+        self._milestones_raw.append({"title": title, "number": data["number"]})
         return {"number": data["number"], "id": data["id"]}
 
     def create_label(self, name, color, description) -> dict:
-        data = self._json("POST", f"{self._base}/labels", {"name": name, "color": color, "description": description})
+        data = self._json("POST", f"{self._base}/labels", {"name": name, "color": color, "description": description}, idempotent=False)
         self.labels.append(data["name"])
         return {"name": data["name"]}
 
@@ -473,7 +509,7 @@ class GhClient:
             payload["milestone"] = self._milestone_number(milestone_title)
         if type_name:
             payload["type"] = type_name
-        data = self._json("POST", f"{self._base}/issues", payload)
+        data = self._json("POST", f"{self._base}/issues", payload, idempotent=False)
         return {"number": data["number"], "id": data["id"], "html_url": data["html_url"]}
 
     def add_sub_issue(self, parent_number, child_database_id) -> None:

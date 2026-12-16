@@ -7,11 +7,11 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
 from dataclasses import dataclass, field
 
 from . import model, render
 from .gh import Snapshot, validate_repo  # Snapshot is re-exported for callers
+from .model import area_slug
 
 SCHEMA_VERSION = 1
 TYPE_MODES = ("labels", "native")
@@ -43,8 +43,21 @@ def canonical_sha256(doc) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def area_slug(area) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", str(area).lower()).strip("-")
+def oversized(backlog) -> list:
+    """Records whose issue would exceed GitHub's limits. Bodies are measured with
+    every link at its widest (a six-digit issue number), so a limit that holds
+    here holds for the real issue."""
+    problems = []
+    widest = {record["id"]: 999999 for record in backlog.records()}
+    for record in backlog.records():
+        title = render.issue_title(record)
+        if len(title) > render.MAX_TITLE:
+            problems.append(f"{record['id']}: the title has {len(title)} characters, the limit is {render.MAX_TITLE}")
+        overhead = len(render.MANAGED_START) + len(render.MANAGED_END) + len(render.MARKER_TEMPLATE.format(id=record["id"])) + 8
+        size = len(render.render_managed(record, backlog, widest)) + overhead
+        if size > render.MAX_BODY:
+            problems.append(f"{record['id']}: the body has about {size} characters, the limit is {render.MAX_BODY}")
+    return problems
 
 
 def milestone_title(code) -> str:
@@ -161,6 +174,9 @@ def build_plan(backlog, snapshot, id_map=None, type_mode="labels") -> Plan:
     errors = model.validate(backlog)
     if errors:
         raise ValueError("the seed is invalid: " + "; ".join(errors[:3]))
+    too_large = oversized(backlog)
+    if too_large:
+        raise ValueError("the seed cannot be imported within GitHub's limits: " + "; ".join(too_large[:3]))
     validate_repo(backlog.repository)
     if snapshot.repository != backlog.repository:
         raise ValueError(f"the snapshot is of {snapshot.repository!r}, the seed names {backlog.repository!r}")

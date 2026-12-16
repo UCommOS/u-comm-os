@@ -1,4 +1,5 @@
 """End-to-end tests of the command line with an in-memory GitHub (no network)."""
+import fcntl
 import io
 import json
 import tempfile
@@ -154,6 +155,35 @@ class TestCli(unittest.TestCase):
         code, out, err = self.apply(sha)
         self.assertEqual(code, cli.EXIT_REFUSED)
         self.assertEqual(sum(1 for call in self.client.calls if call[0] == "create_label"), 0)
+
+    def test_verify_project_states(self):
+        self.plan()
+        self.apply(self.plan())
+        command = ("verify", "--backlog", str(self.seed), "--map", str(self.map), "--out", str(self.verify_file), "--project")
+        code, out, err = self.run_cli(*command)  # no project scope: reported, not fatal
+        self.assertEqual(code, cli.EXIT_OK, err)
+        self.assertIn("not-applicable", out)
+
+        def broken(number):
+            raise gh.GhError("HTTP 500: Server Error", status=500)
+
+        self.client.project_item_numbers = broken  # a transient failure never passes as "not applicable"
+        code, out, err = self.run_cli(*command)
+        self.assertEqual(code, cli.EXIT_API_FAILURE)
+
+        self.client.project_item_numbers = lambda number: {issue["number"] for issue in self.client.issues.values()}
+        code, out, err = self.run_cli(*command)
+        self.assertEqual(code, cli.EXIT_OK, err)
+        self.assertEqual(json.loads(self.verify_file.read_text(encoding="utf-8"))["project"]["items"], 9)
+
+    def test_concurrent_apply_is_refused(self):
+        sha = self.plan()
+        with open(self.dir / "apply.lock", "w") as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            code, out, err = self.apply(sha)
+        self.assertEqual(code, cli.EXIT_REFUSED)
+        self.assertIn("already running", err)
+        self.assertEqual(self.client.writes, 0)
 
     def test_apply_with_unknown_scope(self):
         self.plan()

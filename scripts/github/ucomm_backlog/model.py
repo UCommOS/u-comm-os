@@ -25,6 +25,15 @@ ID_PATTERNS = {
 ID_PATTERN_ANY = re.compile(r"^[EFS]\d{2}(\.\d{2}){0,2}$")
 REPOSITORY_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$")
 
+# Limits of an issue on GitHub; the importer enforces them before planning.
+MAX_TITLE = 256
+MAX_BODY = 60000
+# The importer's own control text. Seed prose must not contain it.
+MANAGED_START = "<!-- ucomm:managed-start -->"
+MANAGED_END = "<!-- ucomm:managed-end -->"
+MARKER_PREFIX = "<!-- ucomm-id:"
+CONTROL_TEXT = (MANAGED_START, MANAGED_END, MARKER_PREFIX)
+
 # Milestone names follow docs/05-roadmap.md.
 MILESTONE_TITLES = {
     "M0": "Foundation",
@@ -93,6 +102,9 @@ def from_doc(doc, *, source="seed", sha256="0" * 64) -> Backlog:
                 raise SeedError(f"{source}: {key}[{position}] must be an object")
     if not isinstance(doc["dependency_waves"], list) or not all(isinstance(wave, list) for wave in doc["dependency_waves"]):
         raise SeedError(f"{source}: dependency_waves must be an array of arrays")
+    for position, wave in enumerate(doc["dependency_waves"]):
+        if not all(isinstance(sid, str) for sid in wave):
+            raise SeedError(f"{source}: dependency_waves[{position}] must contain story ids (strings)")
     return Backlog(
         repository=doc["repository"],
         project_number=doc["project_number"],
@@ -245,11 +257,18 @@ def validate(backlog: Backlog) -> list:
                 fail(f"{rid}: priority {record.get('priority')!r} is not one of {', '.join(PRIORITIES)}")
             if record.get("milestone") not in MILESTONES:
                 fail(f"{rid}: milestone {record.get('milestone')!r} is not one of {', '.join(MILESTONES)}")
+            if len(f"[{rid}] {record['title']}") > MAX_TITLE:
+                fail(f"{rid}: title is too long for a GitHub issue (more than {MAX_TITLE} characters with the ID)")
+            if any(token in record["title"] for token in CONTROL_TEXT):
+                fail(f"{rid}: title contains the importer's control text ({', '.join(CONTROL_TEXT)})")
 
-    epic_ids = {epic.get("id") for epic in backlog.epics}
-    feature_ids = {feature.get("id") for feature in backlog.features}
-    story_ids = {story.get("id") for story in backlog.stories}
-    well_formed = {rid for rid in seen if ID_PATTERN_ANY.match(rid)}
+    # Only well-formed IDs take part in reference checks, so a missing or broken
+    # ID produces an error message instead of a traceback.
+    epic_ids = {rid for rid in seen if ID_PATTERNS["epic"].match(rid)}
+    feature_ids = {rid for rid in seen if ID_PATTERNS["feature"].match(rid)}
+    story_ids = {rid for rid in seen if ID_PATTERNS["story"].match(rid)}
+    well_formed = epic_ids | feature_ids | story_ids
+    gates = backlog.milestone_gates
 
     for feature in backlog.features:
         rid, parent = feature.get("id"), feature.get("parent")
@@ -284,14 +303,28 @@ def validate(backlog: Backlog) -> list:
         deps = story.get("dependencies")
         if not isinstance(deps, list) or not all(isinstance(dep, str) for dep in deps):
             fail(f"{rid}: dependencies must be an array of story ids")
-            continue
-        if len(set(deps)) != len(deps):
+        elif len(set(deps)) != len(deps):
             fail(f"{rid}: dependencies contains duplicates")
-        for dep in deps:
-            if dep == rid:
-                fail(f"{rid}: self-dependency")
-            elif dep not in story_ids:
-                fail(f"{rid}: unknown dependency {dep!r}")
+        else:
+            for dep in deps:
+                if dep == rid:
+                    fail(f"{rid}: self-dependency")
+                elif dep not in story_ids:
+                    fail(f"{rid}: unknown dependency {dep!r}")
+        for field in STORY_TEXT_FIELDS:
+            value = story.get(field)
+            if isinstance(value, str) and any(token in value for token in CONTROL_TEXT):
+                fail(f"{rid}: {field} contains the importer's control text ({', '.join(CONTROL_TEXT)})")
+
+    # Two areas must not collapse into one label (e.g. "Cross ISA" and "Cross-ISA").
+    slug_of = {}
+    for record in backlog.records():
+        if not isinstance(record.get("area"), str) or not record["area"].strip() or record.get("id") not in well_formed:
+            continue
+        slug = area_slug(record["area"])
+        previous = slug_of.setdefault(slug, record["area"])
+        if previous != record["area"]:
+            fail(f"{record['id']}: area {record['area']!r} and {previous!r} both become the label area:{slug}")
 
     if backlog.stories and not topological_story_order(backlog):
         fail("dependency cycle: " + " -> ".join(_cycle_members(backlog)))
@@ -303,12 +336,19 @@ def validate(backlog: Backlog) -> list:
                 f"(declared {len(backlog.dependency_waves)} waves, computed {len(computed)})"
             )
 
-    for milestone, gate in backlog.milestone_gates.items():
+    for milestone, gate in gates.items():
         if milestone not in MILESTONES:
             fail(f"milestone_gates: unknown milestone {milestone!r}")
+        elif isinstance(gate, str) and re.match(r"^[EFS]\d", gate) and not ID_PATTERNS["story"].match(gate):
+            fail(f"gate {milestone}: {gate!r} is not a well-formed story id")
         elif isinstance(gate, str) and ID_PATTERN_ANY.match(gate) and gate not in story_ids:
             fail(f"gate {milestone}: {gate} is not a story id")
     return errors
+
+
+def area_slug(area) -> str:
+    """The label fragment of an area: lower-case, runs of other characters become dashes."""
+    return re.sub(r"[^a-z0-9]+", "-", str(area).lower()).strip("-")
 
 
 def warnings(backlog: Backlog) -> list:

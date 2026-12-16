@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import model, reconcile, render, sync, verify
-from .gh import GhClient, GhRunner, Pacer
+from .gh import GhClient, GhError, GhRunner, Pacer
 
 EXIT_OK = 0
 EXIT_INVALID = 1
@@ -91,13 +91,21 @@ def _type_mode(client, requested, tell):
     return "labels"
 
 
-def _project_status(client, backlog):
-    """``None`` when not requested, a ``disabled`` or a ``checked`` status."""
+def _project_status(client, backlog, snapshot):
+    """Project membership, or why it cannot be read. Only a missing scope or an
+    unreadable Project is reported as ``disabled``; any other failure propagates,
+    so a transient error can never pass as "not applicable"."""
     try:
         item_numbers = client.project_item_numbers(backlog.project_number)
-    except Exception as exc:  # GhError for missing scope, unreadable project, ...
+    except GhError as exc:
+        text = str(exc).lower()
+        unreadable = exc.status in (401, 403) or any(
+            token in text for token in ("scope", "not accessible", "insufficient", "not readable", "not found")
+        )
+        if not unreadable:
+            raise
         return {"status": "disabled", "reason": f"Project #{backlog.project_number} is not readable: {exc}"}
-    marked = {issue["number"] for issue in client.snapshot().issues if render.marker_id(issue.get("body"))}
+    marked = {issue["number"] for issue in snapshot.issues if render.marker_id(issue.get("body"))}
     return {"status": "checked", "items": len(marked & item_numbers)}
 
 
@@ -117,7 +125,8 @@ def _report_markdown(plan, backlog, snapshot, type_mode, project_note) -> str:
         "",
         f"    python3 -m ucomm_backlog apply --plan <plan.json> --approved-plan-sha {plan.sha256()}",
         "",
-        "The hash is the sha256 of the plan file in canonical JSON form; check it independently with:",
+        "The hash is the sha256 of the plan file in canonical JSON form (sorted keys, no whitespace). Check it",
+        "independently with this command, which gives the same result for any plan without control characters:",
         "",
         "    jq -cjS . plan.json | sha256sum",
         "",
@@ -239,7 +248,11 @@ def main(argv=None, *, out=sys.stdout, err=sys.stderr, client=None, pacer=None) 
         plan = reconcile.build_plan(backlog, snapshot, id_map=id_map, type_mode=type_mode)
         project_note = None
         if args.project:
-            status = _project_status(client, backlog)
+            try:
+                status = _project_status(client, backlog, snapshot)
+            except GhError as exc:
+                tell_error(f"API FAILURE: cannot read the Project: {exc}")
+                return EXIT_API_FAILURE
             project_note = (
                 status["reason"] + " — no Project operations are planned."
                 if status["status"] == "disabled"
@@ -308,7 +321,14 @@ def main(argv=None, *, out=sys.stdout, err=sys.stderr, client=None, pacer=None) 
         except Exception as exc:
             tell_error(f"API FAILURE: cannot read {backlog.repository}: {exc}")
             return EXIT_API_FAILURE
-        project = _project_status(client, backlog) if args.project else None
+        if args.project:
+            try:
+                project = _project_status(client, backlog, snapshot)
+            except GhError as exc:
+                tell_error(f"API FAILURE: cannot read the Project: {exc}")
+                return EXIT_API_FAILURE
+        else:
+            project = None
         report = verify.run(backlog, snapshot, id_map=id_map, project=project, type_mode=type_mode)
         Path(args.out).write_text(json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
         tell(f"ok={report['ok']} summary={json.dumps(report['summary'], sort_keys=True)} problems={len(report['problems'])}")

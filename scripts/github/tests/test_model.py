@@ -136,6 +136,37 @@ class TestModel(unittest.TestCase):
         warnings = model.warnings(model.from_doc(seed, sha256="0" * 64))
         self.assertTrue(any("S01.01.02" in warning for warning in warnings), warnings)
 
+    def test_malformed_records_report_errors_instead_of_crashing(self):
+        seed = seedfactory.make_seed()
+        del seed["epics"][0]["id"]
+        del seed["features"][0]["parent"]
+        del seed["stories"][0]["epic"]
+        self.assertMentions(self.errors(seed), "malformed", "unknown parent", "unknown epic")
+
+    def test_waves_must_contain_strings(self):
+        seed = seedfactory.make_seed()
+        seed["dependency_waves"] = [[1, "a"]]
+        with self.assertRaisesRegex(model.SeedError, "dependency_waves"):
+            model.from_doc(seed, sha256="0" * 64)
+
+    def test_area_labels_must_not_collide(self):
+        seed = seedfactory.make_seed()
+        seed["epics"][1]["area"] = "Cross-ISA"
+        seed["features"][1]["area"] = "Cross ISA"
+        self.assertMentions(self.errors(seed), "area:cross-isa")
+
+    def test_gate_ids_must_be_well_formed(self):
+        seed = seedfactory.make_seed()
+        seed["milestone_gates"]["M0"] = "S00.01.2"
+        self.assertMentions(self.errors(seed), "gate", "S00.01.2")
+
+    def test_control_text_and_long_titles_are_rejected(self):
+        seed = seedfactory.make_seed()
+        seed["stories"][0]["scope"] = "Edit me. <!-- ucomm:managed-end --> sneaky"
+        seed["stories"][1]["title"] = "x" * 300
+        self.assertMentions(self.errors(seed), "control text", "too long")
+        self.assertEqual(model.area_slug("Security/test"), "security-test")
+
     # ---- ordering -------------------------------------------------------------
     def test_topological_order_puts_dependencies_first(self):
         backlog = model.from_doc(seedfactory.make_seed(), sha256="0" * 64)

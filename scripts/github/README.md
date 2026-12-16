@@ -36,15 +36,24 @@ journals go to `.ucomm-backlog/` (not committed). Set `HTTPS_PROXY` when
 - **Nothing is written without an approval.** `apply` refuses to start unless the
   sha256 of the plan file equals `--approved-plan-sha`, the plan was built from the
   seed file on disk, and the plan has no ambiguous match, conflict or item for review.
+- **The approval is checked against live state, twice.** `apply` rebuilds the plan
+  from its own snapshot and refuses when anything changed since the approval: a
+  hand-edited managed region, a renamed issue, a new label. Only one `apply` runs at
+  a time (a lock file next to the journal).
+- **A lost answer never creates a duplicate.** GitHub does not deduplicate issue
+  titles or markers, so a create is sent exactly once. When its answer is lost
+  (timeout, dropped connection, 5xx) the importer re-reads live state: it takes over
+  the object that exists, refuses when there are several, and repeats the create only
+  when nothing was created.
 - **Idempotent and resumable.** Every write is skipped when live state already shows
   it; re-running the same approved plan after an interruption creates nothing twice.
 - **Humans own everything outside the markers.** The importer only replaces the text
   between `<!-- ucomm:managed-start -->` and `<!-- ucomm:managed-end -->`; a managed
   region edited by hand is reported as a conflict, never overwritten. Labels,
   sub-issue links and dependency links are only ever added, never removed.
-- **Bounded and paced.** One call at a time, 60 s timeout, at most 5 attempts with
-  backoff that honours `Retry-After`; at most 450 content-creating requests per
-  rolling hour (GitHub's secondary limit is 500).
+- **Bounded and paced.** One call at a time, 60 s timeout, at most 5 attempts for
+  reads and idempotent writes with backoff that honours `Retry-After`; at most 450
+  content-creating requests per rolling hour (GitHub's secondary limit is 500).
 - **Fail closed.** Endpoint paths are built from validated owner/name, issue numbers
   and IDs only; unknown flags, files as input and anything that is not exactly one
   endpoint are rejected before `gh` is started.

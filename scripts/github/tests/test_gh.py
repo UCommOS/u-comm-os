@@ -200,6 +200,64 @@ class TestGh(unittest.TestCase):
             client.create_issue("[E00] Alpha", "body", [], milestone_title="M9 Nowhere")
 
 
+    # ---- creates are never retried blindly (review finding B1) ------------------
+    def test_creates_are_not_retried(self):
+        runner = self.runner(FAKE_GH_MODE="timeout", FAKE_GH_SLEEP="5", max_attempts=5)
+        with self.assertRaises(gh.GhError) as context:
+            runner.run(["--method", "POST", "--input", "-", "repos/example/org-repo/issues"], input_text="{}", idempotent=False)
+        self.assertTrue(context.exception.outcome_unknown)
+        self.assertEqual(len(self.calls()), 1)
+        self.assertEqual(self.sleeps, [])
+
+    def test_reads_are_still_retried(self):
+        self.runner(FAKE_GH_MODE="network_once", max_attempts=3).run(["repos/example/org-repo"])
+        self.assertEqual(len(self.calls()), 2)
+
+    def test_outcome_is_known_for_definite_answers(self):
+        create = ["--method", "POST", "--input", "-", "repos/example/org-repo/issues"]
+        with self.assertRaises(gh.GhError) as context:
+            self.runner(FAKE_GH_MODE="fail500", max_attempts=5).run(create, input_text="{}", idempotent=False)
+        self.assertTrue(context.exception.outcome_unknown)  # a server error says nothing about the write
+        self.assertEqual(len(self.calls()), 1)
+        self.restart()
+        with self.assertRaises(gh.GhError) as context:
+            self.runner(FAKE_GH_MODE="not_found").run(create, input_text="{}", idempotent=False)
+        self.assertFalse(context.exception.outcome_unknown)
+        self.restart()
+        with self.assertRaises(gh.GhError) as context:
+            self.runner(FAKE_GH_MODE="rate_limit_once", max_attempts=1).run(create, input_text="{}", idempotent=False)
+        self.assertFalse(context.exception.outcome_unknown)  # refused before it was processed
+
+    def test_reset_header_is_honoured(self):
+        reset = int(time.time()) + 300
+        self.runner(FAKE_GH_MODE="rate_limit_once", FAKE_GH_RETRY_AFTER="", FAKE_GH_RESET=str(reset), max_attempts=2).run(["repos/example/org-repo"])
+        self.assertEqual(len(self.sleeps), 1)
+        self.assertTrue(290 <= self.sleeps[0] <= 300, self.sleeps)
+
+    def test_primary_limit_headroom(self):
+        reset = int(time.time()) + 120
+        self.runner(FAKE_GH_REMAINING="3", FAKE_GH_RESET=str(reset)).run(["repos/example/org-repo"])
+        self.assertEqual(len(self.sleeps), 1)
+        self.assertTrue(110 <= self.sleeps[0] <= 120, self.sleeps)
+
+    def test_org_issue_types(self):
+        runner = self.runner(FAKE_GH_BODY='[{"name": "Feature", "is_enabled": true}, {"name": "Old", "is_enabled": false}]')
+        self.assertEqual(gh.GhClient(runner, "example/org-repo").org_issue_types(), ["Feature"])
+        self.assertEqual(gh.GhClient(self.runner(FAKE_GH_MODE="not_found"), "example/org-repo").org_issue_types(), [])
+        with self.assertRaises(gh.GhError):  # a server error is not mistaken for "no issue types"
+            gh.GhClient(self.runner(FAKE_GH_MODE="fail500", max_attempts=1), "example/org-repo").org_issue_types()
+
+    def test_snapshot_guards(self):
+        truncated = gh.GhClient(self.runner(FAKE_GH_MODE="pages", FAKE_GH_TOTAL="0", FAKE_GH_GQL_TOTAL="2", FAKE_GH_TRUNCATE="1"), "example/org-repo")
+        with self.assertRaisesRegex(gh.GhError, "truncated"):
+            truncated.snapshot()
+        self.restart()
+        milestones = '[{"title": "M0", "number": 1}, {"title": "M0", "number": 2}]'
+        duplicated = gh.GhClient(self.runner(FAKE_GH_MODE="pages", FAKE_GH_TOTAL="0", FAKE_GH_MILESTONES=milestones), "example/org-repo")
+        with self.assertRaisesRegex(gh.GhError, "duplicate milestone"):
+            duplicated.snapshot()
+
+
 class TestPacer(unittest.TestCase):
     def make(self, **options):
         clock = {"now": 0.0}
