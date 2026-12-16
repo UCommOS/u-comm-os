@@ -11,10 +11,12 @@
 
 ### Protection
 
-- [ ] T1 Commit `docs/operations/rulesets/main-protection.json` (definition below) and
+- [x] T1 Commit `docs/operations/rulesets/main-protection.json` (definition below) and
       `docs/operations/repository-settings.md` (the approved list, table form). Land through the evidence
       PR so the definition is reviewed before it is applied.
-- [ ] T2 **Owner approval of the exact committed files** (D8 confirmed against the final diff).
+      Landed with the bootstrap pull request #120 instead of the evidence pull request, so that the documents citing the files are true (listed for owner confirmation in #120; the owner accepted it at Checkpoint C).
+- [x] T2 **Owner approval of the exact committed files** (D8 confirmed against the final diff).
+      2026-12-16, Checkpoint C: "merging approves these two files"; recorded in the instruction comment on #120.
 - [ ] T3 Create the ruleset with `enforcement: evaluate`:
       `gh api --method POST repos/UCommOS/u-comm-os/rulesets --input docs/operations/rulesets/main-protection.json`.
       Observe one PR/push cycle. Then switch to `active` with
@@ -47,6 +49,7 @@
 | Event | Time (CST) | Evidence |
 |---|---|---|
 | Root commit pushed to `main`; the unprotected window starts | 2026-12-16 09:44:25 | `d499cca63260ba3be3bfd1f8b96941733bc20e6b`, `pushed_at 2026-12-16T01:44:29Z` |
+| Bootstrap pull request merged; the five checks now exist on `main` | 2026-12-16 14:44:28 | #120, squash commit `0a253725`, post-merge run 49737502115 green |
 | Ruleset `main-protection` active; the window ends | _pending (T3)_ | — |
 
 During the window only the single organisation member has write access, and every change to `main` goes
@@ -125,3 +128,19 @@ git worktree list                          # task worktree gone
 Owner approval of the definition missing; a negative test unexpectedly succeeds (stop, record, do not
 "fix" by retrying); Project still unreadable (story `S00.02.02` stays open, gate item G4 is reported as
 not met).
+
+## Progress (2026-12-16)
+
+| Item | State |
+|---|---|
+| T1, T2 | done, see above |
+| R2 exception | issue #119 exists; the owner announced the approving comment; until it is there the ruleset and the settings are not applied, because the governance adopted in #120 requires the recorded exception before R2 work starts |
+| Project part (T6, T7) | blocked: `gh project view 1 --owner UCommOS` still answers `missing required scopes [read:project]` |
+| Evidence | `evidence/import-journal.jsonl` and `evidence/import-verify.json` of this task directory |
+
+### Change of the staging level
+
+The spec and the rule definition below stage the ruleset with `enforcement: evaluate`. `evaluate` is only
+available with GitHub Enterprise (GitHub REST description, `enforcement` of `POST /repos/{owner}/{repo}/rulesets`,
+read on 2026-12-16). The organisation is on the Free plan, so the committed file carries `disabled` as the
+staging level: created disabled, then switched to `active` with one `PUT` that changes only the enforcement.

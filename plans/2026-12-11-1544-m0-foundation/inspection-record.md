@@ -272,3 +272,13 @@ call succeeded through the local egress proxy, which later GitHub calls use.
 | CI | Run 49728198168 on that commit: `policy`, `format-lint`, `test-x86_64`, `test-aarch64`, `license-security` all `success`; `uname -m` printed `x86_64` and `aarch64` on the respective runners |
 | Reviews | Two independent read-only sessions; their findings and the commits that address them are recorded on #120 as an AI-generated advisory review |
 | Not done | No ruleset, repository setting or Project item was created or changed; no token or permission change. `main` is unprotected until Phase 6 (risk R10) |
+
+## 16. Actions taken on 2026-12-16 (Checkpoint C and the merge)
+
+| Kind | Detail |
+|---|---|
+| Checkpoint C | The owner reviewed head `20c842b99aef` of #120, instructed the agent to squash-merge, approved applying the committed ruleset and settings files in Phase 6, and announced the approving comment on the exception issue #119 |
+| Merge | #120 merged at 14:44:28 CST by the agent on that instruction (`gh pr merge --squash --match-head-commit 20c842b…`), squash commit `0a2537256c4f084fd48bc32d489fec38c9ab97ff`; instruction recorded as a comment on #120 |
+| Post-merge | CI run 49737502115 on `main` (`push`): five checks `success`. Two Dependabot update jobs ran (`cargo`, `github-actions`) and opened no pull request |
+| Branches | remote `feature/m0-foundation` deleted; the main checkout fast-forwarded to `0a253725`; a new worktree `2026-12-16-1447-ucommos-m0-protection` on `feature/m0-protection-and-gate` from `origin/main` for Phase 6 |
+| Not verifiable by the agent | whether the issue forms render as forms (the "New issue" page needs a signed-in browser); the owner confirms it |

@@ -29,10 +29,12 @@
       the policy files and posts findings (path/line/severity/rationale) as an advisory PR review marked
       as AI-generated. Address or answer every finding in the PR.
       Two sessions: the importer (before the import) and the rest of the pull request. Findings and resolutions are posted on #120 as an advisory review labelled AI-generated; every finding is addressed in `b51c6b0`, `a5c4ba1`, `890bd91` and `4961b54`.
-- [ ] T8 `gh pr ready`. **Checkpoint C**: owner reviews the full diff, approves and squash-merges (or
+- [x] T8 `gh pr ready`. **Checkpoint C**: owner reviews the full diff, approves and squash-merges (or
       instructs the controller to merge once every gate is green).
-- [ ] T9 Post-merge: `push` run on `main` green; record its URL; delete the remote branch (if
+      2026-12-16: the owner reviewed head `20c842b99aef` and instructed the agent to squash-merge; the instruction is recorded on #120. Merged at 14:44:28 CST as `0a2537256c4f084fd48bc32d489fec38c9ab97ff` (`feat: M0 foundation — charter, Rust workspace, backlog importer, CI (#120)`); the squash message carries the branch's `Signed-off-by` and `Co-Authored-By` trailers. The same instruction approved applying the committed ruleset and repository-settings files in Phase 6.
+- [x] T9 Post-merge: `push` run on `main` green; record its URL; delete the remote branch (if
       `delete_branch_on_merge` is not yet on); set story statuses from real events.
+      Run 49737502115 on `0a253725`: five checks `success` (https://github.com/UCommOS/u-comm-os/actions/runs/49737502115). Remote branch `feature/m0-foundation` deleted. Evidence comments posted on #50, #51, #52 and #53; closing a story is the owner's decision.
 
 ## File changes
 
