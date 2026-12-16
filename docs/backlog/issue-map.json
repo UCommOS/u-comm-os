@@ -1,0 +1,1867 @@
+{
+  "backlog_sha256": "ff7cfa38cbaf68fbebffdad9ebeecf5846a4943e946696eea13b04e2a43afebc",
+  "generated_at": "2026-12-16T05:29:39Z",
+  "items": {
+    "E00": {
+      "issue_id": 7043915308,
+      "issue_number": 1,
+      "labels": [
+        "priority:P0",
+        "area:foundation",
+        "type:epic"
+      ],
+      "managed_sha256": "a99dff2c6c22eb063798206d208b4d4321c07a1ca600c21eb050b0d331a2a8e4",
+      "milestone": "M0",
+      "project_item_id": null,
+      "title": "[E00] Foundation & governance",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/1",
+      "written_at": "2026-12-16T04:40:56Z"
+    },
+    "E01": {
+      "issue_id": 7043916975,
+      "issue_number": 2,
+      "labels": [
+        "priority:P0",
+        "area:platform",
+        "type:epic"
+      ],
+      "managed_sha256": "56965283d4696f1c68a3af37f2042a7ce46cbdcb47edc371cdad3fa84965a6db",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[E01] Omarchy platform and native hardware",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/2",
+      "written_at": "2026-12-16T04:41:04Z"
+    },
+    "E02": {
+      "issue_id": 7043918699,
+      "issue_number": 3,
+      "labels": [
+        "priority:P0",
+        "area:ai",
+        "type:epic"
+      ],
+      "managed_sha256": "a5a483c6e9c477089a309dcf97c4a8408cb0a4c5eec31412eaef3d6271fa1b82",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[E02] AI engineering and self-iteration",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/3",
+      "written_at": "2026-12-16T04:41:12Z"
+    },
+    "E03": {
+      "issue_id": 7043920443,
+      "issue_number": 4,
+      "labels": [
+        "priority:P0",
+        "area:quality",
+        "type:epic"
+      ],
+      "managed_sha256": "357f8430f50d4587f594c678ca3c2d376a052df7cf46d1e4a15d8c1e08c6dfc3",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[E03] Quality, security and CI",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/4",
+      "written_at": "2026-12-16T04:41:20Z"
+    },
+    "E04": {
+      "issue_id": 7043922157,
+      "issue_number": 5,
+      "labels": [
+        "priority:P0",
+        "area:release",
+        "type:epic"
+      ],
+      "managed_sha256": "14281a9701ac1d38f916651d853fd5ef1bfea90fb422ce19d9c20401f2f4a539",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[E04] Release and distribution",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/5",
+      "written_at": "2026-12-16T04:41:28Z"
+    },
+    "E05": {
+      "issue_id": 7043923920,
+      "issue_number": 6,
+      "labels": [
+        "priority:P1",
+        "area:runtime",
+        "type:epic"
+      ],
+      "managed_sha256": "3d114fade805685626bb959d46ab7351dc0309c3fb7610c4612b132faa2857ed",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[E05] Universal application runtime core",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/6",
+      "written_at": "2026-12-16T04:41:36Z"
+    },
+    "E06": {
+      "issue_id": 7043925897,
+      "issue_number": 7,
+      "labels": [
+        "priority:P1",
+        "area:cross-isa",
+        "type:epic"
+      ],
+      "managed_sha256": "77ea9b8aa3f91330cafbce7ba7bfe5ab949ee595fd1e7bfd98b1fce266cac72d",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[E06] Cross-ISA execution",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/7",
+      "written_at": "2026-12-16T04:41:44Z"
+    },
+    "E07": {
+      "issue_id": 7043927863,
+      "issue_number": 8,
+      "labels": [
+        "priority:P1",
+        "area:security-test",
+        "type:epic"
+      ],
+      "managed_sha256": "0e68b7e19f1338d9de945fb422cc1c441c00b5aa75c52cbc4585ce1aa359ede1",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[E07] Application isolation and conformance",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/8",
+      "written_at": "2026-12-16T04:41:52Z"
+    },
+    "E08": {
+      "issue_id": 7043929641,
+      "issue_number": 9,
+      "labels": [
+        "priority:P1",
+        "area:windows",
+        "type:epic"
+      ],
+      "managed_sha256": "59e638b2f6417fa9cbb410d3dc4bdcf10965f9ce3af112a8853739dfa519501b",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[E08] Windows runtime and Proton",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/9",
+      "written_at": "2026-12-16T04:42:00Z"
+    },
+    "E09": {
+      "issue_id": 7043931558,
+      "issue_number": 10,
+      "labels": [
+        "priority:P1",
+        "area:graphics",
+        "type:epic"
+      ],
+      "managed_sha256": "c6d2a97a156903a77276e1087cb5c01b06208050e0d6850a3707792b11a1a203",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[E09] Graphics compatibility",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/10",
+      "written_at": "2026-12-16T04:42:08Z"
+    },
+    "E10": {
+      "issue_id": 7043933748,
+      "issue_number": 11,
+      "labels": [
+        "priority:P1",
+        "area:macos",
+        "type:epic"
+      ],
+      "managed_sha256": "6d5b498c792b0d7817517bea3dbfb54ba6fed08c3f5406c284bfca5d2f3d456e",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[E10] macOS compatibility",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/11",
+      "written_at": "2026-12-16T04:42:17Z"
+    },
+    "E11": {
+      "issue_id": 7043935436,
+      "issue_number": 12,
+      "labels": [
+        "priority:P1",
+        "area:desktop",
+        "type:epic"
+      ],
+      "managed_sha256": "cf9b7231a447ed5c9c1d683d5dd4fd26b2e47fce8184dc0b74148d90b04a62bc",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[E11] Unified app and desktop integration",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/12",
+      "written_at": "2026-12-16T04:42:24Z"
+    },
+    "E12": {
+      "issue_id": 7043937213,
+      "issue_number": 13,
+      "labels": [
+        "priority:P2",
+        "area:mobile",
+        "type:epic"
+      ],
+      "managed_sha256": "c990e45990d497a3cfd8151071f91573d08fa6a549d75010effbf9f4e7616bf2",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[E12] Mobile shared platform",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/13",
+      "written_at": "2026-12-16T04:42:32Z"
+    },
+    "E13": {
+      "issue_id": 7043939003,
+      "issue_number": 14,
+      "labels": [
+        "priority:P2",
+        "area:android",
+        "type:epic"
+      ],
+      "managed_sha256": "bfb1b11f00a0e9a6dcccd98347a3ae1733afbdb1b6c244c97f056f8cd3ccf3dc",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[E13] Android runtime",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/14",
+      "written_at": "2026-12-16T04:42:40Z"
+    },
+    "E14": {
+      "issue_id": 7043940695,
+      "issue_number": 15,
+      "labels": [
+        "priority:P2",
+        "area:ios",
+        "type:epic"
+      ],
+      "managed_sha256": "c170173fb18cea9bc197630a21babab46c16b1c00d7d012f9fec2841bd8e8452",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[E14] iOS/iPadOS runtime",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/15",
+      "written_at": "2026-12-16T04:42:48Z"
+    },
+    "E15": {
+      "issue_id": 7043942582,
+      "issue_number": 16,
+      "labels": [
+        "priority:P2",
+        "area:expansion",
+        "type:epic"
+      ],
+      "managed_sha256": "df75c50d038e03f1c84c12579cd835ddfcd581deb8627647e667b45463944bfc",
+      "milestone": "M6",
+      "project_item_id": null,
+      "title": "[E15] OpenHarmony and continuous improvement",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/16",
+      "written_at": "2026-12-16T04:42:56Z"
+    },
+    "F00.01": {
+      "issue_id": 7043944529,
+      "issue_number": 17,
+      "labels": [
+        "priority:P0",
+        "area:foundation",
+        "type:feature"
+      ],
+      "managed_sha256": "e491911c73b4e9423abd85f6580c5c298b1c526f1b3bd84a1a679692f4983797",
+      "milestone": "M0",
+      "project_item_id": null,
+      "title": "[F00.01] Project charter and decision records",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/17",
+      "written_at": "2026-12-16T04:43:04Z"
+    },
+    "F00.02": {
+      "issue_id": 7043946463,
+      "issue_number": 18,
+      "labels": [
+        "priority:P0",
+        "area:foundation",
+        "type:feature"
+      ],
+      "managed_sha256": "78be48a7be729e885f42ab5154fd0afb7d455d65619db48e5e8323337f93fe6d",
+      "milestone": "M0",
+      "project_item_id": null,
+      "title": "[F00.02] Bootstrap workspace and tracking",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/18",
+      "written_at": "2026-12-16T04:43:12Z"
+    },
+    "F01.01": {
+      "issue_id": 7043948430,
+      "issue_number": 19,
+      "labels": [
+        "priority:P0",
+        "area:platform",
+        "type:feature"
+      ],
+      "managed_sha256": "32ade46215d2f237cab8295eb8ed75cc1c2d552ad76d37dd59644ba4a245ad93",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[F01.01] Version-pinned upstream baseline",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/19",
+      "written_at": "2026-12-16T04:43:20Z"
+    },
+    "F01.02": {
+      "issue_id": 7043950270,
+      "issue_number": 20,
+      "labels": [
+        "priority:P0",
+        "area:platform",
+        "type:feature"
+      ],
+      "managed_sha256": "0b662e7fdc23e60a009d7cd5da5359267e8b9b18c86f72c51e8ee21a8a45a819",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[F01.02] x86_64 image and boot",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/20",
+      "written_at": "2026-12-16T04:43:28Z"
+    },
+    "F01.03": {
+      "issue_id": 7043952081,
+      "issue_number": 21,
+      "labels": [
+        "priority:P0",
+        "area:platform",
+        "type:feature"
+      ],
+      "managed_sha256": "86306dbfe0300ebaaa48ab340d3c30f6a6af99bbb29549aad41cd4fb6059ee76",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[F01.03] aarch64 image and boot",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/21",
+      "written_at": "2026-12-16T04:43:36Z"
+    },
+    "F01.04": {
+      "issue_id": 7043953843,
+      "issue_number": 22,
+      "labels": [
+        "priority:P0",
+        "area:platform",
+        "type:feature"
+      ],
+      "managed_sha256": "f4650d37b69a0416aec02ddcd6518c2ce43a198eca3c0c44d96146c6808b975e",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[F01.04] Upgrade, recovery and reproducibility",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/22",
+      "written_at": "2026-12-16T04:43:44Z"
+    },
+    "F02.01": {
+      "issue_id": 7043955604,
+      "issue_number": 23,
+      "labels": [
+        "priority:P0",
+        "area:ai",
+        "type:feature"
+      ],
+      "managed_sha256": "c22bdcde4ff77a2558c9269b03350fdae4987ca2e165420a5f5ae3663205cd18",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[F02.01] Agent contracts and scheduling",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/23",
+      "written_at": "2026-12-16T04:43:52Z"
+    },
+    "F02.02": {
+      "issue_id": 7043957294,
+      "issue_number": 24,
+      "labels": [
+        "priority:P0",
+        "area:ai",
+        "type:feature"
+      ],
+      "managed_sha256": "a6eaf2b05dfebf6ec6381e7969b50a143ab9ae45314838c8c87a0955a2023f2f",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[F02.02] Independent review and merge automation",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/24",
+      "written_at": "2026-12-16T04:44:00Z"
+    },
+    "F02.03": {
+      "issue_id": 7043959080,
+      "issue_number": 25,
+      "labels": [
+        "priority:P0",
+        "area:ai",
+        "type:feature"
+      ],
+      "managed_sha256": "9a996b379d12e3265f2a04c7ce266b6014463f14523bb9a945c6c7f9c0732c24",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[F02.03] Self-iteration feedback loop",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/25",
+      "written_at": "2026-12-16T04:44:08Z"
+    },
+    "F03.01": {
+      "issue_id": 7043960887,
+      "issue_number": 26,
+      "labels": [
+        "priority:P0",
+        "area:quality",
+        "type:feature"
+      ],
+      "managed_sha256": "abd3788cdcd1e75f4e5042df6b9172dcb9afc9cf61bf960552efa3d2c0e5865a",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[F03.01] Deterministic checks and dual-ISA CI",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/26",
+      "written_at": "2026-12-16T04:44:16Z"
+    },
+    "F03.02": {
+      "issue_id": 7043962679,
+      "issue_number": 27,
+      "labels": [
+        "priority:P0",
+        "area:quality",
+        "type:feature"
+      ],
+      "managed_sha256": "19671fa300c3fa78cbb5da21137c3a6fe905382d02c34438f03c18d40a09ac85",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[F03.02] Trust and branch protection",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/27",
+      "written_at": "2026-12-16T04:44:24Z"
+    },
+    "F04.01": {
+      "issue_id": 7043964446,
+      "issue_number": 28,
+      "labels": [
+        "priority:P0",
+        "area:release",
+        "type:feature"
+      ],
+      "managed_sha256": "080336a1f7f1f8468e917d02f92067f72a18c514430f5860be7236c278f16c93",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[F04.01] Initial release gate",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/28",
+      "written_at": "2026-12-16T04:44:32Z"
+    },
+    "F05.01": {
+      "issue_id": 7043966186,
+      "issue_number": 29,
+      "labels": [
+        "priority:P1",
+        "area:runtime",
+        "type:feature"
+      ],
+      "managed_sha256": "ea953d5da5d8e88b5b74e188b04e388353515663f65eaacc7e6d8cffe2ec169c",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[F05.01] Safe binary inspection",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/29",
+      "written_at": "2026-12-16T04:44:40Z"
+    },
+    "F05.02": {
+      "issue_id": 7043968011,
+      "issue_number": 30,
+      "labels": [
+        "priority:P1",
+        "area:runtime",
+        "type:feature"
+      ],
+      "managed_sha256": "0c6136e04971c0946c0743db6af033bccf91330522d445de346a50f1d176ded3",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[F05.02] Planner and native runtime",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/30",
+      "written_at": "2026-12-16T04:44:48Z"
+    },
+    "F06.01": {
+      "issue_id": 7043969988,
+      "issue_number": 31,
+      "labels": [
+        "priority:P1",
+        "area:cross-isa",
+        "type:feature"
+      ],
+      "managed_sha256": "87a376c7b5b669c588b0b03faf687448d77f17b214feca4cc6e2a57f8dafd210",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[F06.01] x86_64 guest on aarch64 host",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/31",
+      "written_at": "2026-12-16T04:44:56Z"
+    },
+    "F06.02": {
+      "issue_id": 7043971961,
+      "issue_number": 32,
+      "labels": [
+        "priority:P1",
+        "area:cross-isa",
+        "type:feature"
+      ],
+      "managed_sha256": "7f7265fecd669dc49f7484beca99ee271147d58cafb93610bcd26d72ddbe7cd7",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[F06.02] aarch64 guest on x86_64 host",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/32",
+      "written_at": "2026-12-16T04:45:04Z"
+    },
+    "F06.03": {
+      "issue_id": 7043973898,
+      "issue_number": 33,
+      "labels": [
+        "priority:P1",
+        "area:cross-isa",
+        "type:feature"
+      ],
+      "managed_sha256": "ce0629defb5dae0894a33dd83a5d00ba0917a9e9cd622b453a60e14adbeec94b",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[F06.03] Execution backend integration",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/33",
+      "written_at": "2026-12-16T04:45:12Z"
+    },
+    "F07.01": {
+      "issue_id": 7043975719,
+      "issue_number": 34,
+      "labels": [
+        "priority:P1",
+        "area:security-test",
+        "type:feature"
+      ],
+      "managed_sha256": "50c596d96d32630721a9bbfdc2783d6dcb2116e91b816b4409bbd89f2dff8de9",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[F07.01] Sandbox and testing core",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/34",
+      "written_at": "2026-12-16T04:45:20Z"
+    },
+    "F08.01": {
+      "issue_id": 7043977444,
+      "issue_number": 35,
+      "labels": [
+        "priority:P1",
+        "area:windows",
+        "type:feature"
+      ],
+      "managed_sha256": "960fdc46b74f47210208b743cc6c4dc29ed8baf935e3a603fedefcf0472563d2",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[F08.01] Wine same-ISA runtime",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/35",
+      "written_at": "2026-12-16T04:45:28Z"
+    },
+    "F08.02": {
+      "issue_id": 7043979122,
+      "issue_number": 36,
+      "labels": [
+        "priority:P1",
+        "area:windows",
+        "type:feature"
+      ],
+      "managed_sha256": "8e9c01390b331805b500206457460cfd2ead58a2d2eda7355c248df9d9338272",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[F08.02] Cross-ISA Windows",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/36",
+      "written_at": "2026-12-16T04:45:36Z"
+    },
+    "F08.03": {
+      "issue_id": 7043980832,
+      "issue_number": 37,
+      "labels": [
+        "priority:P1",
+        "area:windows",
+        "type:feature"
+      ],
+      "managed_sha256": "4a6564af8e647958586e6032c6fa5cabc8557e457b832d2ef7ca44177f177641",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[F08.03] Conformance and gaming",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/37",
+      "written_at": "2026-12-16T04:45:44Z"
+    },
+    "F09.01": {
+      "issue_id": 7043982686,
+      "issue_number": 38,
+      "labels": [
+        "priority:P1",
+        "area:graphics",
+        "type:feature"
+      ],
+      "managed_sha256": "a8c430bc723ba7aaa6c06c17a222f7a28c627cd2300050f90abc28257f53cd8b",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[F09.01] GPU and graphics adapters",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/38",
+      "written_at": "2026-12-16T04:45:52Z"
+    },
+    "F10.01": {
+      "issue_id": 7043984417,
+      "issue_number": 39,
+      "labels": [
+        "priority:P1",
+        "area:macos",
+        "type:feature"
+      ],
+      "managed_sha256": "5442ccb9c33b962f8a9ec015502b8cbc315269a91a785911f7f212e6aeb47a21",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[F10.01] Darling native runtime",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/39",
+      "written_at": "2026-12-16T04:46:00Z"
+    },
+    "F10.02": {
+      "issue_id": 7043986154,
+      "issue_number": 40,
+      "labels": [
+        "priority:P1",
+        "area:macos",
+        "type:feature"
+      ],
+      "managed_sha256": "5295a410e1c477f5cebf242aca7c1ca114006b4562ae6c2d5f58af291dd6acce",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[F10.02] Darling cross-ISA investigation",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/40",
+      "written_at": "2026-12-16T04:46:08Z"
+    },
+    "F10.03": {
+      "issue_id": 7043987915,
+      "issue_number": 41,
+      "labels": [
+        "priority:P1",
+        "area:macos",
+        "type:feature"
+      ],
+      "managed_sha256": "3751f41d9c80499dcace8dc57e9c32de8a5bbf61272d5ad097cadf1f27f91637",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[F10.03] macOS conformance",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/41",
+      "written_at": "2026-12-16T04:46:16Z"
+    },
+    "F11.01": {
+      "issue_id": 7043989601,
+      "issue_number": 42,
+      "labels": [
+        "priority:P1",
+        "area:desktop",
+        "type:feature"
+      ],
+      "managed_sha256": "4eaebb0ada750916e1721878dde1018315d27865d203e36668426a717574c812",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[F11.01] Application management and desktop portals",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/42",
+      "written_at": "2026-12-16T04:46:24Z"
+    },
+    "F12.01": {
+      "issue_id": 7043991313,
+      "issue_number": 43,
+      "labels": [
+        "priority:P2",
+        "area:mobile",
+        "type:feature"
+      ],
+      "managed_sha256": "febe554f68bfa34909f6e904fbee879e66b110ebba691ed887973e35f3a72d09",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[F12.01] Shared mobile lifecycle",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/43",
+      "written_at": "2026-12-16T04:46:32Z"
+    },
+    "F13.01": {
+      "issue_id": 7043993011,
+      "issue_number": 44,
+      "labels": [
+        "priority:P2",
+        "area:android",
+        "type:feature"
+      ],
+      "managed_sha256": "0f5677ff70b5e0e10fccf44f821a24084ccc90eb4350ed249f9d9829b92cc333",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[F13.01] Waydroid integration",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/44",
+      "written_at": "2026-12-16T04:46:40Z"
+    },
+    "F14.01": {
+      "issue_id": 7043994691,
+      "issue_number": 45,
+      "labels": [
+        "priority:P2",
+        "area:ios",
+        "type:feature"
+      ],
+      "managed_sha256": "a1d59302f7bf20dc6dfbeaa05fcd0c5e8b51a375dba2f101b133e4707893a4a1",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[F14.01] iOS high-level emulation and Darwin reuse",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/45",
+      "written_at": "2026-12-16T04:46:48Z"
+    },
+    "F14.02": {
+      "issue_id": 7043996346,
+      "issue_number": 46,
+      "labels": [
+        "priority:P2",
+        "area:ios",
+        "type:feature"
+      ],
+      "managed_sha256": "51110a260d5f712085dbc97703c22ba52df560723415b7f9827a10b4db7c9cc2",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[F14.02] Joint mobile gate",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/46",
+      "written_at": "2026-12-16T04:46:57Z"
+    },
+    "F15.01": {
+      "issue_id": 7043998027,
+      "issue_number": 47,
+      "labels": [
+        "priority:P2",
+        "area:expansion",
+        "type:feature"
+      ],
+      "managed_sha256": "ff0bce694a26de1d0eb810ab9ee37242e6e281cdf7f9800710e917e2eacd852a",
+      "milestone": "M6",
+      "project_item_id": null,
+      "title": "[F15.01] Harmony feasibility",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/47",
+      "written_at": "2026-12-16T04:47:04Z"
+    },
+    "F15.02": {
+      "issue_id": 7043999934,
+      "issue_number": 48,
+      "labels": [
+        "priority:P2",
+        "area:expansion",
+        "type:feature"
+      ],
+      "managed_sha256": "bc453b060ea353256632f6784d20cee71dad4132d706499ed1210225fc3a73ef",
+      "milestone": "M6",
+      "project_item_id": null,
+      "title": "[F15.02] Compatibility improvement",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/48",
+      "written_at": "2026-12-16T04:47:12Z"
+    },
+    "S00.01.01": {
+      "issue_id": 7044001677,
+      "issue_number": 49,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:foundation",
+        "type:story"
+      ],
+      "managed_sha256": "54f108fdd15485f23588f99d1e76dd72826d7124edcee109e1b28b4b56030404",
+      "milestone": "M0",
+      "project_item_id": null,
+      "title": "[S00.01.01] Inspect repository and approve scope",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/49",
+      "written_at": "2026-12-16T04:47:20Z"
+    },
+    "S00.01.02": {
+      "issue_id": 7044003409,
+      "issue_number": 50,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:foundation",
+        "type:story"
+      ],
+      "managed_sha256": "f390d134e445028358d8e0880addd2a3323830755a48452742809721179aa900",
+      "milestone": "M0",
+      "project_item_id": null,
+      "title": "[S00.01.02] Publish governance and license policy",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/50",
+      "written_at": "2026-12-16T04:47:28Z"
+    },
+    "S00.02.01": {
+      "issue_id": 7044006807,
+      "issue_number": 52,
+      "labels": [
+        "risk:R1",
+        "priority:P0",
+        "area:foundation",
+        "type:story"
+      ],
+      "managed_sha256": "8c747b28daebd1c0e82f13715a0d7fa2a11955138a4b83cd97135b20c9e39c5c",
+      "milestone": "M0",
+      "project_item_id": null,
+      "title": "[S00.02.01] Initialize Rust workspace and repo skeleton",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/52",
+      "written_at": "2026-12-16T04:47:44Z"
+    },
+    "S00.02.02": {
+      "issue_id": 7044005079,
+      "issue_number": 51,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:foundation",
+        "type:story"
+      ],
+      "managed_sha256": "daa95c5f0a5a38538c93cdeb7cdcdead53d2f645253e0e1a3401eae9b64f496c",
+      "milestone": "M0",
+      "project_item_id": null,
+      "title": "[S00.02.02] Import agile backlog into GitHub Project",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/51",
+      "written_at": "2026-12-16T04:47:36Z"
+    },
+    "S00.02.03": {
+      "issue_id": 7044008473,
+      "issue_number": 53,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:foundation",
+        "type:story"
+      ],
+      "managed_sha256": "e281ab00296d8805e2088209429e312376e0c7963df30bf57409fb03b06e7ddb",
+      "milestone": "M0",
+      "project_item_id": null,
+      "title": "[S00.02.03] Establish minimal public CI and protected main",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/53",
+      "written_at": "2026-12-16T04:47:52Z"
+    },
+    "S00.02.04": {
+      "issue_id": 7044010196,
+      "issue_number": 54,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:foundation",
+        "gate",
+        "type:story"
+      ],
+      "managed_sha256": "15b95f6e9a421c73428d676499dd1674b2b7225328d6d9f0949bfa602b71e317",
+      "milestone": "M0",
+      "project_item_id": null,
+      "title": "[S00.02.04] Accept foundation gate",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/54",
+      "written_at": "2026-12-16T04:48:00Z"
+    },
+    "S01.01.01": {
+      "issue_id": 7044011801,
+      "issue_number": 55,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:platform",
+        "type:story"
+      ],
+      "managed_sha256": "012555f0a782266a1562bbacf3d1d9466d0d87da41cbbf21a8a86cbed538acb6",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S01.01.01] Select stable Omarchy release and hardware profiles",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/55",
+      "written_at": "2026-12-16T04:48:08Z"
+    },
+    "S01.01.02": {
+      "issue_id": 7044016864,
+      "issue_number": 58,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:platform",
+        "type:story"
+      ],
+      "managed_sha256": "19d787280eaa471fbc28b93dbc627664ec34f9a87822f9e3766347f7deb041b0",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S01.01.02] Build common overlay and package manifest",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/58",
+      "written_at": "2026-12-16T04:48:32Z"
+    },
+    "S01.02.01": {
+      "issue_id": 7044018521,
+      "issue_number": 59,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:platform",
+        "type:story"
+      ],
+      "managed_sha256": "e82df657f56c1f1b123c4fdf73e191468dccf7b6ec0fd9cb43b47f9a44dff77a",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S01.02.01] Validate upstream x86_64 baseline",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/59",
+      "written_at": "2026-12-16T04:48:40Z"
+    },
+    "S01.02.02": {
+      "issue_id": 7044026987,
+      "issue_number": 64,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:platform",
+        "type:story"
+      ],
+      "managed_sha256": "bdcd5bc626565c8b6d02e47473dca466ce24b1ee75340079306dbad7b3221ba6",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S01.02.02] Build and test x86_64 UCommOS image",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/64",
+      "written_at": "2026-12-16T04:49:20Z"
+    },
+    "S01.03.01": {
+      "issue_id": 7044020187,
+      "issue_number": 60,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:platform",
+        "type:story"
+      ],
+      "managed_sha256": "f0eb31bdb4c5fc98375060e261c54c446901765e17b7f9e61cd03fdf6eb4cf7e",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S01.03.01] Validate upstream ARM64 baseline",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/60",
+      "written_at": "2026-12-16T04:48:48Z"
+    },
+    "S01.03.02": {
+      "issue_id": 7044028757,
+      "issue_number": 65,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:platform",
+        "type:story"
+      ],
+      "managed_sha256": "0d92d43202d090f34b0c86d76fcdbbe06627c9e8cb44a4b79bef9a0da10eef48",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S01.03.02] Build and test aarch64 UCommOS image",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/65",
+      "written_at": "2026-12-16T04:49:28Z"
+    },
+    "S01.04.01": {
+      "issue_id": 7044035752,
+      "issue_number": 69,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:platform",
+        "type:story"
+      ],
+      "managed_sha256": "2d35b0e9255eb418617855bee5557504dcf454f84ae2f508ea131353723eaa43",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S01.04.01] Validate update and rollback on both ISAs",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/69",
+      "written_at": "2026-12-16T04:50:00Z"
+    },
+    "S01.04.02": {
+      "issue_id": 7044037600,
+      "issue_number": 70,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:platform",
+        "type:story"
+      ],
+      "managed_sha256": "8168bda52b81ba7656bdcf575aebd058eb6f3587a771f27cbfd1c2b03bfb8f30",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S01.04.02] Record reproducible build inputs and artifact integrity",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/70",
+      "written_at": "2026-12-16T04:50:08Z"
+    },
+    "S02.01.01": {
+      "issue_id": 7044013502,
+      "issue_number": 56,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:ai",
+        "type:story"
+      ],
+      "managed_sha256": "620c94cd1a9423651d4323e4356314dec2237dd121d37c66f1a0489331b07dd4",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S02.01.01] Define AI role permissions and risk classifier",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/56",
+      "written_at": "2026-12-16T04:48:16Z"
+    },
+    "S02.01.02": {
+      "issue_id": 7044021904,
+      "issue_number": 61,
+      "labels": [
+        "risk:R1",
+        "priority:P0",
+        "area:ai",
+        "type:story"
+      ],
+      "managed_sha256": "e7d57c87955c058d18145e08f0d7c19e250322934d5fcb8e337d8a89e648b194",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S02.01.02] Implement claim and lease workflow",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/61",
+      "written_at": "2026-12-16T04:48:56Z"
+    },
+    "S02.01.03": {
+      "issue_id": 7044023517,
+      "issue_number": 62,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:ai",
+        "type:story"
+      ],
+      "managed_sha256": "cb127242d38bc3a2796c21eae44068c2c7022eb874eee515f03fa67314b25695",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S02.01.03] Create reusable agent skills and PR template",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/62",
+      "written_at": "2026-12-16T04:49:04Z"
+    },
+    "S02.02.01": {
+      "issue_id": 7044030475,
+      "issue_number": 66,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:ai",
+        "type:story"
+      ],
+      "managed_sha256": "f94a79f607480a63f49d455a1ad0b390ad6d3216f0963879d842104608f75b17",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S02.02.01] Evaluate review providers in shadow mode",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/66",
+      "written_at": "2026-12-16T04:49:36Z"
+    },
+    "S02.02.02": {
+      "issue_id": 7044039271,
+      "issue_number": 71,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:ai",
+        "type:story"
+      ],
+      "managed_sha256": "8ccb521b1bfc9731d8acaa9b401fa5977067a4cc5d0d68a663d66a8e6a73750c",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S02.02.02] Implement trusted review report and verification gate",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/71",
+      "written_at": "2026-12-16T04:50:16Z"
+    },
+    "S02.02.03": {
+      "issue_id": 7044042763,
+      "issue_number": 73,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:ai",
+        "type:story"
+      ],
+      "managed_sha256": "bd22f2b8d9cef5695e78c4d40003d06bf1cb1902199b18ab20f5bdac9368b747",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S02.02.03] Configure protected auto-merge and merge queue",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/73",
+      "written_at": "2026-12-16T04:50:32Z"
+    },
+    "S02.03.01": {
+      "issue_id": 7044032106,
+      "issue_number": 67,
+      "labels": [
+        "risk:R1",
+        "priority:P0",
+        "area:ai",
+        "type:story"
+      ],
+      "managed_sha256": "70c5d93e48aa7e21a0723c7c66ad6632f9a37a11a34fbab32297561c1947b601",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S02.03.01] Build bounded regression triage and dedupe",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/67",
+      "written_at": "2026-12-16T04:49:44Z"
+    },
+    "S02.03.02": {
+      "issue_id": 7044046394,
+      "issue_number": 75,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:ai",
+        "type:story"
+      ],
+      "managed_sha256": "b6b07bf87cf913cbec0fc43404fdbec85be1877170adaf5b5cb6413290142b52",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S02.03.02] Demonstrate agent issue-to-merge repair loop",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/75",
+      "written_at": "2026-12-16T04:50:48Z"
+    },
+    "S02.03.03": {
+      "issue_id": 7044048124,
+      "issue_number": 76,
+      "labels": [
+        "risk:R1",
+        "priority:P0",
+        "area:ai",
+        "type:story"
+      ],
+      "managed_sha256": "5e62badcc71401391c6762c4a79037593abc1195c738813e91be7cb545a7f86b",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S02.03.03] Add agent quality and cost reporting",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/76",
+      "written_at": "2026-12-16T04:50:56Z"
+    },
+    "S03.01.01": {
+      "issue_id": 7044015212,
+      "issue_number": 57,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:quality",
+        "type:story"
+      ],
+      "managed_sha256": "73bee8489b247989771b876675bccd3b763871dfe246e031606e25cd3ae1e74c",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S03.01.01] Set up dual-native CI and evidence schema",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/57",
+      "written_at": "2026-12-16T04:48:24Z"
+    },
+    "S03.01.02": {
+      "issue_id": 7044025294,
+      "issue_number": 63,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:quality",
+        "type:story"
+      ],
+      "managed_sha256": "20ac3e2d600e0d1226c6fd1d5b79f7848aa97634221962cb88b18fa363400638",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S03.01.02] Add licensing, static security and review checks",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/63",
+      "written_at": "2026-12-16T04:49:12Z"
+    },
+    "S03.02.01": {
+      "issue_id": 7044033835,
+      "issue_number": 68,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:quality",
+        "type:story"
+      ],
+      "managed_sha256": "f13146aedb199d112708c2c0692c7480c0aba72b22560ff1e2d0e23968fb461a",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S03.02.01] Prove fork PR trust boundary",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/68",
+      "written_at": "2026-12-16T04:49:52Z"
+    },
+    "S03.02.02": {
+      "issue_id": 7044040920,
+      "issue_number": 72,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:quality",
+        "type:story"
+      ],
+      "managed_sha256": "03dd30eac4c81c3e7277cf56be323a98111c830134927125c87954c084aea37a",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S03.02.02] Threat model builds and reference labs",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/72",
+      "written_at": "2026-12-16T04:50:24Z"
+    },
+    "S04.01.01": {
+      "issue_id": 7044044607,
+      "issue_number": 74,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:release",
+        "type:story"
+      ],
+      "managed_sha256": "dbddd2c20b58278ab16c6a4df21abf4d205609d39cc3c25f3e65cf069e51fdd5",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S04.01.01] Assemble signed release evidence and docs",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/74",
+      "written_at": "2026-12-16T04:50:40Z"
+    },
+    "S04.01.02": {
+      "issue_id": 7044049711,
+      "issue_number": 77,
+      "labels": [
+        "risk:R2",
+        "priority:P0",
+        "area:release",
+        "gate",
+        "type:story"
+      ],
+      "managed_sha256": "357bb52f615e4c1910d7e1e714df8e39549e60a784541333a372d3eb07385ec0",
+      "milestone": "M1",
+      "project_item_id": null,
+      "title": "[S04.01.02] Accept M1 dual-objective gate and publish alpha",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/77",
+      "written_at": "2026-12-16T04:51:04Z"
+    },
+    "S05.01.01": {
+      "issue_id": 7044051412,
+      "issue_number": 78,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:runtime",
+        "type:story"
+      ],
+      "managed_sha256": "facfa6a8e9fdfd4bc19da09eec3ad373be8dd1cd647899fa6983ec3a1d4857ef",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[S05.01.01] Implement ELF, PE and Mach-O format detection",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/78",
+      "written_at": "2026-12-16T04:51:12Z"
+    },
+    "S05.01.02": {
+      "issue_id": 7044054873,
+      "issue_number": 80,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:runtime",
+        "type:story"
+      ],
+      "managed_sha256": "69a34cd05f9e6430761c052162d9b76608b7125e83c16616c8972b91cdd826e3",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[S05.01.02] Detect bundles, ABI and dependencies",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/80",
+      "written_at": "2026-12-16T04:51:28Z"
+    },
+    "S05.02.01": {
+      "issue_id": 7044056615,
+      "issue_number": 81,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:runtime",
+        "type:story"
+      ],
+      "managed_sha256": "2a07e11d1d2810a79999f763aa2080a627032b1e16dcf5fba72e33946fcbbe91",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[S05.02.01] Define runtime and architecture capability contracts",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/81",
+      "written_at": "2026-12-16T04:51:36Z"
+    },
+    "S05.02.02": {
+      "issue_id": 7044058337,
+      "issue_number": 82,
+      "labels": [
+        "risk:R1",
+        "priority:P1",
+        "area:runtime",
+        "type:story"
+      ],
+      "managed_sha256": "76d2ba5bbc540a18e87d56eb7d645e1d554869272babcba71e0da6d1eba704e0",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[S05.02.02] Implement inspect, plan and doctor CLI",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/82",
+      "written_at": "2026-12-16T04:51:44Z"
+    },
+    "S05.02.03": {
+      "issue_id": 7044061778,
+      "issue_number": 84,
+      "labels": [
+        "risk:R1",
+        "priority:P1",
+        "area:runtime",
+        "type:story"
+      ],
+      "managed_sha256": "85314d79176ee696fb595eb590485b9bb9a8c0e9678050d26e6e1b1b58068326",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[S05.02.03] Implement native Linux adapter and lifecycle",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/84",
+      "written_at": "2026-12-16T04:52:00Z"
+    },
+    "S06.01.01": {
+      "issue_id": 7044063537,
+      "issue_number": 85,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:cross-isa",
+        "type:story"
+      ],
+      "managed_sha256": "67f609cbc318eb70e5a89c19d0e71d1816946e20a52212ffd42407be04b58954",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[S06.01.01] Validate FEX with Linux x86_64 fixtures",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/85",
+      "written_at": "2026-12-16T04:52:08Z"
+    },
+    "S06.01.02": {
+      "issue_id": 7044066987,
+      "issue_number": 87,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:cross-isa",
+        "research",
+        "type:story"
+      ],
+      "managed_sha256": "fa82152df2cbe4ce3c4918aaa180ac0f1b5174b2e47bf89fed1dac5938d03823",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[S06.01.02] Evaluate Box64 alternative (research)",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/87",
+      "written_at": "2026-12-16T04:52:24Z"
+    },
+    "S06.02.01": {
+      "issue_id": 7044065232,
+      "issue_number": 86,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:cross-isa",
+        "type:story"
+      ],
+      "managed_sha256": "65c0765e7ffffeb585ccd9da19cd4bd8ea6bd1e174e69ff9648fa3520ffb2fb3",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[S06.02.01] Validate QEMU user with ARM64 Linux fixtures",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/86",
+      "written_at": "2026-12-16T04:52:16Z"
+    },
+    "S06.03.01": {
+      "issue_id": 7044068715,
+      "issue_number": 88,
+      "labels": [
+        "risk:R1",
+        "priority:P1",
+        "area:cross-isa",
+        "type:story"
+      ],
+      "managed_sha256": "e4a029a5c6cd6563acb401cd93da2a1b4a0a85b90bdbd3981a54d0e04d3b1972",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[S06.03.01] Integrate validated translators into planner",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/88",
+      "written_at": "2026-12-16T04:52:32Z"
+    },
+    "S06.03.02": {
+      "issue_id": 7044070441,
+      "issue_number": 89,
+      "labels": [
+        "risk:R1",
+        "priority:P1",
+        "area:cross-isa",
+        "type:story"
+      ],
+      "managed_sha256": "9cf7e7b5637824b8143515959a586a079e5cb8442438e86b5965a95b3882c000",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[S06.03.02] Publish ABI and performance baseline",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/89",
+      "written_at": "2026-12-16T04:52:40Z"
+    },
+    "S07.01.01": {
+      "issue_id": 7044059964,
+      "issue_number": 83,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:security-test",
+        "type:story"
+      ],
+      "managed_sha256": "0a702172631171511942ba25b3a8cc91bdc6e3467843303f7d0e7e729fe22004",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[S07.01.01] Design and implement least-privilege execution sandbox",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/83",
+      "written_at": "2026-12-16T04:51:52Z"
+    },
+    "S07.01.02": {
+      "issue_id": 7044053143,
+      "issue_number": 79,
+      "labels": [
+        "risk:R1",
+        "priority:P1",
+        "area:security-test",
+        "type:story"
+      ],
+      "managed_sha256": "405780962f2a8da367f35122f78ff88d18465d94e5b8792d7acd64b833ba8d3e",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[S07.01.02] Create conformance fixture registry and result schema",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/79",
+      "written_at": "2026-12-16T04:51:20Z"
+    },
+    "S07.01.03": {
+      "issue_id": 7044072214,
+      "issue_number": 90,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:security-test",
+        "gate",
+        "type:story"
+      ],
+      "managed_sha256": "535e17a7f4ac24e94f54d0ffd81b8553f54359df3db31f78bfe684cd135c450d",
+      "milestone": "M2",
+      "project_item_id": null,
+      "title": "[S07.01.03] Accept M2 universal runtime gate",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/90",
+      "written_at": "2026-12-16T04:52:48Z"
+    },
+    "S08.01.01": {
+      "issue_id": 7044073958,
+      "issue_number": 91,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:windows",
+        "type:story"
+      ],
+      "managed_sha256": "6f7055f430c6d1f1e6a343de2a4e20f4462798488bdd5d8e15c35bff5267bc18",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[S08.01.01] Pin Wine and create per-app prefix adapter",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/91",
+      "written_at": "2026-12-16T04:52:56Z"
+    },
+    "S08.01.02": {
+      "issue_id": 7044077365,
+      "issue_number": 93,
+      "labels": [
+        "risk:R1",
+        "priority:P1",
+        "area:windows",
+        "type:story"
+      ],
+      "managed_sha256": "0b0c75c5bf41a6969cbd0b26169f5d8081ed6c3cf576075dd33fcdc2b1ab3f08",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[S08.01.02] Run Windows x64 on x86_64 Linux",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/93",
+      "written_at": "2026-12-16T04:53:12Z"
+    },
+    "S08.01.03": {
+      "issue_id": 7044079029,
+      "issue_number": 94,
+      "labels": [
+        "risk:R1",
+        "priority:P1",
+        "area:windows",
+        "type:story"
+      ],
+      "managed_sha256": "3577fe09ece2fb15d0e46ac2aa06d5d412dfdf80ee3a39175f103a6a74ff5e69",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[S08.01.03] Run Windows ARM64 on ARM64 Linux",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/94",
+      "written_at": "2026-12-16T04:53:20Z"
+    },
+    "S08.02.01": {
+      "issue_id": 7044080748,
+      "issue_number": 95,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:windows",
+        "research",
+        "type:story"
+      ],
+      "managed_sha256": "cea85bf4867293ed465388282c72fc99e44c7744b572814bd9e3e04272bc02b6",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[S08.02.01] Integrate Wine+FEX ARM64EC path",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/95",
+      "written_at": "2026-12-16T04:53:28Z"
+    },
+    "S08.02.02": {
+      "issue_id": 7044082428,
+      "issue_number": 96,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:windows",
+        "research",
+        "type:story"
+      ],
+      "managed_sha256": "40ed0580abb0f4000436fa19729cca6725002d1ee559ff6031eff5fd9b055b84",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[S08.02.02] Evaluate ARM64 Wine under QEMU user on x86",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/96",
+      "written_at": "2026-12-16T04:53:36Z"
+    },
+    "S08.03.01": {
+      "issue_id": 7044089344,
+      "issue_number": 100,
+      "labels": [
+        "risk:R1",
+        "priority:P1",
+        "area:windows",
+        "type:story"
+      ],
+      "managed_sha256": "c84d768ac5d0cbee19e99d61aa25ed50f3e26af504387aec587498b6b435849f",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[S08.03.01] Integrate Wine tests and Windows oracle",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/100",
+      "written_at": "2026-12-16T04:54:08Z"
+    },
+    "S08.03.02": {
+      "issue_id": 7044091172,
+      "issue_number": 101,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:windows",
+        "type:story"
+      ],
+      "managed_sha256": "aa6dc58ee7cc47bc6c113518a39434c452a1a8594e7073ec510a41a1d88fad22",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[S08.03.02] Evaluate Proton game runtime",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/101",
+      "written_at": "2026-12-16T04:54:16Z"
+    },
+    "S08.03.03": {
+      "issue_id": 7044093022,
+      "issue_number": 102,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:windows",
+        "gate",
+        "type:story"
+      ],
+      "managed_sha256": "9ed66b5473982bb27f2d2bb708466a40cba4a78e128495f209a10766d285b0f0",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[S08.03.03] Accept M3 Windows gate",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/102",
+      "written_at": "2026-12-16T04:54:24Z"
+    },
+    "S09.01.01": {
+      "issue_id": 7044084128,
+      "issue_number": 97,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:graphics",
+        "type:story"
+      ],
+      "managed_sha256": "90b66a0b469c80837b813a9d963b8b09a280c139f7873b3d5a766d485af8a5b2",
+      "milestone": "M3",
+      "project_item_id": null,
+      "title": "[S09.01.01] Probe Vulkan/Mesa and validate DXVK/VKD3D",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/97",
+      "written_at": "2026-12-16T04:53:44Z"
+    },
+    "S10.01.01": {
+      "issue_id": 7044075688,
+      "issue_number": 92,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:macos",
+        "research",
+        "type:story"
+      ],
+      "managed_sha256": "b9b1ed56e72e8fc7cc1470f327d84ccf449b8bc3ca2410b3280274825f74fd52",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[S10.01.01] Evaluate Darling pinned x86 and ARM builds (research)",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/92",
+      "written_at": "2026-12-16T04:53:04Z"
+    },
+    "S10.01.02": {
+      "issue_id": 7044095023,
+      "issue_number": 103,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:macos",
+        "type:story"
+      ],
+      "managed_sha256": "3194c0ce69e8d61d1aa015355625a3c08ad8af37b1bd839322467a26321874cb",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[S10.01.02] Implement Darling adapter and CLI fixture",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/103",
+      "written_at": "2026-12-16T04:54:32Z"
+    },
+    "S10.01.03": {
+      "issue_id": 7044096992,
+      "issue_number": 104,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:macos",
+        "research",
+        "type:story"
+      ],
+      "managed_sha256": "8beef06ebdb984b150c907528c1f8a8f8c7ed6d6deca4fc0241ff17340639b5b",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[S10.01.03] Validate basic AppKit GUI and Metal feasibility (research)",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/104",
+      "written_at": "2026-12-16T04:54:40Z"
+    },
+    "S10.02.01": {
+      "issue_id": 7044085876,
+      "issue_number": 98,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:macos",
+        "research",
+        "type:story"
+      ],
+      "managed_sha256": "815427344890957653b4d0b8610295eed3bf511c17122e330bbb5f31d33e6ff4",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[S10.02.01] Investigate x64 macOS guest on ARM64",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/98",
+      "written_at": "2026-12-16T04:53:52Z"
+    },
+    "S10.02.02": {
+      "issue_id": 7044087581,
+      "issue_number": 99,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:macos",
+        "research",
+        "type:story"
+      ],
+      "managed_sha256": "d93d8c5baac3efcc905d13578d8cd0f3f796d0987350ce047bc6c78275efdbff",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[S10.02.02] Investigate ARM64 macOS guest on x64",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/99",
+      "written_at": "2026-12-16T04:54:00Z"
+    },
+    "S10.03.01": {
+      "issue_id": 7044098916,
+      "issue_number": 105,
+      "labels": [
+        "risk:R1",
+        "priority:P1",
+        "area:macos",
+        "type:story"
+      ],
+      "managed_sha256": "7f1e7b4b3fce01d932b1aa6db6a2167b80a073993af1afce0cc72db7c6a23211",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[S10.03.01] Compare Darling with legal macOS reference",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/105",
+      "written_at": "2026-12-16T04:54:48Z"
+    },
+    "S11.01.01": {
+      "issue_id": 7044100792,
+      "issue_number": 106,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:desktop",
+        "type:story"
+      ],
+      "managed_sha256": "b6bea8362e4a7da2b178547853280ea09cd0d44e3205b039b8895895307cf49e",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[S11.01.01] Install and manage versioned app runtimes",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/106",
+      "written_at": "2026-12-16T04:54:56Z"
+    },
+    "S11.01.02": {
+      "issue_id": 7044102561,
+      "issue_number": 107,
+      "labels": [
+        "risk:R1",
+        "priority:P1",
+        "area:desktop",
+        "type:story"
+      ],
+      "managed_sha256": "96b7276c874cd4e58a3b9035837b3befcee98d17fbb0b4a4a29d100b076615aa",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[S11.01.02] Integrate Omarchy desktop launchers and portals",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/107",
+      "written_at": "2026-12-16T04:55:04Z"
+    },
+    "S11.01.03": {
+      "issue_id": 7044104269,
+      "issue_number": 108,
+      "labels": [
+        "risk:R2",
+        "priority:P1",
+        "area:desktop",
+        "gate",
+        "type:story"
+      ],
+      "managed_sha256": "de45037acef954c134fd1b22a08a779f315fdca0c51ed28c4f74988eb463a733",
+      "milestone": "M4",
+      "project_item_id": null,
+      "title": "[S11.01.03] Accept M4 multi-OS gate",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/108",
+      "written_at": "2026-12-16T04:55:12Z"
+    },
+    "S12.01.01": {
+      "issue_id": 7044106024,
+      "issue_number": 109,
+      "labels": [
+        "risk:R2",
+        "priority:P2",
+        "area:mobile",
+        "type:story"
+      ],
+      "managed_sha256": "29495b98dd469f961b730afc6d8c7a7068ed2e09f121b57da0568fe4b0f9d44a",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[S12.01.01] Define shared Android/iOS lifecycle and input interfaces",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/109",
+      "written_at": "2026-12-16T04:55:20Z"
+    },
+    "S13.01.01": {
+      "issue_id": 7044107950,
+      "issue_number": 110,
+      "labels": [
+        "risk:R2",
+        "priority:P2",
+        "area:android",
+        "type:story"
+      ],
+      "managed_sha256": "ce46b5bbd8ae16b34ae8b8acc328c35eb4fbeff6ffbda7bd240344c26af1561e",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[S13.01.01] Evaluate Waydroid on both host ISAs",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/110",
+      "written_at": "2026-12-16T04:55:28Z"
+    },
+    "S13.01.02": {
+      "issue_id": 7044111597,
+      "issue_number": 112,
+      "labels": [
+        "risk:R2",
+        "priority:P2",
+        "area:android",
+        "type:story"
+      ],
+      "managed_sha256": "0cab279592b25faec8b3c5f059a7fcdff98079e60802169305c8490e50f29842",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[S13.01.02] Run lawful APK fixture with shared adapter",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/112",
+      "written_at": "2026-12-16T04:55:44Z"
+    },
+    "S14.01.01": {
+      "issue_id": 7044109750,
+      "issue_number": 111,
+      "labels": [
+        "risk:R2",
+        "priority:P2",
+        "area:ios",
+        "research",
+        "type:story"
+      ],
+      "managed_sha256": "025b225b00d221ee3c458491972fb479c907ce2e462088fd368396a8ba65da5e",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[S14.01.01] Evaluate touchHLE and Darling reusable components (research)",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/111",
+      "written_at": "2026-12-16T04:55:36Z"
+    },
+    "S14.01.02": {
+      "issue_id": 7044113425,
+      "issue_number": 113,
+      "labels": [
+        "risk:R2",
+        "priority:P2",
+        "area:ios",
+        "research",
+        "type:story"
+      ],
+      "managed_sha256": "1857e0ef08ad881fc0a164519c140ad99bb8746b29abdd564cd94b1e0fe72236",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[S14.01.02] Build limited iOS proof of concept (research)",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/113",
+      "written_at": "2026-12-16T04:55:52Z"
+    },
+    "S14.01.03": {
+      "issue_id": 7044115300,
+      "issue_number": 114,
+      "labels": [
+        "risk:R2",
+        "priority:P2",
+        "area:ios",
+        "research",
+        "type:story"
+      ],
+      "managed_sha256": "25307b37dbcf28662aced5347d00dbee20279ba8b3970c50ab805d62a40122bd",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[S14.01.03] Assess modern ARM64 IPA feasibility (research)",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/114",
+      "written_at": "2026-12-16T04:56:00Z"
+    },
+    "S14.02.01": {
+      "issue_id": 7044117107,
+      "issue_number": 115,
+      "labels": [
+        "risk:R2",
+        "priority:P2",
+        "area:ios",
+        "gate",
+        "type:story"
+      ],
+      "managed_sha256": "11c95af17da21bf7de4823330696745190bb9fdbadc265a0555c07ec87289716",
+      "milestone": "M5",
+      "project_item_id": null,
+      "title": "[S14.02.01] Accept M5 Android+iOS parallel delivery gate",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/115",
+      "written_at": "2026-12-16T04:56:08Z"
+    },
+    "S15.01.01": {
+      "issue_id": 7044118985,
+      "issue_number": 116,
+      "labels": [
+        "risk:R2",
+        "priority:P2",
+        "area:expansion",
+        "research",
+        "type:story"
+      ],
+      "managed_sha256": "f52c4974691b9fe626ffbdd899b005aaa916007a099571fe008f129cd6427f8b",
+      "milestone": "M6",
+      "project_item_id": null,
+      "title": "[S15.01.01] Evaluate OpenHarmony runtime and ACTS (research)",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/116",
+      "written_at": "2026-12-16T04:56:16Z"
+    },
+    "S15.01.02": {
+      "issue_id": 7044120790,
+      "issue_number": 117,
+      "labels": [
+        "risk:R2",
+        "priority:P2",
+        "area:expansion",
+        "research",
+        "type:story"
+      ],
+      "managed_sha256": "eb89d31778a3503f3039ab898a1a3a2084d4a6dbedec8ded39fcdd2fdb989b55",
+      "milestone": "M6",
+      "project_item_id": null,
+      "title": "[S15.01.02] Prototype lawful HAP fixture (research)",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/117",
+      "written_at": "2026-12-16T04:56:24Z"
+    },
+    "S15.02.01": {
+      "issue_id": 7044122518,
+      "issue_number": 118,
+      "labels": [
+        "risk:R1",
+        "priority:P2",
+        "area:expansion",
+        "type:story"
+      ],
+      "managed_sha256": "bbd8ebf8b7399b1db77d29bde737129105dee68321bf0e4601bccf79d6962305",
+      "milestone": "M6",
+      "project_item_id": null,
+      "title": "[S15.02.01] Operate compatibility regression backlog and dashboard",
+      "url": "https://github.com/UCommOS/u-comm-os/issues/118",
+      "written_at": "2026-12-16T04:56:32Z"
+    }
+  },
+  "project_number": 1,
+  "repository": "UCommOS/u-comm-os",
+  "schema_version": 1
+}

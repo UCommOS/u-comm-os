@@ -1,0 +1,36 @@
+# sha256 of the planning pack as it was imported unchanged on 2026-12-16 (commit 3a8abcb).
+# This is the provenance of that import, not an integrity check of the current tree:
+# documents may change afterwards through reviewed pull requests. Three have so far:
+# MASTER_PLAN.md, docs/adr/README.md and docs/backlog/README.md. The files the importer
+# reads are backlog.json and the epic files; check them with:
+#     rg '  docs/backlog/(E[0-9]+\.md|backlog\.json)$' docs/SEED_SHA256SUMS | sha256sum -c -
+b25d568bece722cc506976f0489b549bc9ce1fe6dc7f89aa4574f2a5deeb4a4e  AGENTS.md
+701cf373564819e5ba3d478f903e104dcdc4b08c6ca510b40c8c72ff4f1547c2  MASTER_PLAN.md
+119a512d15a197e8af959e4bae6edc3c1455b1667e87ad90107147ad0f396292  docs/01-architecture.md
+ad42bbe2acaf571ca592fed80a0fd597d5af7cf8cf65d5118a1cae420750ed5d  docs/02-platform.md
+b20277659ac0b39c29be6414c1607ec09b2a09ae6793fbb60360b129b7b5659c  docs/03-ai-engineering.md
+02e6431b5e5027a9c2ea245fec2d44917cccac833a3058699063aa8a6d0db1f9  docs/04-quality-security.md
+092fa7c5d2d9f764cfd55c3178328c640ca2261778535e21808f3ab8eef588b9  docs/05-roadmap.md
+6760d7e81d20e1e076a57a4ef656873af7fd8519db74d50b75c80cd753cb14c4  docs/06-repository.md
+2000edd0a435e8df5cb26b51fa79bc7d57cb8541d73fe462f4ffaa69e22908b9  docs/07-compatibility.md
+7d840dca5f0b68b59978ae36155be8a856826efd477212b43cfb95d58ff217ad  docs/08-github-project.md
+aa765187a6f5af8d2b40a51df24664215971467cb0134c47097b7bdb551c24bf  docs/09-sources.md
+2d079c9a7912d863f467315330e4c370e0a89becb12316d61d2b7ea9a71d6732  docs/adr/README.md
+10096fcb492f934e196cefbf012be3ebd97e1dd4a89f6025cbcecba15e760c3c  docs/backlog/E00.md
+4f68fc8f9b475588bd75e07ef5a4a3806838d4e9556c1661c6a252ecba02cec3  docs/backlog/E01.md
+36254e9736802e281f352db9df1352d52f505440c99c03b7c959895faa51220a  docs/backlog/E02.md
+926ddaabb811da677304733042afe42341cd867e248467f0513a638587ff5317  docs/backlog/E03.md
+c6dd1a296d781cffc7d1e984a87ee7e89d8a922473d83194569b8087dff6b6da  docs/backlog/E04.md
+e576a5ef6cfaeb6a915469e84aead758868ab0c2789ce92d640f4a4b5f999ab5  docs/backlog/E05.md
+018e4254267ae9894e761dea8e72831ffcde45cc84d3f9e02a6087aaaa709626  docs/backlog/E06.md
+def739223a880fdf9601a332e344a6674b3cbe92535791bf8d9196171a591588  docs/backlog/E07.md
+544301d501054a4de73c1186cb10dfb47001315c284d0ef097102960e523f424  docs/backlog/E08.md
+2cb4e58ac2dddc73b1a4c3a7bb212c6317327849117baf8e9c012c987e6c168c  docs/backlog/E09.md
+f43f7e457750cbefbad93c7a6b392d85814390bfbf2f584d633d30eeaad502d4  docs/backlog/E10.md
+6d9709b63ac28aa5487617e100408b47d124f0c9ac6bacf2569d45d4e47f3528  docs/backlog/E11.md
+280191d44399b9c5741c285eb6f1b7f6b1d56be946dcb79cafd8ea721107fbb8  docs/backlog/E12.md
+f1fb3c932485ff3bfe3211ecaf22362d9b21100667e45d108b13c9f282eb2849  docs/backlog/E13.md
+894ea10b757692b2d9794429b8e4fe46799ee0273d58db6bd0f8b9dace485184  docs/backlog/E14.md
+e85ac19ea02beb200296a2548b8a6f243c759ac6a3e680130cff78be265f9eb5  docs/backlog/E15.md
+c803302b9e00a192ca17d88d630900b9425fe56ce96917b9dd38b3b8e87bdf14  docs/backlog/README.md
+ff7cfa38cbaf68fbebffdad9ebeecf5846a4943e946696eea13b04e2a43afebc  docs/backlog/backlog.json

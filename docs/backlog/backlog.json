@@ -1,0 +1,2233 @@
+{
+  "schema_version": 1,
+  "repository": "UCommOS/u-comm-os",
+  "project_number": 1,
+  "status": "planned",
+  "milestone_gates": {
+    "M0": "S00.02.04",
+    "M1": "S04.01.02",
+    "M2": "S07.01.03",
+    "M3": "S08.03.03",
+    "M4": "S11.01.03",
+    "M5": "S14.02.01",
+    "M6": "owner-reviewed expansion evidence"
+  },
+  "epics": [
+    {
+      "id": "E00",
+      "type": "epic",
+      "title": "Foundation & governance",
+      "area": "Foundation",
+      "milestone": "M0",
+      "priority": "P0"
+    },
+    {
+      "id": "E01",
+      "type": "epic",
+      "title": "Omarchy platform and native hardware",
+      "area": "Platform",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "E02",
+      "type": "epic",
+      "title": "AI engineering and self-iteration",
+      "area": "AI",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "E03",
+      "type": "epic",
+      "title": "Quality, security and CI",
+      "area": "Quality",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "E04",
+      "type": "epic",
+      "title": "Release and distribution",
+      "area": "Release",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "E05",
+      "type": "epic",
+      "title": "Universal application runtime core",
+      "area": "Runtime",
+      "milestone": "M2",
+      "priority": "P1"
+    },
+    {
+      "id": "E06",
+      "type": "epic",
+      "title": "Cross-ISA execution",
+      "area": "Cross-ISA",
+      "milestone": "M2",
+      "priority": "P1"
+    },
+    {
+      "id": "E07",
+      "type": "epic",
+      "title": "Application isolation and conformance",
+      "area": "Security/test",
+      "milestone": "M2",
+      "priority": "P1"
+    },
+    {
+      "id": "E08",
+      "type": "epic",
+      "title": "Windows runtime and Proton",
+      "area": "Windows",
+      "milestone": "M3",
+      "priority": "P1"
+    },
+    {
+      "id": "E09",
+      "type": "epic",
+      "title": "Graphics compatibility",
+      "area": "Graphics",
+      "milestone": "M3",
+      "priority": "P1"
+    },
+    {
+      "id": "E10",
+      "type": "epic",
+      "title": "macOS compatibility",
+      "area": "macOS",
+      "milestone": "M4",
+      "priority": "P1"
+    },
+    {
+      "id": "E11",
+      "type": "epic",
+      "title": "Unified app and desktop integration",
+      "area": "Desktop",
+      "milestone": "M4",
+      "priority": "P1"
+    },
+    {
+      "id": "E12",
+      "type": "epic",
+      "title": "Mobile shared platform",
+      "area": "Mobile",
+      "milestone": "M5",
+      "priority": "P2"
+    },
+    {
+      "id": "E13",
+      "type": "epic",
+      "title": "Android runtime",
+      "area": "Android",
+      "milestone": "M5",
+      "priority": "P2"
+    },
+    {
+      "id": "E14",
+      "type": "epic",
+      "title": "iOS/iPadOS runtime",
+      "area": "iOS",
+      "milestone": "M5",
+      "priority": "P2"
+    },
+    {
+      "id": "E15",
+      "type": "epic",
+      "title": "OpenHarmony and continuous improvement",
+      "area": "Expansion",
+      "milestone": "M6",
+      "priority": "P2"
+    }
+  ],
+  "features": [
+    {
+      "id": "F00.01",
+      "type": "feature",
+      "title": "Project charter and decision records",
+      "parent": "E00",
+      "area": "Foundation",
+      "milestone": "M0",
+      "priority": "P0"
+    },
+    {
+      "id": "F00.02",
+      "type": "feature",
+      "title": "Bootstrap workspace and tracking",
+      "parent": "E00",
+      "area": "Foundation",
+      "milestone": "M0",
+      "priority": "P0"
+    },
+    {
+      "id": "F01.01",
+      "type": "feature",
+      "title": "Version-pinned upstream baseline",
+      "parent": "E01",
+      "area": "Platform",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "F01.02",
+      "type": "feature",
+      "title": "x86_64 image and boot",
+      "parent": "E01",
+      "area": "Platform",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "F01.03",
+      "type": "feature",
+      "title": "aarch64 image and boot",
+      "parent": "E01",
+      "area": "Platform",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "F01.04",
+      "type": "feature",
+      "title": "Upgrade, recovery and reproducibility",
+      "parent": "E01",
+      "area": "Platform",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "F02.01",
+      "type": "feature",
+      "title": "Agent contracts and scheduling",
+      "parent": "E02",
+      "area": "AI",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "F02.02",
+      "type": "feature",
+      "title": "Independent review and merge automation",
+      "parent": "E02",
+      "area": "AI",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "F02.03",
+      "type": "feature",
+      "title": "Self-iteration feedback loop",
+      "parent": "E02",
+      "area": "AI",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "F03.01",
+      "type": "feature",
+      "title": "Deterministic checks and dual-ISA CI",
+      "parent": "E03",
+      "area": "Quality",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "F03.02",
+      "type": "feature",
+      "title": "Trust and branch protection",
+      "parent": "E03",
+      "area": "Quality",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "F04.01",
+      "type": "feature",
+      "title": "Initial release gate",
+      "parent": "E04",
+      "area": "Release",
+      "milestone": "M1",
+      "priority": "P0"
+    },
+    {
+      "id": "F05.01",
+      "type": "feature",
+      "title": "Safe binary inspection",
+      "parent": "E05",
+      "area": "Runtime",
+      "milestone": "M2",
+      "priority": "P1"
+    },
+    {
+      "id": "F05.02",
+      "type": "feature",
+      "title": "Planner and native runtime",
+      "parent": "E05",
+      "area": "Runtime",
+      "milestone": "M2",
+      "priority": "P1"
+    },
+    {
+      "id": "F06.01",
+      "type": "feature",
+      "title": "x86_64 guest on aarch64 host",
+      "parent": "E06",
+      "area": "Cross-ISA",
+      "milestone": "M2",
+      "priority": "P1"
+    },
+    {
+      "id": "F06.02",
+      "type": "feature",
+      "title": "aarch64 guest on x86_64 host",
+      "parent": "E06",
+      "area": "Cross-ISA",
+      "milestone": "M2",
+      "priority": "P1"
+    },
+    {
+      "id": "F06.03",
+      "type": "feature",
+      "title": "Execution backend integration",
+      "parent": "E06",
+      "area": "Cross-ISA",
+      "milestone": "M2",
+      "priority": "P1"
+    },
+    {
+      "id": "F07.01",
+      "type": "feature",
+      "title": "Sandbox and testing core",
+      "parent": "E07",
+      "area": "Security/test",
+      "milestone": "M2",
+      "priority": "P1"
+    },
+    {
+      "id": "F08.01",
+      "type": "feature",
+      "title": "Wine same-ISA runtime",
+      "parent": "E08",
+      "area": "Windows",
+      "milestone": "M3",
+      "priority": "P1"
+    },
+    {
+      "id": "F08.02",
+      "type": "feature",
+      "title": "Cross-ISA Windows",
+      "parent": "E08",
+      "area": "Windows",
+      "milestone": "M3",
+      "priority": "P1"
+    },
+    {
+      "id": "F08.03",
+      "type": "feature",
+      "title": "Conformance and gaming",
+      "parent": "E08",
+      "area": "Windows",
+      "milestone": "M3",
+      "priority": "P1"
+    },
+    {
+      "id": "F09.01",
+      "type": "feature",
+      "title": "GPU and graphics adapters",
+      "parent": "E09",
+      "area": "Graphics",
+      "milestone": "M3",
+      "priority": "P1"
+    },
+    {
+      "id": "F10.01",
+      "type": "feature",
+      "title": "Darling native runtime",
+      "parent": "E10",
+      "area": "macOS",
+      "milestone": "M4",
+      "priority": "P1"
+    },
+    {
+      "id": "F10.02",
+      "type": "feature",
+      "title": "Darling cross-ISA investigation",
+      "parent": "E10",
+      "area": "macOS",
+      "milestone": "M4",
+      "priority": "P1"
+    },
+    {
+      "id": "F10.03",
+      "type": "feature",
+      "title": "macOS conformance",
+      "parent": "E10",
+      "area": "macOS",
+      "milestone": "M4",
+      "priority": "P1"
+    },
+    {
+      "id": "F11.01",
+      "type": "feature",
+      "title": "Application management and desktop portals",
+      "parent": "E11",
+      "area": "Desktop",
+      "milestone": "M4",
+      "priority": "P1"
+    },
+    {
+      "id": "F12.01",
+      "type": "feature",
+      "title": "Shared mobile lifecycle",
+      "parent": "E12",
+      "area": "Mobile",
+      "milestone": "M5",
+      "priority": "P2"
+    },
+    {
+      "id": "F13.01",
+      "type": "feature",
+      "title": "Waydroid integration",
+      "parent": "E13",
+      "area": "Android",
+      "milestone": "M5",
+      "priority": "P2"
+    },
+    {
+      "id": "F14.01",
+      "type": "feature",
+      "title": "iOS high-level emulation and Darwin reuse",
+      "parent": "E14",
+      "area": "iOS",
+      "milestone": "M5",
+      "priority": "P2"
+    },
+    {
+      "id": "F14.02",
+      "type": "feature",
+      "title": "Joint mobile gate",
+      "parent": "E14",
+      "area": "iOS",
+      "milestone": "M5",
+      "priority": "P2"
+    },
+    {
+      "id": "F15.01",
+      "type": "feature",
+      "title": "Harmony feasibility",
+      "parent": "E15",
+      "area": "Expansion",
+      "milestone": "M6",
+      "priority": "P2"
+    },
+    {
+      "id": "F15.02",
+      "type": "feature",
+      "title": "Compatibility improvement",
+      "parent": "E15",
+      "area": "Expansion",
+      "milestone": "M6",
+      "priority": "P2"
+    }
+  ],
+  "stories": [
+    {
+      "id": "S00.01.01",
+      "type": "story",
+      "title": "Inspect repository and approve scope",
+      "parent": "F00.01",
+      "epic": "E00",
+      "area": "Foundation",
+      "milestone": "M0",
+      "priority": "P0",
+      "dependencies": [],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to inspect repository and approve scope so the Foundation capability is verifiable and maintainable.",
+      "scope": "Inspect repository and approve scope. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Record local/remote state, existing changes, actual permissions, owner approval of scope and initial ADR register; no destructive edits.",
+      "testing": "Record local/remote state, existing changes, actual permissions, owner approval of scope and initial ADR register; no destructive edits. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S00.01.02",
+      "type": "story",
+      "title": "Publish governance and license policy",
+      "parent": "F00.01",
+      "epic": "E00",
+      "area": "Foundation",
+      "milestone": "M0",
+      "priority": "P0",
+      "dependencies": [
+        "S00.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to publish governance and license policy so the Foundation capability is verifiable and maintainable.",
+      "scope": "Publish governance and license policy. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Review license texts, DCO, AI provenance, clean-room, SECURITY and CODEOWNERS policies; run SPDX/REUSE check on seed files.",
+      "testing": "Review license texts, DCO, AI provenance, clean-room, SECURITY and CODEOWNERS policies; run SPDX/REUSE check on seed files. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S00.02.01",
+      "type": "story",
+      "title": "Initialize Rust workspace and repo skeleton",
+      "parent": "F00.02",
+      "epic": "E00",
+      "area": "Foundation",
+      "milestone": "M0",
+      "priority": "P0",
+      "dependencies": [
+        "S00.01.02"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to initialize Rust workspace and repo skeleton so the Foundation capability is verifiable and maintainable.",
+      "scope": "Initialize Rust workspace and repo skeleton. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Pinned toolchain and minimal CLI compile/test on both native ISAs; no empty speculative modules; reviewable first commit.",
+      "testing": "Pinned toolchain and minimal CLI compile/test on both native ISAs; no empty speculative modules; reviewable first commit. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S00.02.02",
+      "type": "story",
+      "title": "Import agile backlog into GitHub Project",
+      "parent": "F00.02",
+      "epic": "E00",
+      "area": "Foundation",
+      "milestone": "M0",
+      "priority": "P0",
+      "dependencies": [
+        "S00.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to import agile backlog into GitHub Project so the Foundation capability is verifiable and maintainable.",
+      "scope": "Import agile backlog into GitHub Project. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Dry-run approved; all stable IDs unique, parent/dependency refs resolved, project membership verified; second run creates zero duplicates.",
+      "testing": "Dry-run approved; all stable IDs unique, parent/dependency refs resolved, project membership verified; second run creates zero duplicates. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S00.02.03",
+      "type": "story",
+      "title": "Establish minimal public CI and protected main",
+      "parent": "F00.02",
+      "epic": "E00",
+      "area": "Foundation",
+      "milestone": "M0",
+      "priority": "P0",
+      "dependencies": [
+        "S00.02.01",
+        "S00.01.02"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to establish minimal public CI and protected main so the Foundation capability is verifiable and maintainable.",
+      "scope": "Establish minimal public CI and protected main. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Native x86 and ARM jobs green for exact SHA; rulesets staged after checks exist; negative direct-push/failing-PR tests and owner approval recorded.",
+      "testing": "Native x86 and ARM jobs green for exact SHA; rulesets staged after checks exist; negative direct-push/failing-PR tests and owner approval recorded. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S00.02.04",
+      "type": "story",
+      "title": "Accept foundation gate",
+      "parent": "F00.02",
+      "epic": "E00",
+      "area": "Foundation",
+      "milestone": "M0",
+      "priority": "P0",
+      "dependencies": [
+        "S00.02.02",
+        "S00.02.03"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to accept foundation gate so the Foundation capability is verifiable and maintainable.",
+      "scope": "Accept foundation gate. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Owner reviews bootstrap PR, policies, issue sync and CI evidence; no unapproved first commit or auto-merge.",
+      "testing": "Owner reviews bootstrap PR, policies, issue sync and CI evidence; no unapproved first commit or auto-merge. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S01.01.01",
+      "type": "story",
+      "title": "Select stable Omarchy release and hardware profiles",
+      "parent": "F01.01",
+      "epic": "E01",
+      "area": "Platform",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S00.02.04"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to select stable Omarchy release and hardware profiles so the Platform capability is verifiable and maintainable.",
+      "scope": "Select stable Omarchy release and hardware profiles. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Verify upstream release checksums/license, package repositories and supported boards; lock commit and both architectures; select real reference devices.",
+      "testing": "Verify upstream release checksums/license, package repositories and supported boards; lock commit and both architectures; select real reference devices. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S01.01.02",
+      "type": "story",
+      "title": "Build common overlay and package manifest",
+      "parent": "F01.01",
+      "epic": "E01",
+      "area": "Platform",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S01.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to build common overlay and package manifest so the Platform capability is verifiable and maintainable.",
+      "scope": "Build common overlay and package manifest. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Shared and per-ISA package manifests, UCommOS branding and CLI package; license ledger; no unpinned remote root script.",
+      "testing": "Shared and per-ISA package manifests, UCommOS branding and CLI package; license ledger; no unpinned remote root script. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S01.02.01",
+      "type": "story",
+      "title": "Validate upstream x86_64 baseline",
+      "parent": "F01.02",
+      "epic": "E01",
+      "area": "Platform",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S01.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to validate upstream x86_64 baseline so the Platform capability is verifiable and maintainable.",
+      "scope": "Validate upstream x86_64 baseline. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Disposable UEFI VM boots, correct uname, login, desktop and package inventory; record exact source.",
+      "testing": "Disposable UEFI VM boots, correct uname, login, desktop and package inventory; record exact source. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S01.02.02",
+      "type": "story",
+      "title": "Build and test x86_64 UCommOS image",
+      "parent": "F01.02",
+      "epic": "E01",
+      "area": "Platform",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S01.02.01",
+        "S01.01.02"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to build and test x86_64 UCommOS image so the Platform capability is verifiable and maintainable.",
+      "scope": "Build and test x86_64 UCommOS image. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Fresh image installs on scratch VM and boots/reboots to GUI; native ELF, network, storage, shutdown evidence; physical PC test documented.",
+      "testing": "Fresh image installs on scratch VM and boots/reboots to GUI; native ELF, network, storage, shutdown evidence; physical PC test documented. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S01.03.01",
+      "type": "story",
+      "title": "Validate upstream ARM64 baseline",
+      "parent": "F01.03",
+      "epic": "E01",
+      "area": "Platform",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S01.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to validate upstream ARM64 baseline so the Platform capability is verifiable and maintainable.",
+      "scope": "Validate upstream ARM64 baseline. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Supported ARM profile boots; record uname, package gaps, boot firmware, GUI and exact device/VM limits.",
+      "testing": "Supported ARM profile boots; record uname, package gaps, boot firmware, GUI and exact device/VM limits. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S01.03.02",
+      "type": "story",
+      "title": "Build and test aarch64 UCommOS image",
+      "parent": "F01.03",
+      "epic": "E01",
+      "area": "Platform",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S01.03.01",
+        "S01.01.02"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to build and test aarch64 UCommOS image so the Platform capability is verifiable and maintainable.",
+      "scope": "Build and test aarch64 UCommOS image. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Fresh image installs on scratch target, boots/reboots to GUI; native ELF, network and storage; test on selected supported physical board and document limitations.",
+      "testing": "Fresh image installs on scratch target, boots/reboots to GUI; native ELF, network and storage; test on selected supported physical board and document limitations. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S01.04.01",
+      "type": "story",
+      "title": "Validate update and rollback on both ISAs",
+      "parent": "F01.04",
+      "epic": "E01",
+      "area": "Platform",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S01.02.02",
+        "S01.03.02"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to validate update and rollback on both ISAs so the Platform capability is verifiable and maintainable.",
+      "scope": "Validate update and rollback on both ISAs. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Upgrade from pinned prior baseline, preserve user data, recover from deliberate failed update on both reference profiles; document recovery.",
+      "testing": "Upgrade from pinned prior baseline, preserve user data, recover from deliberate failed update on both reference profiles; document recovery. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S01.04.02",
+      "type": "story",
+      "title": "Record reproducible build inputs and artifact integrity",
+      "parent": "F01.04",
+      "epic": "E01",
+      "area": "Platform",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S01.02.02",
+        "S01.03.02"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to record reproducible build inputs and artifact integrity so the Platform capability is verifiable and maintainable.",
+      "scope": "Record reproducible build inputs and artifact integrity. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Lock package snapshots/versions and tools; repeat build; compare manifest and hashes or explain nonidentical bytes; verify image checksums.",
+      "testing": "Lock package snapshots/versions and tools; repeat build; compare manifest and hashes or explain nonidentical bytes; verify image checksums. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S02.01.01",
+      "type": "story",
+      "title": "Define AI role permissions and risk classifier",
+      "parent": "F02.01",
+      "epic": "E02",
+      "area": "AI",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S00.02.04"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to define AI role permissions and risk classifier so the AI capability is verifiable and maintainable.",
+      "scope": "Define AI role permissions and risk classifier. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Approved role matrix, path-based risk tiers, least privilege, no author self-approval; test policy on R0/R1/R2 cases.",
+      "testing": "Approved role matrix, path-based risk tiers, least privilege, no author self-approval; test policy on R0/R1/R2 cases. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S02.01.02",
+      "type": "story",
+      "title": "Implement claim and lease workflow",
+      "parent": "F02.01",
+      "epic": "E02",
+      "area": "AI",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S02.01.01"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to implement claim and lease workflow so the AI capability is verifiable and maintainable.",
+      "scope": "Implement claim and lease workflow. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Two agents cannot claim one story; dependency readiness verified; lease expiry and worktree isolation tested.",
+      "testing": "Two agents cannot claim one story; dependency readiness verified; lease expiry and worktree isolation tested. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S02.01.03",
+      "type": "story",
+      "title": "Create reusable agent skills and PR template",
+      "parent": "F02.01",
+      "epic": "E02",
+      "area": "AI",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S02.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to create reusable agent skills and PR template so the AI capability is verifiable and maintainable.",
+      "scope": "Create reusable agent skills and PR template. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Skills specify inputs/outputs/stops; PR template requires linked ID, risk, test/provenance evidence, human accountable author; sample tasks evaluated.",
+      "testing": "Skills specify inputs/outputs/stops; PR template requires linked ID, risk, test/provenance evidence, human accountable author; sample tasks evaluated. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S02.02.01",
+      "type": "story",
+      "title": "Evaluate review providers in shadow mode",
+      "parent": "F02.02",
+      "epic": "E02",
+      "area": "AI",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S02.01.03"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to evaluate review providers in shadow mode so the AI capability is verifiable and maintainable.",
+      "scope": "Evaluate review providers in shadow mode. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Compare model/provider cost and data handling; review a seeded defect corpus; no privileged execution; owner approves optional secret-backed provider.",
+      "testing": "Compare model/provider cost and data handling; review a seeded defect corpus; no privileged execution; owner approves optional secret-backed provider. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S02.02.02",
+      "type": "story",
+      "title": "Implement trusted review report and verification gate",
+      "parent": "F02.02",
+      "epic": "E02",
+      "area": "AI",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S02.02.01",
+        "S03.01.02"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to implement trusted review report and verification gate so the AI capability is verifiable and maintainable.",
+      "scope": "Implement trusted review report and verification gate. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Read-only diff analysis, structured findings on exact SHA; malicious PR prompt cannot execute code/access secrets; stale or missing review handled explicitly.",
+      "testing": "Read-only diff analysis, structured findings on exact SHA; malicious PR prompt cannot execute code/access secrets; stale or missing review handled explicitly. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S02.02.03",
+      "type": "story",
+      "title": "Configure protected auto-merge and merge queue",
+      "parent": "F02.02",
+      "epic": "E02",
+      "area": "AI",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S02.02.02",
+        "S03.02.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to configure protected auto-merge and merge queue so the AI capability is verifiable and maintainable.",
+      "scope": "Configure protected auto-merge and merge queue. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Approved low-risk PR merges only after required checks and human approval; merge_group checks run; R2, stale approvals and red CI blocked.",
+      "testing": "Approved low-risk PR merges only after required checks and human approval; merge_group checks run; R2, stale approvals and red CI blocked. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S02.03.01",
+      "type": "story",
+      "title": "Build bounded regression triage and dedupe",
+      "parent": "F02.03",
+      "epic": "E02",
+      "area": "AI",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S02.01.02",
+        "S03.01.01"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to build bounded regression triage and dedupe so the AI capability is verifiable and maintainable.",
+      "scope": "Build bounded regression triage and dedupe. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Scheduled regression JSON produces at most one issue per signature; retry/budget caps enforced; failures have exact SHA and reproduction.",
+      "testing": "Scheduled regression JSON produces at most one issue per signature; retry/budget caps enforced; failures have exact SHA and reproduction. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S02.03.02",
+      "type": "story",
+      "title": "Demonstrate agent issue-to-merge repair loop",
+      "parent": "F02.03",
+      "epic": "E02",
+      "area": "AI",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S02.03.01",
+        "S02.02.03"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to demonstrate agent issue-to-merge repair loop so the AI capability is verifiable and maintainable.",
+      "scope": "Demonstrate agent issue-to-merge repair loop. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Synthetic failing fixture triggers one issue, claim, fix PR, independent review, approved auto-merge, post-merge green and issue closure.",
+      "testing": "Synthetic failing fixture triggers one issue, claim, fix PR, independent review, approved auto-merge, post-merge green and issue closure. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S02.03.03",
+      "type": "story",
+      "title": "Add agent quality and cost reporting",
+      "parent": "F02.03",
+      "epic": "E02",
+      "area": "AI",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S02.03.02"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to add agent quality and cost reporting so the AI capability is verifiable and maintainable.",
+      "scope": "Add agent quality and cost reporting. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Report executed tests, regressions, lead time, duplicates, retries and spend; model outage and budget exhaustion stop jobs visibly.",
+      "testing": "Report executed tests, regressions, lead time, duplicates, retries and spend; model outage and budget exhaustion stop jobs visibly. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S03.01.01",
+      "type": "story",
+      "title": "Set up dual-native CI and evidence schema",
+      "parent": "F03.01",
+      "epic": "E03",
+      "area": "Quality",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S00.02.04"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to set up dual-native CI and evidence schema so the Quality capability is verifiable and maintainable.",
+      "scope": "Set up dual-native CI and evidence schema. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Pinned action SHAs; cargo fmt/clippy/test locked both native targets; test output records architecture, exact SHA, executed/pass/fail/skip counts.",
+      "testing": "Pinned action SHAs; cargo fmt/clippy/test locked both native targets; test output records architecture, exact SHA, executed/pass/fail/skip counts. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S03.01.02",
+      "type": "story",
+      "title": "Add licensing, static security and review checks",
+      "parent": "F03.01",
+      "epic": "E03",
+      "area": "Quality",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S03.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to add licensing, static security and review checks so the Quality capability is verifiable and maintainable.",
+      "scope": "Add licensing, static security and review checks. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "REUSE, cargo-deny, shell/action lint, DCO, CodeQL as applicable; seeded violations fail; missing checks fail required aggregator.",
+      "testing": "REUSE, cargo-deny, shell/action lint, DCO, CodeQL as applicable; seeded violations fail; missing checks fail required aggregator. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S03.02.01",
+      "type": "story",
+      "title": "Prove fork PR trust boundary",
+      "parent": "F03.02",
+      "epic": "E03",
+      "area": "Quality",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S03.01.02"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to prove fork PR trust boundary so the Quality capability is verifiable and maintainable.",
+      "scope": "Prove fork PR trust boundary. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Fork job read-only/no secrets, no privileged PR code or artifact execution, stale check cannot pass; validate rulesets and merge_group required names.",
+      "testing": "Fork job read-only/no secrets, no privileged PR code or artifact execution, stale check cannot pass; validate rulesets and merge_group required names. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S03.02.02",
+      "type": "story",
+      "title": "Threat model builds and reference labs",
+      "parent": "F03.02",
+      "epic": "E03",
+      "area": "Quality",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S03.02.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to threat model builds and reference labs so the Quality capability is verifiable and maintainable.",
+      "scope": "Threat model builds and reference labs. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Document signing and lab isolation, cache boundaries, OIDC, secret rotation and incident handling; demonstrate malicious fixture contained in disposable VM.",
+      "testing": "Document signing and lab isolation, cache boundaries, OIDC, secret rotation and incident handling; demonstrate malicious fixture contained in disposable VM. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S04.01.01",
+      "type": "story",
+      "title": "Assemble signed release evidence and docs",
+      "parent": "F04.01",
+      "epic": "E04",
+      "area": "Release",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S01.04.01",
+        "S01.04.02",
+        "S03.02.02"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to assemble signed release evidence and docs so the Release capability is verifiable and maintainable.",
+      "scope": "Assemble signed release evidence and docs. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Per-ISA image hashes, SBOM, hardware evidence, install/recovery guide, known limits; release secrets isolated; trusted signing dry-run.",
+      "testing": "Per-ISA image hashes, SBOM, hardware evidence, install/recovery guide, known limits; release secrets isolated; trusted signing dry-run. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S04.01.02",
+      "type": "story",
+      "title": "Accept M1 dual-objective gate and publish alpha",
+      "parent": "F04.01",
+      "epic": "E04",
+      "area": "Release",
+      "milestone": "M1",
+      "priority": "P0",
+      "dependencies": [
+        "S04.01.01",
+        "S02.03.03"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to accept M1 dual-objective gate and publish alpha so the Release capability is verifiable and maintainable.",
+      "scope": "Accept M1 dual-objective gate and publish alpha. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Both reference images and AI repair/negative gate evidence approved; owner authorizes release; verify downloadable assets and publish actual support matrix.",
+      "testing": "Both reference images and AI repair/negative gate evidence approved; owner authorizes release; verify downloadable assets and publish actual support matrix. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S05.01.01",
+      "type": "story",
+      "title": "Implement ELF, PE and Mach-O format detection",
+      "parent": "F05.01",
+      "epic": "E05",
+      "area": "Runtime",
+      "milestone": "M2",
+      "priority": "P1",
+      "dependencies": [
+        "S04.01.02"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to implement ELF, PE and Mach-O format detection so the Runtime capability is verifiable and maintainable.",
+      "scope": "Implement ELF, PE and Mach-O format detection. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Valid fixture architecture identified, universal slices preserved; malformed/oversized input rejected, parser fuzz tests; no execution.",
+      "testing": "Valid fixture architecture identified, universal slices preserved; malformed/oversized input rejected, parser fuzz tests; no execution. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S05.01.02",
+      "type": "story",
+      "title": "Detect bundles, ABI and dependencies",
+      "parent": "F05.01",
+      "epic": "E05",
+      "area": "Runtime",
+      "milestone": "M2",
+      "priority": "P1",
+      "dependencies": [
+        "S05.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to detect bundles, ABI and dependencies so the Runtime capability is verifiable and maintainable.",
+      "scope": "Detect bundles, ABI and dependencies. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "PE imports, Mach-O load commands, ELF dynamic metadata and bundle entry point correctly parsed; unknown reported explicitly; ARM64EC recognized if present.",
+      "testing": "PE imports, Mach-O load commands, ELF dynamic metadata and bundle entry point correctly parsed; unknown reported explicitly; ARM64EC recognized if present. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S05.02.01",
+      "type": "story",
+      "title": "Define runtime and architecture capability contracts",
+      "parent": "F05.02",
+      "epic": "E05",
+      "area": "Runtime",
+      "milestone": "M2",
+      "priority": "P1",
+      "dependencies": [
+        "S05.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to define runtime and architecture capability contracts so the Runtime capability is verifiable and maintainable.",
+      "scope": "Define runtime and architecture capability contracts. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Reviewed schemas model host/guest ISA, ABI, page size, runtime coupling and evidence; unsupported combinations fail closed.",
+      "testing": "Reviewed schemas model host/guest ISA, ABI, page size, runtime coupling and evidence; unsupported combinations fail closed. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S05.02.02",
+      "type": "story",
+      "title": "Implement inspect, plan and doctor CLI",
+      "parent": "F05.02",
+      "epic": "E05",
+      "area": "Runtime",
+      "milestone": "M2",
+      "priority": "P1",
+      "dependencies": [
+        "S05.01.02",
+        "S05.02.01"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to implement inspect, plan and doctor CLI so the Runtime capability is verifiable and maintainable.",
+      "scope": "Implement inspect, plan and doctor CLI. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "JSON plan reproducible, diagnostics actionable, no side effects during inspect/plan; fake capabilities clearly flagged in tests.",
+      "testing": "JSON plan reproducible, diagnostics actionable, no side effects during inspect/plan; fake capabilities clearly flagged in tests. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S05.02.03",
+      "type": "story",
+      "title": "Implement native Linux adapter and lifecycle",
+      "parent": "F05.02",
+      "epic": "E05",
+      "area": "Runtime",
+      "milestone": "M2",
+      "priority": "P1",
+      "dependencies": [
+        "S05.02.02",
+        "S07.01.01"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to implement native Linux adapter and lifecycle so the Runtime capability is verifiable and maintainable.",
+      "scope": "Implement native Linux adapter and lifecycle. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Launch legal native ELF on both hosts, correct args/exit/cancel, separate app data, no shell injection.",
+      "testing": "Launch legal native ELF on both hosts, correct args/exit/cancel, separate app data, no shell injection. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S06.01.01",
+      "type": "story",
+      "title": "Validate FEX with Linux x86_64 fixtures",
+      "parent": "F06.01",
+      "epic": "E06",
+      "area": "Cross-ISA",
+      "milestone": "M2",
+      "priority": "P1",
+      "dependencies": [
+        "S05.02.01",
+        "S07.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to validate FEX with Linux x86_64 fixtures so the Cross-ISA capability is verifiable and maintainable.",
+      "scope": "Validate FEX with Linux x86_64 fixtures. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Pinned FEX/sysroot runs static/dynamic fixture on native ARM; validate threads, signal, CPU feature diagnostics; report unsupported cases.",
+      "testing": "Pinned FEX/sysroot runs static/dynamic fixture on native ARM; validate threads, signal, CPU feature diagnostics; report unsupported cases. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S06.01.02",
+      "type": "story",
+      "title": "Evaluate Box64 alternative (research)",
+      "parent": "F06.01",
+      "epic": "E06",
+      "area": "Cross-ISA",
+      "milestone": "M2",
+      "priority": "P1",
+      "dependencies": [
+        "S06.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to evaluate Box64 alternative (research) so the Cross-ISA capability is verifiable and maintainable.",
+      "scope": "Evaluate Box64 alternative (research). Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Compare lawful fixtures, native library bridging, overhead and limits; document decision without mandatory adoption.",
+      "testing": "Compare lawful fixtures, native library bridging, overhead and limits; document decision without mandatory adoption. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": true,
+      "required": false
+    },
+    {
+      "id": "S06.02.01",
+      "type": "story",
+      "title": "Validate QEMU user with ARM64 Linux fixtures",
+      "parent": "F06.02",
+      "epic": "E06",
+      "area": "Cross-ISA",
+      "milestone": "M2",
+      "priority": "P1",
+      "dependencies": [
+        "S05.02.01",
+        "S07.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to validate QEMU user with ARM64 Linux fixtures so the Cross-ISA capability is verifiable and maintainable.",
+      "scope": "Validate QEMU user with ARM64 Linux fixtures. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Pinned QEMU/sysroot runs static/dynamic ARM64 fixture on x86 host; record page size, syscall/thread limits; no global binfmt modification by default.",
+      "testing": "Pinned QEMU/sysroot runs static/dynamic ARM64 fixture on x86 host; record page size, syscall/thread limits; no global binfmt modification by default. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S06.03.01",
+      "type": "story",
+      "title": "Integrate validated translators into planner",
+      "parent": "F06.03",
+      "epic": "E06",
+      "area": "Cross-ISA",
+      "milestone": "M2",
+      "priority": "P1",
+      "dependencies": [
+        "S06.01.01",
+        "S06.02.01",
+        "S05.02.02"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to integrate validated translators into planner so the Cross-ISA capability is verifiable and maintainable.",
+      "scope": "Integrate validated translators into planner. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Plan selects native or correct translator only when runtime supports it; unsupported combinations clear; both cross directions execute actual ELF fixtures.",
+      "testing": "Plan selects native or correct translator only when runtime supports it; unsupported combinations clear; both cross directions execute actual ELF fixtures. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S06.03.02",
+      "type": "story",
+      "title": "Publish ABI and performance baseline",
+      "parent": "F06.03",
+      "epic": "E06",
+      "area": "Cross-ISA",
+      "milestone": "M2",
+      "priority": "P1",
+      "dependencies": [
+        "S06.03.01",
+        "S05.02.03",
+        "S07.01.02"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to publish ABI and performance baseline so the Cross-ISA capability is verifiable and maintainable.",
+      "scope": "Publish ABI and performance baseline. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Record same workload native/cross results, page size, signals, TLS, threads and known limitations; no unsupported performance extrapolation.",
+      "testing": "Record same workload native/cross results, page size, signals, TLS, threads and known limitations; no unsupported performance extrapolation. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S07.01.01",
+      "type": "story",
+      "title": "Design and implement least-privilege execution sandbox",
+      "parent": "F07.01",
+      "epic": "E07",
+      "area": "Security/test",
+      "milestone": "M2",
+      "priority": "P1",
+      "dependencies": [
+        "S05.02.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to design and implement least-privilege execution sandbox so the Security/test capability is verifiable and maintainable.",
+      "scope": "Design and implement least-privilege execution sandbox. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Document threat model, namespaces/Landlock/seccomp applicability and resource limits; deny unintended file/network access; verify teardown on both ISAs.",
+      "testing": "Document threat model, namespaces/Landlock/seccomp applicability and resource limits; deny unintended file/network access; verify teardown on both ISAs. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S07.01.02",
+      "type": "story",
+      "title": "Create conformance fixture registry and result schema",
+      "parent": "F07.01",
+      "epic": "E07",
+      "area": "Security/test",
+      "milestone": "M2",
+      "priority": "P1",
+      "dependencies": [
+        "S04.01.02"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to create conformance fixture registry and result schema so the Security/test capability is verifiable and maintainable.",
+      "scope": "Create conformance fixture registry and result schema. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Legal fixture licenses and hashes, reference version and ISA; distinguish pass/fail/skip/unsupported/not-run/expected-fail; regression dedupe integration.",
+      "testing": "Legal fixture licenses and hashes, reference version and ISA; distinguish pass/fail/skip/unsupported/not-run/expected-fail; regression dedupe integration. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S07.01.03",
+      "type": "story",
+      "title": "Accept M2 universal runtime gate",
+      "parent": "F07.01",
+      "epic": "E07",
+      "area": "Security/test",
+      "milestone": "M2",
+      "priority": "P1",
+      "dependencies": [
+        "S06.03.02",
+        "S05.02.03",
+        "S07.01.02"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to accept M2 universal runtime gate so the Security/test capability is verifiable and maintainable.",
+      "scope": "Accept M2 universal runtime gate. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Verified native and cross Linux fixture runs on both host ISAs, sandbox negative tests and planner evidence; no unsupported combination mislabeled.",
+      "testing": "Verified native and cross Linux fixture runs on both host ISAs, sandbox negative tests and planner evidence; no unsupported combination mislabeled. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S08.01.01",
+      "type": "story",
+      "title": "Pin Wine and create per-app prefix adapter",
+      "parent": "F08.01",
+      "epic": "E08",
+      "area": "Windows",
+      "milestone": "M3",
+      "priority": "P1",
+      "dependencies": [
+        "S07.01.03"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to pin Wine and create per-app prefix adapter so the Windows capability is verifiable and maintainable.",
+      "scope": "Pin Wine and create per-app prefix adapter. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Versioned runtime package, prefix create/remove, safe args, clean shutdown and license record.",
+      "testing": "Versioned runtime package, prefix create/remove, safe args, clean shutdown and license record. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S08.01.02",
+      "type": "story",
+      "title": "Run Windows x64 on x86_64 Linux",
+      "parent": "F08.01",
+      "epic": "E08",
+      "area": "Windows",
+      "milestone": "M3",
+      "priority": "P1",
+      "dependencies": [
+        "S08.01.01"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to run Windows x64 on x86_64 Linux so the Windows capability is verifiable and maintainable.",
+      "scope": "Run Windows x64 on x86_64 Linux. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Redistributable PE CLI and basic GUI fixture run, output and exit verified; record exact Wine version.",
+      "testing": "Redistributable PE CLI and basic GUI fixture run, output and exit verified; record exact Wine version. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S08.01.03",
+      "type": "story",
+      "title": "Run Windows ARM64 on ARM64 Linux",
+      "parent": "F08.01",
+      "epic": "E08",
+      "area": "Windows",
+      "milestone": "M3",
+      "priority": "P1",
+      "dependencies": [
+        "S08.01.01"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to run Windows ARM64 on ARM64 Linux so the Windows capability is verifiable and maintainable.",
+      "scope": "Run Windows ARM64 on ARM64 Linux. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "ARM64 PE fixture runs with native ARM Wine; page size/ABI checked; unknown app compatibility not claimed.",
+      "testing": "ARM64 PE fixture runs with native ARM Wine; page size/ABI checked; unknown app compatibility not claimed. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S08.02.01",
+      "type": "story",
+      "title": "Integrate Wine+FEX ARM64EC path",
+      "parent": "F08.02",
+      "epic": "E08",
+      "area": "Windows",
+      "milestone": "M3",
+      "priority": "P1",
+      "dependencies": [
+        "S08.01.01",
+        "S06.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to integrate Wine+FEX ARM64EC path so the Windows capability is verifiable and maintainable.",
+      "scope": "Integrate Wine+FEX ARM64EC path. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Actual x64 PE fixture on ARM64 Linux; record emulator and ABI integration, or accepted research blocker if pinned stack cannot support.",
+      "testing": "Actual x64 PE fixture on ARM64 Linux; record emulator and ABI integration, or accepted research blocker if pinned stack cannot support. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": true,
+      "required": true
+    },
+    {
+      "id": "S08.02.02",
+      "type": "story",
+      "title": "Evaluate ARM64 Wine under QEMU user on x86",
+      "parent": "F08.02",
+      "epic": "E08",
+      "area": "Windows",
+      "milestone": "M3",
+      "priority": "P1",
+      "dependencies": [
+        "S08.01.01",
+        "S06.02.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to evaluate ARM64 Wine under QEMU user on x86 so the Windows capability is verifiable and maintainable.",
+      "scope": "Evaluate ARM64 Wine under QEMU user on x86. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Actual ARM64 PE fixture if feasible; record full translation overhead, incompatibilities and reproducible blocker if not.",
+      "testing": "Actual ARM64 PE fixture if feasible; record full translation overhead, incompatibilities and reproducible blocker if not. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": true,
+      "required": true
+    },
+    {
+      "id": "S08.03.01",
+      "type": "story",
+      "title": "Integrate Wine tests and Windows oracle",
+      "parent": "F08.03",
+      "epic": "E08",
+      "area": "Windows",
+      "milestone": "M3",
+      "priority": "P1",
+      "dependencies": [
+        "S08.01.02",
+        "S08.01.03",
+        "S07.01.02"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to integrate Wine tests and Windows oracle so the Windows capability is verifiable and maintainable.",
+      "scope": "Integrate Wine tests and Windows oracle. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "External LGPL tests and licensed Windows probes; correct expected-fail semantics, reproducible diff, no source contamination.",
+      "testing": "External LGPL tests and licensed Windows probes; correct expected-fail semantics, reproducible diff, no source contamination. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S08.03.02",
+      "type": "story",
+      "title": "Evaluate Proton game runtime",
+      "parent": "F08.03",
+      "epic": "E08",
+      "area": "Windows",
+      "milestone": "M3",
+      "priority": "P1",
+      "dependencies": [
+        "S08.01.02",
+        "S09.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to evaluate Proton game runtime so the Windows capability is verifiable and maintainable.",
+      "scope": "Evaluate Proton game runtime. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Pinned Proton/launcher dependencies, legal game fixture, launch and exit evidence; report actual architecture limits.",
+      "testing": "Pinned Proton/launcher dependencies, legal game fixture, launch and exit evidence; report actual architecture limits. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S08.03.03",
+      "type": "story",
+      "title": "Accept M3 Windows gate",
+      "parent": "F08.03",
+      "epic": "E08",
+      "area": "Windows",
+      "milestone": "M3",
+      "priority": "P1",
+      "dependencies": [
+        "S08.01.02",
+        "S08.01.03",
+        "S08.02.01",
+        "S08.02.02",
+        "S08.03.01",
+        "S08.03.02",
+        "S09.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to accept M3 Windows gate so the Windows capability is verifiable and maintainable.",
+      "scope": "Accept M3 Windows gate. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Same-ISA Windows proof and cross-ISA experiment results, published capability matrix and graphics evidence; no failed research called supported.",
+      "testing": "Same-ISA Windows proof and cross-ISA experiment results, published capability matrix and graphics evidence; no failed research called supported. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S09.01.01",
+      "type": "story",
+      "title": "Probe Vulkan/Mesa and validate DXVK/VKD3D",
+      "parent": "F09.01",
+      "epic": "E09",
+      "area": "Graphics",
+      "milestone": "M3",
+      "priority": "P1",
+      "dependencies": [
+        "S07.01.03",
+        "S08.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to probe Vulkan/Mesa and validate DXVK/VKD3D so the Graphics capability is verifiable and maintainable.",
+      "scope": "Probe Vulkan/Mesa and validate DXVK/VKD3D. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "GPU capability diagnostics, lawful D3D fixture on supported target, actual frame/output proof and headless limitations.",
+      "testing": "GPU capability diagnostics, lawful D3D fixture on supported target, actual frame/output proof and headless limitations. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S10.01.01",
+      "type": "story",
+      "title": "Evaluate Darling pinned x86 and ARM builds (research)",
+      "parent": "F10.01",
+      "epic": "E10",
+      "area": "macOS",
+      "milestone": "M4",
+      "priority": "P1",
+      "dependencies": [
+        "S07.01.03"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to evaluate Darling pinned x86 and ARM builds (research) so the macOS capability is verifiable and maintainable.",
+      "scope": "Evaluate Darling pinned x86 and ARM builds (research). Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Build reports per ISA; Mach-O/host prerequisites and license ledger; explicit blockers; may run in parallel with M3.",
+      "testing": "Build reports per ISA; Mach-O/host prerequisites and license ledger; explicit blockers; may run in parallel with M3. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": true,
+      "required": true
+    },
+    {
+      "id": "S10.01.02",
+      "type": "story",
+      "title": "Implement Darling adapter and CLI fixture",
+      "parent": "F10.01",
+      "epic": "E10",
+      "area": "macOS",
+      "milestone": "M4",
+      "priority": "P1",
+      "dependencies": [
+        "S10.01.01",
+        "S08.03.03"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to implement Darling adapter and CLI fixture so the macOS capability is verifiable and maintainable.",
+      "scope": "Implement Darling adapter and CLI fixture. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Separate prefix, lawful Mach-O CLI executes on validated ISA; ARM status independently recorded; no proprietary frameworks bundled.",
+      "testing": "Separate prefix, lawful Mach-O CLI executes on validated ISA; ARM status independently recorded; no proprietary frameworks bundled. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S10.01.03",
+      "type": "story",
+      "title": "Validate basic AppKit GUI and Metal feasibility (research)",
+      "parent": "F10.01",
+      "epic": "E10",
+      "area": "macOS",
+      "milestone": "M4",
+      "priority": "P1",
+      "dependencies": [
+        "S10.01.02"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to validate basic AppKit GUI and Metal feasibility (research) so the macOS capability is verifiable and maintainable.",
+      "scope": "Validate basic AppKit GUI and Metal feasibility (research). Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Lawful GUI fixture and graphics logs or reproducible missing framework blocker; no general Metal support claim.",
+      "testing": "Lawful GUI fixture and graphics logs or reproducible missing framework blocker; no general Metal support claim. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": true,
+      "required": true
+    },
+    {
+      "id": "S10.02.01",
+      "type": "story",
+      "title": "Investigate x64 macOS guest on ARM64",
+      "parent": "F10.02",
+      "epic": "E10",
+      "area": "macOS",
+      "milestone": "M4",
+      "priority": "P1",
+      "dependencies": [
+        "S10.01.01",
+        "S06.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to investigate x64 macOS guest on ARM64 so the macOS capability is verifiable and maintainable.",
+      "scope": "Investigate x64 macOS guest on ARM64. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Document translator/Mach-O/ABI coupling and legal test proof or specific blocker.",
+      "testing": "Document translator/Mach-O/ABI coupling and legal test proof or specific blocker. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": true,
+      "required": true
+    },
+    {
+      "id": "S10.02.02",
+      "type": "story",
+      "title": "Investigate ARM64 macOS guest on x64",
+      "parent": "F10.02",
+      "epic": "E10",
+      "area": "macOS",
+      "milestone": "M4",
+      "priority": "P1",
+      "dependencies": [
+        "S10.01.01",
+        "S06.02.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to investigate ARM64 macOS guest on x64 so the macOS capability is verifiable and maintainable.",
+      "scope": "Investigate ARM64 macOS guest on x64. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Document reverse translation feasibility and lawful fixture proof or specific blocker.",
+      "testing": "Document reverse translation feasibility and lawful fixture proof or specific blocker. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": true,
+      "required": true
+    },
+    {
+      "id": "S10.03.01",
+      "type": "story",
+      "title": "Compare Darling with legal macOS reference",
+      "parent": "F10.03",
+      "epic": "E10",
+      "area": "macOS",
+      "milestone": "M4",
+      "priority": "P1",
+      "dependencies": [
+        "S10.01.02",
+        "S07.01.02"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to compare Darling with legal macOS reference so the macOS capability is verifiable and maintainable.",
+      "scope": "Compare Darling with legal macOS reference. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Record reference OS version, legal hardware/lab, behavior diffs and failure taxonomy; if reference unavailable record blocked.",
+      "testing": "Record reference OS version, legal hardware/lab, behavior diffs and failure taxonomy; if reference unavailable record blocked. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S11.01.01",
+      "type": "story",
+      "title": "Install and manage versioned app runtimes",
+      "parent": "F11.01",
+      "epic": "E11",
+      "area": "Desktop",
+      "milestone": "M4",
+      "priority": "P1",
+      "dependencies": [
+        "S08.03.03",
+        "S10.01.02"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to install and manage versioned app runtimes so the Desktop capability is verifiable and maintainable.",
+      "scope": "Install and manage versioned app runtimes. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Per-app manifest/prefix, lifecycle, version selection, uninstall without deleting unrelated user data; rollback tested.",
+      "testing": "Per-app manifest/prefix, lifecycle, version selection, uninstall without deleting unrelated user data; rollback tested. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S11.01.02",
+      "type": "story",
+      "title": "Integrate Omarchy desktop launchers and portals",
+      "parent": "F11.01",
+      "epic": "E11",
+      "area": "Desktop",
+      "milestone": "M4",
+      "priority": "P1",
+      "dependencies": [
+        "S11.01.01"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to integrate Omarchy desktop launchers and portals so the Desktop capability is verifiable and maintainable.",
+      "scope": "Integrate Omarchy desktop launchers and portals. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Native/Windows/macOS validated fixtures launch via desktop entries; input, clipboard, file access policy tested; no compositor rewrite.",
+      "testing": "Native/Windows/macOS validated fixtures launch via desktop entries; input, clipboard, file access policy tested; no compositor rewrite. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S11.01.03",
+      "type": "story",
+      "title": "Accept M4 multi-OS gate",
+      "parent": "F11.01",
+      "epic": "E11",
+      "area": "Desktop",
+      "milestone": "M4",
+      "priority": "P1",
+      "dependencies": [
+        "S11.01.02",
+        "S10.01.03",
+        "S10.02.01",
+        "S10.02.02",
+        "S10.03.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to accept M4 multi-OS gate so the Desktop capability is verifiable and maintainable.",
+      "scope": "Accept M4 multi-OS gate. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Publish verified same-ISA macOS/Windows and experimental cross-ISA matrix; owner accepts research reports and actual GUI limitations.",
+      "testing": "Publish verified same-ISA macOS/Windows and experimental cross-ISA matrix; owner accepts research reports and actual GUI limitations. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S12.01.01",
+      "type": "story",
+      "title": "Define shared Android/iOS lifecycle and input interfaces",
+      "parent": "F12.01",
+      "epic": "E12",
+      "area": "Mobile",
+      "milestone": "M5",
+      "priority": "P2",
+      "dependencies": [
+        "S11.01.03"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to define shared Android/iOS lifecycle and input interfaces so the Mobile capability is verifiable and maintainable.",
+      "scope": "Define shared Android/iOS lifecycle and input interfaces. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Reviewed bundle, touch, rotation, permissions, storage, lifecycle contract; no runtime-specific assumption forced on other adapter.",
+      "testing": "Reviewed bundle, touch, rotation, permissions, storage, lifecycle contract; no runtime-specific assumption forced on other adapter. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S13.01.01",
+      "type": "story",
+      "title": "Evaluate Waydroid on both host ISAs",
+      "parent": "F13.01",
+      "epic": "E13",
+      "area": "Android",
+      "milestone": "M5",
+      "priority": "P2",
+      "dependencies": [
+        "S11.01.03"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to evaluate Waydroid on both host ISAs so the Android capability is verifiable and maintainable.",
+      "scope": "Evaluate Waydroid on both host ISAs. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Binder, GPU, container, guest native libraries and package/license checks documented; no assumption of certified Google services.",
+      "testing": "Binder, GPU, container, guest native libraries and package/license checks documented; no assumption of certified Google services. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S13.01.02",
+      "type": "story",
+      "title": "Run lawful APK fixture with shared adapter",
+      "parent": "F13.01",
+      "epic": "E13",
+      "area": "Android",
+      "milestone": "M5",
+      "priority": "P2",
+      "dependencies": [
+        "S13.01.01",
+        "S12.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to run lawful APK fixture with shared adapter so the Android capability is verifiable and maintainable.",
+      "scope": "Run lawful APK fixture with shared adapter. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Install, launch, input, persistent state and uninstall tested on supported host; record limitations and unsupported ISA.",
+      "testing": "Install, launch, input, persistent state and uninstall tested on supported host; record limitations and unsupported ISA. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S14.01.01",
+      "type": "story",
+      "title": "Evaluate touchHLE and Darling reusable components (research)",
+      "parent": "F14.01",
+      "epic": "E14",
+      "area": "iOS",
+      "milestone": "M5",
+      "priority": "P2",
+      "dependencies": [
+        "S11.01.03"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to evaluate touchHLE and Darling reusable components (research) so the iOS capability is verifiable and maintainable.",
+      "scope": "Evaluate touchHLE and Darling reusable components (research). Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Compare early-iOS HLE, framework scope, ARM32 guest optional, licensing and lawful fixtures; modern IPA not presumed.",
+      "testing": "Compare early-iOS HLE, framework scope, ARM32 guest optional, licensing and lawful fixtures; modern IPA not presumed. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": true,
+      "required": true
+    },
+    {
+      "id": "S14.01.02",
+      "type": "story",
+      "title": "Build limited iOS proof of concept (research)",
+      "parent": "F14.01",
+      "epic": "E14",
+      "area": "iOS",
+      "milestone": "M5",
+      "priority": "P2",
+      "dependencies": [
+        "S14.01.01",
+        "S12.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to build limited iOS proof of concept (research) so the iOS capability is verifiable and maintainable.",
+      "scope": "Build limited iOS proof of concept (research). Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Self-authored or legally redistributable fixture executes supported UI/lifecycle path, or reproducible feasibility blocker with version/ISA; no DRM bypass.",
+      "testing": "Self-authored or legally redistributable fixture executes supported UI/lifecycle path, or reproducible feasibility blocker with version/ISA; no DRM bypass. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": true,
+      "required": true
+    },
+    {
+      "id": "S14.01.03",
+      "type": "story",
+      "title": "Assess modern ARM64 IPA feasibility (research)",
+      "parent": "F14.01",
+      "epic": "E14",
+      "area": "iOS",
+      "milestone": "M5",
+      "priority": "P2",
+      "dependencies": [
+        "S14.01.02"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to assess modern ARM64 IPA feasibility (research) so the iOS capability is verifiable and maintainable.",
+      "scope": "Assess modern ARM64 IPA feasibility (research). Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Map UIKit, ABI, sandbox, graphics and proprietary services; propose scoped next stories, clearly separate legacy proof from modern iOS.",
+      "testing": "Map UIKit, ABI, sandbox, graphics and proprietary services; propose scoped next stories, clearly separate legacy proof from modern iOS. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": true,
+      "required": true
+    },
+    {
+      "id": "S14.02.01",
+      "type": "story",
+      "title": "Accept M5 Android+iOS parallel delivery gate",
+      "parent": "F14.02",
+      "epic": "E14",
+      "area": "iOS",
+      "milestone": "M5",
+      "priority": "P2",
+      "dependencies": [
+        "S13.01.02",
+        "S14.01.03"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to accept M5 Android+iOS parallel delivery gate so the iOS capability is verifiable and maintainable.",
+      "scope": "Accept M5 Android+iOS parallel delivery gate. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Android demonstrated and iOS proof or accepted research report with explicit blocked capabilities; both tracks initiated together, shared interface tested.",
+      "testing": "Android demonstrated and iOS proof or accepted research report with explicit blocked capabilities; both tracks initiated together, shared interface tested. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    },
+    {
+      "id": "S15.01.01",
+      "type": "story",
+      "title": "Evaluate OpenHarmony runtime and ACTS (research)",
+      "parent": "F15.01",
+      "epic": "E15",
+      "area": "Expansion",
+      "milestone": "M6",
+      "priority": "P2",
+      "dependencies": [
+        "S14.02.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to evaluate OpenHarmony runtime and ACTS (research) so the Expansion capability is verifiable and maintainable.",
+      "scope": "Evaluate OpenHarmony runtime and ACTS (research). Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Compare ArkCompiler, ArkUI-Linux/FangTian and container approaches, legal licenses, host matrix; distinguish commercial HarmonyOS.",
+      "testing": "Compare ArkCompiler, ArkUI-Linux/FangTian and container approaches, legal licenses, host matrix; distinguish commercial HarmonyOS. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": true,
+      "required": true
+    },
+    {
+      "id": "S15.01.02",
+      "type": "story",
+      "title": "Prototype lawful HAP fixture (research)",
+      "parent": "F15.01",
+      "epic": "E15",
+      "area": "Expansion",
+      "milestone": "M6",
+      "priority": "P2",
+      "dependencies": [
+        "S15.01.01"
+      ],
+      "risk": "R2",
+      "objective": "As a UCommOS contributor, I need to prototype lawful HAP fixture (research) so the Expansion capability is verifiable and maintainable.",
+      "scope": "Prototype lawful HAP fixture (research). Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Execute supported simple HAP or report reproducible blocker; ACTS coverage and proprietary gaps documented.",
+      "testing": "Execute supported simple HAP or report reproducible blocker; ACTS coverage and proprietary gaps documented. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": true,
+      "required": true
+    },
+    {
+      "id": "S15.02.01",
+      "type": "story",
+      "title": "Operate compatibility regression backlog and dashboard",
+      "parent": "F15.02",
+      "epic": "E15",
+      "area": "Expansion",
+      "milestone": "M6",
+      "priority": "P2",
+      "dependencies": [
+        "S15.01.01",
+        "S02.03.03"
+      ],
+      "risk": "R1",
+      "objective": "As a UCommOS contributor, I need to operate compatibility regression backlog and dashboard so the Expansion capability is verifiable and maintainable.",
+      "scope": "Operate compatibility regression backlog and dashboard. Follow the linked architecture and relevant risk policy; no unrelated implementation.",
+      "out_of_scope": "Other stories, unsupported hardware, unrelated rewrites and unapproved policy changes.",
+      "acceptance": "Versioned actual workflow coverage across supported runtimes, deduped regressions and weekly metrics; no invented global pass rate.",
+      "testing": "Versioned actual workflow coverage across supported runtimes, deduped regressions and weekly metrics; no invented global pass rate. Record actual evidence on applicable architecture(s), or approved research limitations.",
+      "definition_of_done": "See docs/08-github-project.md; linked PR or accepted research report, evidence, provenance, independent review and verified status.",
+      "status": "Backlog",
+      "research": false,
+      "required": true
+    }
+  ],
+  "dependency_waves": [
+    [
+      "S00.01.01"
+    ],
+    [
+      "S00.01.02",
+      "S00.02.02"
+    ],
+    [
+      "S00.02.01"
+    ],
+    [
+      "S00.02.03"
+    ],
+    [
+      "S00.02.04"
+    ],
+    [
+      "S01.01.01",
+      "S02.01.01",
+      "S03.01.01"
+    ],
+    [
+      "S01.01.02",
+      "S01.02.01",
+      "S01.03.01",
+      "S02.01.02",
+      "S02.01.03",
+      "S03.01.02"
+    ],
+    [
+      "S01.02.02",
+      "S01.03.02",
+      "S02.02.01",
+      "S02.03.01",
+      "S03.02.01"
+    ],
+    [
+      "S01.04.01",
+      "S01.04.02",
+      "S02.02.02",
+      "S03.02.02"
+    ],
+    [
+      "S02.02.03",
+      "S04.01.01"
+    ],
+    [
+      "S02.03.02"
+    ],
+    [
+      "S02.03.03"
+    ],
+    [
+      "S04.01.02"
+    ],
+    [
+      "S05.01.01",
+      "S07.01.02"
+    ],
+    [
+      "S05.01.02",
+      "S05.02.01"
+    ],
+    [
+      "S05.02.02",
+      "S07.01.01"
+    ],
+    [
+      "S05.02.03",
+      "S06.01.01",
+      "S06.02.01"
+    ],
+    [
+      "S06.01.02",
+      "S06.03.01"
+    ],
+    [
+      "S06.03.02"
+    ],
+    [
+      "S07.01.03"
+    ],
+    [
+      "S08.01.01",
+      "S10.01.01"
+    ],
+    [
+      "S08.01.02",
+      "S08.01.03",
+      "S08.02.01",
+      "S08.02.02",
+      "S09.01.01",
+      "S10.02.01",
+      "S10.02.02"
+    ],
+    [
+      "S08.03.01",
+      "S08.03.02"
+    ],
+    [
+      "S08.03.03"
+    ],
+    [
+      "S10.01.02"
+    ],
+    [
+      "S10.01.03",
+      "S10.03.01",
+      "S11.01.01"
+    ],
+    [
+      "S11.01.02"
+    ],
+    [
+      "S11.01.03"
+    ],
+    [
+      "S12.01.01",
+      "S13.01.01",
+      "S14.01.01"
+    ],
+    [
+      "S13.01.02",
+      "S14.01.02"
+    ],
+    [
+      "S14.01.03"
+    ],
+    [
+      "S14.02.01"
+    ],
+    [
+      "S15.01.01"
+    ],
+    [
+      "S15.01.02",
+      "S15.02.01"
+    ]
+  ]
+}
