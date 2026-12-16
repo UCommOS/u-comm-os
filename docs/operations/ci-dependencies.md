@@ -25,13 +25,15 @@ compared with the file the publisher attaches to the release.
 | Name | Version | Integrity | Source | Licence | Used for |
 |---|---|---|---|---|---|
 | REUSE tool | 6.3.0 | exact version from PyPI | [fsfe/reuse-tool](https://github.com/fsfe/reuse-tool) | Apache-2.0 OR CC-BY-SA-4.0 OR GPL-3.0-or-later | `reuse lint` in `license-security` |
-| zizmor | 1.33.1 | exact version from PyPI | [zizmorcore/zizmor](https://github.com/zizmorcore/zizmor) | MIT | offline audit of the workflows in `policy` |
-| actionlint | 1.7.12 | tarball sha256 `8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8` | [rhysd/actionlint](https://github.com/rhysd/actionlint) | MIT | workflow syntax and runner labels in `policy` |
+| zizmor | 1.33.1 | exact version from PyPI | [zizmorcore/zizmor](https://github.com/zizmorcore/zizmor) | MIT | offline audit of the workflows in `policy` || actionlint | 1.7.12 | tarball sha256 `8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8` | [rhysd/actionlint](https://github.com/rhysd/actionlint) | MIT | workflow syntax and runner labels in `policy` |
 | cargo-deny | 0.22.3 | tarball sha256 `f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c` | [EmbarkStudios/cargo-deny](https://github.com/EmbarkStudios/cargo-deny) | MIT OR Apache-2.0 | advisories, bans, licences and sources in `license-security` |
-| Rust toolchain | 1.100.1 | pinned in `rust-toolchain.toml`, installed by the runner's rustup | [rust-lang/rust](https://github.com/rust-lang/rust) | MIT OR Apache-2.0 | every job that runs cargo |
+| Rust toolchain | 1.100.1 | pinned in `rust-toolchain.toml`; the runner's rustup verifies every component against the channel manifest | [rust-lang/rust](https://github.com/rust-lang/rust) | MIT OR Apache-2.0 | every job that runs cargo |
 
 Network destinations of a run: GitHub (actions, release downloads, the advisory
-database of cargo-deny) and PyPI. No secrets are passed to any of them.
+database of cargo-deny), PyPI (zizmor and REUSE) and `static.rust-lang.org`
+(rustup fetches the pinned toolchain's manifest and components there; their
+hashes are not recorded in this repository, the pin is the version). No secrets
+are passed to any of them.
 
 ## Why tools are installed directly instead of through actions
 

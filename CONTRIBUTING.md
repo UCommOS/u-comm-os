@@ -42,7 +42,7 @@ path from "I want to help" to a merged pull request. The rules behind it are in
   cargo clippy --locked --all-targets -- -D warnings
   cargo test --locked --all-targets
   sh scripts/ci/tool_tests.sh
-  python3 scripts/ci/check_links.py README.md MASTER_PLAN.md AGENTS.md docs plans
+  python3 scripts/ci/check_links.py .
   ```
 
 - A failing test is fixed at its root. It is never made to pass by skipping a
@@ -58,6 +58,12 @@ path from "I want to help" to a merged pull request. The rules behind it are in
   Your `Signed-off-by` must carry the same identity as the commit author.
 - Pull requests are squash-merged; the pull request title becomes the commit
   subject, so write it like a commit subject.
+- **Dependabot pull requests.** Dependabot's commits carry no sign-off, and the DCO
+  check makes no exception for automated authors. A maintainer who takes
+  responsibility for the update signs it off under their own identity before the
+  merge: check out the Dependabot branch, run `git commit --amend --reset-author
+  --signoff`, push it, and wait for the checks to run again — or replace the pull
+  request with a signed-off one of your own.
 
 ## 5. Open the pull request
 
@@ -69,8 +75,8 @@ path from "I want to help" to a merged pull request. The rules behind it are in
   documentation checklist.
 - The checks `policy`, `format-lint`, `test-x86_64`, `test-aarch64` and
   `license-security` must pass on the head commit of the pull request.
-- Never approve or merge your own pull request, and never do so through a second
-  automated identity. A separate reviewer evaluates every diff
+- Never approve your own pull request, and never approve or merge your own work
+  through a second automated identity. A separate reviewer evaluates every diff
   ([GOVERNANCE.md](GOVERNANCE.md)).
 - After the merge, confirm that the post-merge checks pass. A Story is closed by
   a human, with evidence, from real events only.

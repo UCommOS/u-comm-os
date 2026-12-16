@@ -32,7 +32,8 @@
 | `deny.toml` | `advisories` (vulnerable/yanked), `licenses` allow-list = `LICENSING.md`, `sources` (unknown registry and git denied) |
 | `crates/ucomm-cli/Cargo.toml` | `name = "ucomm-cli"`, `[[bin]] name = "ucomm"`, `publish = false`, lints inherited |
 | `crates/ucomm-cli/src/lib.rs` | `pub const VERSION`, `pub fn version_line() -> String`, `pub fn target_triple() -> &'static str`; unit tests |
-| `crates/ucomm-cli/src/main.rs` | `--version` → stdout `ucomm <version> (<triple>)`, exit 0; `--help` → usage, exit 0; anything else → usage on stderr, exit 2 |
+| `crates/ucomm-cli/build.rs` | passes the target triple to the crate at compile time (`cargo:rustc-env`), so no dependency is needed for it |
+| `crates/ucomm-cli/src/main.rs` | `--version` → stdout `ucomm <version> (<triple>)`, exit 0; `--help` or `-h` → usage, exit 0; anything else, including an argument that is not UTF-8 → usage on stderr, exit 2 |
 | `crates/ucomm-cli/tests/cli.rs` | Integration tests through `env!("CARGO_BIN_EXE_ucomm")` |
 
 ## Interface schema (consumed by CI and by M2's `doctor`)
@@ -63,7 +64,7 @@ The pinned channel is unavailable for either target; a third-party dependency wo
 | Task | Evidence |
 |---|---|
 | T1 | `rustup check`: stable 1.99.1 → **1.100.1** available; the official 1.100.1 channel manifest lists `x86_64-unknown-linux-gnu` and `aarch64-unknown-linux-gnu`. Installed as a separate toolchain through rustup from a mirror whose manifest is byte-identical to the official one (sha256 `5b7037ae…d273`). `rustc 1.100.1 (20ddd0171 2026-11-25)` |
-| T2 | commit `2584faa`: tests first (5 unit tests failed against stubs, the integration tests failed against an empty `main`), then the implementation: 5 unit and 4 integration tests pass |
+| T2 | commit `2584faa`: tests first (5 unit tests failed against stubs, the integration tests failed against an empty `main`), then the implementation; 5 unit and 5 integration tests pass (the fifth covers an argument that is not UTF-8, added after the second review) |
 | T3 | `Cargo.lock` lists one package, the workspace crate; `cargo metadata --locked` → 1 package |
-| T4 | on the workstation (x86_64): `cargo fmt --all -- --check` clean; `cargo clippy --locked --all-targets -- -D warnings` clean; `cargo test --locked --all-targets` 9 passed; `cargo deny --locked check`: advisories, bans, licenses, sources ok; `cargo run -- --version` → `ucomm 0.0.0 (x86_64-unknown-linux-gnu)`; usage error exits 2 |
+| T4 | on the workstation (x86_64): `cargo fmt --all -- --check` clean; `cargo clippy --locked --all-targets -- -D warnings` clean; `cargo test --locked --all-targets` 10 passed; `cargo deny --locked check`: advisories, bans, licenses, sources ok; `cargo run -- --version` → `ucomm 0.0.0 (x86_64-unknown-linux-gnu)`; usage error exits 2 |
 | T5 | commit `2584faa`; the aarch64 half of AC3 is proven by the CI run of Phase 5 |

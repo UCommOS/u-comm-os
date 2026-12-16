@@ -25,13 +25,14 @@
       no errors — identical to `inspection-record.md` §3. `plan` against the live (empty) repository:
       7 milestones, 26 labels, 118 creates, 0 updates, 102 sub-issue links, 117 blocked-by links,
       0 ambiguous / review / conflicts / orphans.
-- [ ] **Checkpoint B.** Owner reviews the tool diff and the dry-run report and records the plan hash.
-- [ ] T7 `apply --plan plan.json --approved-plan-sha <hash> --only issues` in the background; monitor the journal.
-- [ ] T8 While T7 runs: Phases 3–5. When T7 ends: `verify --out verify-issues.json`; second `apply` → 0 writes.
+- [x] **Checkpoint B.** Owner reviews the tool diff and the dry-run report and records the plan hash. Approved 2026-12-16 for plan sha256 `ed4fb77883edbc0474e1423297ba34312346cf5203f16daf0c66f4ccd08de7c1` (0 ambiguous, review, conflicts); issue types: `type:*` labels.
+- [x] T7 `apply --plan plan.json --approved-plan-sha <hash> --only issues` in the background; monitor the journal. Run 12:36–13:26 CST: 370 writes (7 milestones, 26 labels, 118 issues, 102 sub-issue links, 117 blocked-by links), 370 journal entries `ok`, 0 unknown, 0 recovered, 0 errors; 49 minutes.
+- [x] T8 While T7 ran: Phases 3–5. After T7: `verify` → `ok=true`, 118 issues with marker, 102 parent links and 117 blocked-by links verified through the API, 0 problems; the same approved plan applied again → 0 written, 370 skipped; a new `plan` from live state → 0 operations and 0 findings, which also shows that GitHub returns the bodies as they were written.
 - [ ] T9 Project part (when readable): `plan --project` → owner approves the mapping table → `apply --only project` → `verify --project`.
       Views: create through the API if supported; otherwise write `docs/backlog/github-project-views.md`
       with exact filter/group/sort specifications for the eleven views.
-- [ ] T10 Commit `docs/backlog/issue-map.json`, the tool and tests; attach `verify` output to the `S00.02.02` issue.
+- [x] T10 Commit `docs/backlog/issue-map.json` (118 entries, `backlog_sha256` = the seed's), the tool and tests. The `verify` report is quoted in the bootstrap pull request; it is attached to the `S00.02.02` issue (#51) when that issue exists on the merged branch.
+- [ ] T11 (after the merge) Attach the verify report to #51; the Project part stays open for T9.
 
 ## Decisions taken while implementing (2026-12-16)
 

@@ -84,7 +84,7 @@ independent review finds a blocking policy violation; the owner withholds approv
 | T1 | commit `1e0490f`: `scripts/ci/dco_check.py`, 12 tests; on this branch's own commits the check passes |
 | T2 | commit `1e0490f`: `.github/workflows/ci.yml` as spec §4.5 |
 | T3 | commit `1e0490f`: `docs/operations/ci-dependencies.md` — see the deviation below; `.github/dependabot.yml` cargo and github-actions, weekly, 7-day cooldown |
-| T4 | locally with the pinned versions: `actionlint` 1.7.12 clean, `zizmor --offline` 1.33.1 "No findings to report" (both had findings on the first draft: a YAML error and a missing Dependabot cooldown); 119 tooling tests pass |
+| T4 | locally with the pinned versions: `actionlint` 1.7.12 clean, `zizmor --offline` 1.33.1 "No findings to report" (both had findings on the first draft: a YAML error and a missing Dependabot cooldown); 121 tooling tests pass (98 importer, 23 CI scripts) |
 
 ### Deviation from spec §4.5, for owner confirmation
 

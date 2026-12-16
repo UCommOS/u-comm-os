@@ -37,21 +37,22 @@ choose a language for new code and an attitude towards upstream code.
 - **Dependencies are deliberate.** A new dependency needs a reviewed decision and
   a licence on the allow-list of [LICENSING.md](../../LICENSING.md); sources are
   limited to crates.io.
-- System components keep their own licences. Rust crates and GPL or LGPL
-  components stay separate works with a defined boundary
-  ([CLEAN_ROOM.md](../../CLEAN_ROOM.md)).
+- System components keep their own licences and are distributed as separate
+  packages with their notices ([CLEAN_ROOM.md](../../CLEAN_ROOM.md)). Whether
+  they are legally separate works from the Rust crates is not asserted here; that
+  question belongs to the legal review that is still open.
+- Interfaces between Rust and other components prefer command-line and process
+  boundaries, then versioned IPC, and only then narrowly scoped C ABIs
+  ([docs/01](../01-architecture.md)).
 
 ## Consequences
 
 - The starter workspace is a pinned, dependency-free Cargo workspace with one
   crate, `crates/ucomm-cli`. It has no third-party dependency.
-- `cargo fmt`, `cargo clippy -D warnings`, `cargo test --locked` and `cargo deny`
-  run in CI on both host architectures.
+- In CI, `cargo test --locked` runs natively on both host architectures;
+  `cargo fmt --check`, `cargo clippy -D warnings` and `cargo deny` run on x86_64.
 - Platform integration code (packaging, boot, image build) remains shell, Make or
   whatever Omarchy uses; it is not forced into Rust.
-- Interfaces between Rust and other components prefer command-line and process
-  boundaries, then versioned IPC, and only then narrowly scoped C ABIs
-  ([docs/01](../01-architecture.md)).
 
 ## Evidence
 

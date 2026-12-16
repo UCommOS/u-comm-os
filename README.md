@@ -14,15 +14,16 @@ application or operating system.
 
 | Area | State |
 |---|---|
-| Repository, governance, licensing, backlog tooling, continuous integration | in place (milestone M0) |
+| Repository, governance, licensing, backlog tooling, continuous integration | being put in place (milestone M0, not yet accepted) |
 | Starter Rust workspace | the `ucomm` command answers `--version` and `--help`; nothing else |
 | Omarchy-based images and boot tests | not started (M1) |
 | Application runtime and cross-architecture execution | not started (M2) |
 | Windows, macOS and mobile compatibility | not started (M3 to M5) |
 
 The roadmap and its acceptance gates are in [docs/05-roadmap.md](docs/05-roadmap.md).
-The live backlog is on [GitHub Issues](https://github.com/UCommOS/u-comm-os/issues)
-and [Project #1](https://github.com/orgs/UCommOS/projects/1).
+The live backlog is on [GitHub Issues](https://github.com/UCommOS/u-comm-os/issues);
+synchronising [Project #1](https://github.com/orgs/UCommOS/projects/1) is story
+`S00.02.02`.
 
 ## Support matrix
 

@@ -50,8 +50,9 @@ Policy details live in [LICENSING.md](../../LICENSING.md),
 - A sign-off certifies origin and rights; it does **not** settle AI copyright or
   licensing questions. Uncertain cases wait for review rather than being merged.
 - System components with GPL and LGPL licences (Linux kernel, Wine, Darling) are
-  distributed as separate works with their notices; architecture boundaries do not
-  settle legal derivative-work questions.
+  distributed as separate packages with their notices. Whether they are legally
+  separate works from the Rust crates is not asserted; architecture boundaries do
+  not settle that question.
 - **Open:** the direction has not been reviewed by a lawyer. Expert review is
   sought before broader distribution, together with trademark and artwork
   questions ([docs/06](../06-repository.md)).

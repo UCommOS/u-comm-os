@@ -23,7 +23,7 @@ The full reasoning is in [docs/03-ai-engineering.md](docs/03-ai-engineering.md).
 |---|---|---|
 | R0 | documentation only, non-policy typos | checks; independent review; one human approval |
 | R1 | ordinary safe Rust logic, isolated test additions, non-privileged adapters | checks on both host ISAs; applicable integration tests; independent review; one human approval |
-| R2 | kernel, boot, install and update; FFI and `unsafe`; security and authentication; parser or sandbox boundaries; dependency and lockfile changes; licensing; build and release; CI and agent workflow; CODEOWNERS and merge policy | the owners of the affected paths; **two independent human approvals where available**; expanded tests; maintainer-controlled merge queue entry; no automatic approval |
+| R2 | kernel, boot, install and update; FFI and `unsafe`; security and authentication; parser or sandbox boundaries; dependency and lockfile changes; licensing; build and release; CI and agent workflow; CODEOWNERS and merge policy | the owners of the affected paths; **two independent human approvals where available**; expanded tests; maintainer-controlled merge queue entry (the queue is introduced by story `S02.02.03`; until then the maintainer merges); no automatic approval |
 
 - The class is computed by trusted path rules and may be **raised** by a reviewer.
   An author, human or AI, never lowers it.
@@ -71,7 +71,9 @@ The full reasoning is in [docs/03-ai-engineering.md](docs/03-ai-engineering.md).
   these policies, rulesets, permissions or CI rules. Such changes are R2 and go
   through a protected pull request ([GOVERNANCE.md](GOVERNANCE.md) §2).
 - **No authority.** An agent never approves, merges, grants itself privileges or
-  changes rulesets, and never does so through a second automated identity.
+  changes rulesets on its own authority, and never through a second automated
+  identity. Merging on the owner's explicit, recorded instruction after every
+  gate is green is the owner's decision ([GOVERNANCE.md](GOVERNANCE.md) §4).
 - **Humans own side effects.** External side effects, release keys,
   infrastructure, budgets, permissions and policy changes belong to a human.
 - **Bounded jobs.** Until an approved policy changes them, the scheduler

@@ -35,7 +35,8 @@ That is why section 4 exists.
   Blockers stay visible; nothing is marked Done on mock results.
 - **Policy is risk class R2.** Changes to this file, [AI_POLICY.md](AI_POLICY.md),
   [SECURITY.md](SECURITY.md), [CLEAN_ROOM.md](CLEAN_ROOM.md),
-  [LICENSING.md](LICENSING.md), `.github/CODEOWNERS`, the CI workflows and the
+  [LICENSING.md](LICENSING.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md),
+  `REUSE.toml`, `deny.toml`, `.github/CODEOWNERS`, the CI workflows and the
   rulesets go through a protected pull request and are recorded in an ADR.
 
 ## 3. Review and merge
@@ -69,6 +70,11 @@ every R2 change. The rule:
 An exception never lowers a risk class. It is never granted by a bot or by a
 second automated identity. It is not a precedent: each exception names the
 stories it covers and ends when they are accepted or rejected.
+
+With one member the owner is also the author of record of agent-assisted work.
+The owner may then merge a pull request after the checks are green and the
+independent review's findings are answered, and says so in the pull request. An
+agent merges only on that explicit instruction and never on its own authority.
 
 ## 5. Ownership of sensitive paths
 

@@ -26,7 +26,9 @@ whoever or whatever wrote the change. The organisation currently has one member.
 
 ## Decision
 
-- **`main` is protected by a ruleset** (`docs/operations/rulesets/main-protection.json`):
+- **`main` is to be protected by a ruleset.** Its definition is committed at
+  `docs/operations/rulesets/main-protection.json` and is applied in story
+  `S00.02.03`. The rule:
   no deletion, no force-push, changes only through pull requests, the required
   checks `policy`, `format-lint`, `test-x86_64`, `test-aarch64` and
   `license-security` green on the head commit, the branch up to date, and
@@ -46,8 +48,8 @@ whoever or whatever wrote the change. The organisation currently has one member.
 
 ## Consequences
 
-- An agent can propose and implement, never approve or merge. A human owns every
-  external side effect.
+- An agent can propose and implement; it never approves or merges on its own
+  authority. A human owns every external side effect.
 - Every change pays for five checks on two architectures; that is the price of
   "green means green on both ISAs".
 - During the single-maintainer period the approval gate is procedural, not

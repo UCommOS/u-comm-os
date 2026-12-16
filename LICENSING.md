@@ -8,10 +8,10 @@ professional legal review; get one before broad distribution.
 
 | Content | Licence | Where the licence is stated |
 |---|---|---|
-| Original source code: the Rust crates, the scripts, the CI workflows and the package configuration | `MIT OR Apache-2.0` | [REUSE.toml](REUSE.toml); texts in [LICENSE-MIT](LICENSE-MIT) and [LICENSE-APACHE](LICENSE-APACHE) |
+| Original source code: the Rust crates, the scripts, the CI workflows and the package configuration. README files inside code directories, such as `scripts/github/README.md`, follow their directory | `MIT OR Apache-2.0` | [REUSE.toml](REUSE.toml); texts in [LICENSE-MIT](LICENSE-MIT) and [LICENSE-APACHE](LICENSE-APACHE) |
 | Trivial repository configuration: `.gitignore`, `.gitattributes`, `.editorconfig`, `Cargo.lock` | `CC0-1.0` | [REUSE.toml](REUSE.toml); text in [LICENSES/CC0-1.0.txt](LICENSES/CC0-1.0.txt) |
 | Documentation: these top-level pages, `docs/`, `plans/` | `CC-BY-4.0` | [REUSE.toml](REUSE.toml); text in [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt) |
-| The planning pack of 2026-12-11 (`MASTER_PLAN.md`, `AGENTS.md`, `docs/01`–`09`, the ADR register, the backlog) | `CC-BY-4.0` | imported unchanged, see [docs/SEED_SHA256SUMS](docs/SEED_SHA256SUMS) |
+| The planning pack of 2026-12-11 (`MASTER_PLAN.md`, `AGENTS.md`, `docs/01`–`09`, the ADR register, the backlog) | `CC-BY-4.0` | imported unchanged on 2026-12-16, checksums of the import in [docs/SEED_SHA256SUMS](docs/SEED_SHA256SUMS); later changes go through reviewed pull requests |
 | The licence texts in [LICENSES/](LICENSES/) and the two root `LICENSE-*` files | their own terms | not covered by the project licence |
 
 `REUSE.toml` is machine-readable: `reuse lint` in the `license-security` check fails
@@ -32,13 +32,15 @@ when a file has no copyright and licence information.
 
 - **Copied or translated code keeps its own licence.** The project default does
   not apply to it. It is recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- **System components are separate works.** When the platform layer arrives, its
+- **System components keep their own licences.** When the platform layer arrives, its
   upstream components keep their licences and notices: Omarchy (MIT), the Linux
   kernel (GPL-2.0-only with exceptions), Wine (LGPL-2.1-or-later), Darling
   (GPL-3.0 family plus per-component licences), Proton and its bundled
-  dependencies (verified individually). They are distributed with the images,
-  not merged into the Rust crates
-  ([docs/06](docs/06-repository.md)).
+  dependencies (verified individually). They are distributed with the images as
+  separate packages with their notices, not merged into the Rust crates. Whether
+  they are legally separate works is not asserted here; that question belongs to
+  the legal review
+  ([docs/06](docs/06-repository.md), [CLEAN_ROOM.md](CLEAN_ROOM.md)).
 - **Licensing questions about clean-room work** are governed by
   [CLEAN_ROOM.md](CLEAN_ROOM.md).
 

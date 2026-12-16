@@ -6,7 +6,7 @@
 |---|---|
 | none | UCommOS is pre-alpha: there are no releases and no images |
 
-Until the first alpha is published, only the default branch is looked at, on a
+Until the first release is published, only the default branch is looked at, on a
 best-effort basis. This file is updated with every release.
 
 ## Reporting a vulnerability
@@ -14,6 +14,8 @@ best-effort basis. This file is updated with every release.
 - **Report privately.** Use GitHub private vulnerability reporting on
   `UCommOS/u-comm-os` (*Security → Advisories → Report a vulnerability*). Do not
   open a public issue, pull request or discussion about an unfixed vulnerability.
+  The form is enabled as part of the M0 repository settings (story `S00.02.03`);
+  until then, contact the owner privately instead of posting publicly.
 - **Include** the affected file, commit or workflow, what you observed, how to
   reproduce it, and its impact. A proof of concept is welcome; do not include
   real credentials or personal data.
@@ -41,7 +43,8 @@ best-effort basis. This file is updated with every release.
   one, stop and open an issue instead.
 - Dependabot alerts and automatic security updates, secret scanning with push
   protection and private vulnerability reporting are required repository
-  settings; the list lives in `docs/operations/repository-settings.md`.
+  settings. They are switched on with the M0 repository settings (story
+  `S00.02.03`); the list lives in `docs/operations/repository-settings.md`.
 
 ## Trust boundaries worth knowing before you contribute
 

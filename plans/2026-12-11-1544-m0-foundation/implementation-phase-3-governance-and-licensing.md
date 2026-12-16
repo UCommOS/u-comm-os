@@ -41,7 +41,7 @@
 | `docs/SEED_SHA256SUMS` | Provenance of the imported planning pack | — |
 | `README.md`, `MASTER_PLAN.md` | Public entry points | — |
 | `scripts/ci/check_links.py`, `scripts/ci/tests/test_check_links.py` | Relative-Markdown-link check used by this phase and by the `policy` job | — |
-| `.github/CODEOWNERS`, `.github/pull_request_template.md`, `.github/ISSUE_TEMPLATE/{bug_report.md,story.md,config.yml}` | Contribution surface | — |
+| `.github/CODEOWNERS`, `.github/pull_request_template.md`, `.github/ISSUE_TEMPLATE/{bug_report.yml,story.yml,config.yml}` | Contribution surface | — |
 
 ## PR template fields (from `AGENTS.md` step 4)
 
@@ -53,9 +53,9 @@ performance-gate statement · documentation checklist.
 ## Verification
 
 ```sh
-uvx --from 'reuse==<pinned>' reuse lint          # 0 missing, 0 unused, 0 bad licenses
+reuse lint                                       # REUSE 6.3.0: 0 missing, 0 unused, 0 bad licenses
 gitleaks git --staged --redact                   # gitleaks >= 8.19 syntax; verified on the installed 8.30.1
-python3 scripts/ci/check_links.py README.md MASTER_PLAN.md docs plans   # 0 broken relative links
+python3 scripts/ci/check_links.py .              # every Markdown file: 0 broken relative links
 ```
 
 ## Stop conditions
@@ -70,7 +70,7 @@ would contradict the planning pack without an approved ADR.
 | T1 | commit `3a8abcb`: 30 files, every sha256 equal to the 2026-12-11 list, `sha256sum -c docs/SEED_SHA256SUMS` passes |
 | T2 | commit `7855d19`: checkout path and section 5, revision 1.0 → 1.1 with a history line |
 | T3, T4, T5, T6, T8 | commit `4239e0f` |
-| T7 | `reuse lint`: 0 missing, 0 unused, 0 bad, every tracked file covered, "compliant with version 3.3 of the REUSE Specification"; `gitleaks git --staged`: no leaks; `check_links.py`: 0 broken relative links |
+| T7 | `reuse lint`: 0 missing, 0 unused, 0 bad, every tracked file covered, "compliant with version 3.3 of the REUSE Specification"; `gitleaks git --staged`: no leaks; `check_links.py .`: 0 broken relative links in every Markdown file. The verification command above first named only four roots, which left the seven policy pages unchecked; the second independent review caught it and the command now checks the whole repository |
 
 ### Beyond the planning pack — listed for owner confirmation
 
@@ -94,11 +94,33 @@ are confirmed (or changed) by the owner in the bootstrap pull request:
    title as the commit subject of the squash.
 7. `.github/pull_request_template.md` asks for a "Performance and scalability"
    statement; the UCommOS pack does not require one.
-8. `.github/ISSUE_TEMPLATE/*`: a bug report form and a "proposed story" form, with
-   blank issues disabled.
-9. After the backlog import, `docs/backlog/README.md` still says that the entries
-   are "planned, not created GitHub issues". A third reviewed edit of the pack
-   updates that sentence once the import is verified.
+8. `.github/ISSUE_TEMPLATE/*`: a bug report form and a "proposed story" form (YAML issue
+   forms), with blank issues disabled.
+9. `docs/backlog/README.md` said that the entries are "planned, not created GitHub
+   issues". A third reviewed edit of the pack replaces that sentence now that the
+   import is verified.
+10. `LICENSING.md` and ADR-0005: contributions are inbound under the same terms as
+    outbound, and there is no contributor licence agreement. The pack decides the
+    outbound licences only.
+11. `LICENSING.md`: the name "UCommOS", logos and artwork are not covered by the
+    licences. The pack only asks to verify trademarks and artwork separately.
+12. `CONTRIBUTING.md`: how a Dependabot pull request passes the DCO check — a
+    maintainer signs the update off under their own identity before merging; the
+    check makes no exception for automated authors.
+13. `GOVERNANCE.md` §4, `AI_POLICY.md` §5, ADR-0007: with one member the owner, who
+    is the author of record of agent-assisted work, may merge after the checks are
+    green and the independent review is answered; an agent merges only on that
+    explicit instruction. The pack's merge-controller role implies this; the
+    documents state it.
+14. `docs/operations/rulesets/main-protection.json` and
+    `docs/operations/repository-settings.md` are part of this pull request rather
+    than of a later one, so that the documents that cite them tell the truth. The
+    ruleset file carries `enforcement: disabled` as its staging level, because
+    `evaluate` is only available with GitHub Enterprise (GitHub REST description),
+    where the spec proposed `evaluate`.
+15. Details of `SECURITY.md` (what a report should contain, that a leaked credential
+    is revoked) and of `CLEAN_ROOM.md` (which sources are allowed, how upstream
+    contribution policies are respected).
 
 ### Third-party texts in `LICENSES/`
 
