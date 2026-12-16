@@ -1,0 +1,7 @@
+[toolchain]
+# Pinned exactly: the newest stable that rustup provides for both host ISAs
+# (x86_64-unknown-linux-gnu and aarch64-unknown-linux-gnu) on 2026-12-16.
+# Toolchains are installed and updated only through rustup.
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

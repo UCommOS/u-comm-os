@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["crates/ucomm-cli"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/UCommOS/u-comm-os"
+publish = false
+
+# Safe Rust by default. A crate that needs `unsafe` opens an ADR and opts out
+# explicitly (docs/03-ai-engineering.md: FFI/unsafe is risk tier R2).
+[workspace.lints.rust]
+unsafe_code = "deny"
