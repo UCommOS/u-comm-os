@@ -1,10 +1,11 @@
 # UCommOS — Master execution plan
 
-**Revision:** 1.0 · 2026-12-11 · Planning baseline, not implemented software
+**Revision:** 1.1 · 2026-12-16 · Foundation in progress; no images, nothing supported yet  
+**History:** 1.0 · 2026-12-11 · Planning baseline, not implemented software
 
 Repository: [UCommOS/u-comm-os](https://github.com/UCommOS/u-comm-os)  
 Project: [UCommOS Project #1](https://github.com/orgs/UCommOS/projects/1/views/1)  
-Expected local checkout: `~/Repos/desmondc0-u-comm-os/`
+Local checkout: `~/Repos/desmondc9-u-comm-os/`
 
 ## 1. Mission and immediate priorities
 
@@ -47,6 +48,16 @@ Windows and macOS compatibility are the next product differentiator. Bidirection
 - No destructive operations on developer machines, direct pushes to protected branches, force pushes, unauthorized credentials, public disclosure of vulnerabilities, or unbounded AI jobs.
 - Do not implement every future subsystem during bootstrap. First deliver the two explicit objectives and their gates.
 
-## 5. Status at handoff
+## 5. Status
 
-This is an executable planning package, not a repository mutation. No images built, CI executed, GitHub Issues created, or PRs merged by this package's author. Verify all external versions and permissions before implementation. Earlier GitHub write attempts in this conversation returned 403; resolve authorization locally, do not assume access.
+Revision 1.0 described the pre-execution state: a planning package with nothing built. This revision records the state observed in the repository on 2026-12-16.
+
+| Area | State |
+|---|---|
+| Repository | `UCommOS/u-comm-os` starts from an owner-approved root commit on `main`; every further change lands through a reviewed pull request |
+| Planning pack | Imported unchanged; per-file checksums in [SEED_SHA256SUMS](docs/SEED_SHA256SUMS) |
+| M0 foundation | In progress under the [M0 spec](plans/2026-12-11-1544-m0-foundation/spec.md): policy set, starter Rust workspace, backlog importer, minimal CI |
+| Images, boot tests, compatibility | None. No image has been built, no device booted, no compatibility claim verified |
+| Milestones | M0 not yet accepted; M1 and later not started |
+
+GitHub Issues and Project #1 are the live work ledger; an issue is Done only with evidence and a merged change or an accepted research report ([docs/08](docs/08-github-project.md)). Verify external versions and permissions before relying on them; sources and their verification dates are in [docs/09](docs/09-sources.md).
