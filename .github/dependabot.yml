@@ -1,0 +1,21 @@
+# Dependabot keeps dependencies current (docs/04-quality-security.md).
+# Its pull requests go through the same review and checks as any other change.
+# A cooldown keeps a freshly published version from being pulled in before a
+# withdrawn or malicious release would have been noticed.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5

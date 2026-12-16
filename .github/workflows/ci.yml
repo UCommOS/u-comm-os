@@ -1,0 +1,169 @@
+# Minimal continuous integration (story S00.02.03).
+#
+# Five checks whose names are the contract the branch ruleset requires:
+# policy, format-lint, test-x86_64, test-aarch64, license-security.
+# They run for every change on both native ISAs, with no path filters, so no
+# required check can be left pending. No secrets, no caches, no
+# pull_request_target. Third-party dependencies are inventoried and pinned in
+# docs/operations/ci-dependencies.md.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  policy:
+    name: policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out (full history, needed by the DCO check)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Unit tests of the repository tooling
+        run: sh scripts/ci/tool_tests.sh
+
+      - name: DCO sign-off on every pull request commit
+        if: github.event_name == 'pull_request'
+        env:
+          DCO_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          DCO_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/ci/dco_check.py
+
+      - name: Relative Markdown links
+        run: python3 scripts/ci/check_links.py README.md MASTER_PLAN.md AGENTS.md docs plans .github
+
+      - name: Install REUSE 6.3.0 and zizmor 1.33.1 in a virtual environment
+        run: |
+          python3 -m venv /tmp/tools
+          /tmp/tools/bin/pip install --disable-pip-version-check "reuse==6.3.0" "zizmor==1.33.1"
+          echo /tmp/tools/bin >> "$GITHUB_PATH"
+
+      - name: zizmor (offline audit of the workflows)
+        run: zizmor --no-progress --offline .
+
+      - name: Install actionlint 1.7.12
+        run: |
+          curl -fsSL -o /tmp/actionlint.tar.gz \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  /tmp/actionlint.tar.gz" | sha256sum --check
+          tar -xzf /tmp/actionlint.tar.gz -C /usr/local/bin actionlint
+          actionlint -version
+
+      - name: actionlint
+        run: actionlint
+
+  format-lint:
+    name: format-lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: rustfmt
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+  test-x86_64:
+    name: test-x86_64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Assert the native architecture and show the toolchain
+        run: |
+          test "$(uname -m)" = "x86_64"
+          uname -m
+          rustc --version
+          cargo --version
+
+      - name: Test
+        run: cargo test --locked --all-targets
+
+      - name: Version line
+        run: cargo run --quiet --locked -- --version
+
+  test-aarch64:
+    name: test-aarch64
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Assert the native architecture and show the toolchain
+        run: |
+          test "$(uname -m)" = "aarch64"
+          uname -m
+          rustc --version
+          cargo --version
+
+      - name: Test
+        run: cargo test --locked --all-targets
+
+      - name: Version line
+        run: cargo run --quiet --locked -- --version
+
+  license-security:
+    name: license-security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install REUSE 6.3.0 in a virtual environment
+        run: |
+          python3 -m venv /tmp/tools
+          /tmp/tools/bin/pip install --disable-pip-version-check "reuse==6.3.0"
+          echo /tmp/tools/bin >> "$GITHUB_PATH"
+
+      - name: REUSE lint
+        run: reuse lint
+
+      - name: Install cargo-deny 0.22.3
+        run: |
+          curl -fsSL -o /tmp/cargo-deny.tar.gz \
+            https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/cargo-deny-0.22.3-x86_64-unknown-linux-musl.tar.gz
+          echo "f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c  /tmp/cargo-deny.tar.gz" | sha256sum --check
+          tar -xzf /tmp/cargo-deny.tar.gz -C /tmp
+          install -m 755 /tmp/cargo-deny-0.22.3-x86_64-unknown-linux-musl/cargo-deny /usr/local/bin/cargo-deny
+          cargo deny --version
+
+      - name: cargo deny (advisories, bans, licences, sources)
+        run: cargo deny --locked check
