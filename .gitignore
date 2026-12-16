@@ -1,0 +1,55 @@
+# workspace / tooling
+.worktrees/
+.claude/settings.local.json
+
+# build output — Rust (the workspace target directory)
+/target/
+
+# build output & caches — Python (backlog import tool, CI scripts)
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# backlog import — journals, plans and reports stay local until reviewed
+.ucomm-backlog/
+
+# env & credentials
+.env*
+!.env.example
+!.env.sample
+!.env*.template
+*.pem
+*.p12
+*.jks
+*.keystore
+*-sa*.json
+*service-account*.json
+*credentials*.json
+*secret*.json
+*gcp*.json
+*.key.json
+
+# logs
+*.log
+**/logs/
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+.settings/
+.classpath
+.project
+*.swp
+*~
+
+# OS metadata (macOS Finder, Windows Explorer)
+**/.DS_Store
+.AppleDouble
+Thumbs.db
+Desktop.ini

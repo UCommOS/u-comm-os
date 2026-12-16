@@ -1,0 +1,30 @@
+# Text files are stored and checked out with LF line endings on every platform.
+* text=auto eol=lf
+
+# Images, fonts, archives and disk images are binary.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+*.tar binary
+*.gz binary
+*.xz binary
+*.zst binary
+*.iso binary
+*.img binary
+*.qcow2 binary
+*.squashfs binary
+*.efi binary
+
+# License texts are exact copies; never merge or diff them as source.
+LICENSES/** -diff
+LICENSE-MIT -diff
+LICENSE-APACHE -diff
