@@ -9,22 +9,22 @@
 
 ## Tasks
 
-- [ ] T1 Copy the planning pack into the repository unchanged first (30 files; every sha256 must equal
+- [x] T1 Copy the planning pack into the repository unchanged first (30 files; every sha256 must equal
       `docs/SEED_SHA256SUMS`, which is added in the same commit) — provenance of the seed is then exact.
-- [ ] T2 Apply the two reviewed edits to the pack as a separate commit: `MASTER_PLAN.md` checkout path
+- [x] T2 Apply the two reviewed edits to the pack as a separate commit: `MASTER_PLAN.md` checkout path
       (`desmondc9-`) and §5 replaced by the real state with a revision note (1.0 → 1.1).
-- [ ] T3 Policy documents (table below). Each states scope, rules, and what it explicitly does **not**
+- [x] T3 Policy documents (table below). Each states scope, rules, and what it explicitly does **not**
       promise. Text is aligned with `docs/03-ai-engineering.md` and `docs/04-quality-security.md`;
       no new policy is invented — anything beyond the pack is listed in the PR for owner confirmation.
-- [ ] T4 Licensing: authoritative texts for `LICENSE-MIT`, `LICENSE-APACHE`, `LICENSES/*.txt`;
+- [x] T4 Licensing: authoritative texts for `LICENSE-MIT`, `LICENSE-APACHE`, `LICENSES/*.txt`;
       `REUSE.toml` with bulk annotations; per-file SPDX lines where bulk annotation does not apply.
-- [ ] T5 ADR files `0001`, `0002`, `0003`, `0005`, `0007` (context, alternatives, decision, consequences,
+- [x] T5 ADR files `0001`, `0002`, `0003`, `0005`, `0007` (context, alternatives, decision, consequences,
       evidence, owner/date); update the register rows and links in `docs/adr/README.md`.
-- [ ] T6 `.github/CODEOWNERS`, `.github/pull_request_template.md`, `.github/ISSUE_TEMPLATE/*`.
-- [ ] T7 Local checks: `reuse lint` (tool installed via `uv tool`, version pinned in
+- [x] T6 `.github/CODEOWNERS`, `.github/pull_request_template.md`, `.github/ISSUE_TEMPLATE/*`.
+- [x] T7 Local checks: `reuse lint` (tool installed via `uv tool`, version pinned in
       `docs/operations/ci-dependencies.md`), `cargo deny --locked check` (Phase 4 present), gitleaks on
       the staged tree, link check of all relative Markdown links.
-- [ ] T8 Update `README.md` from the root stub to the full public README with the **actual** support matrix.
+- [x] T8 Update `README.md` from the root stub to the full public README with the **actual** support matrix.
 
 ## File changes
 
@@ -62,3 +62,49 @@ python3 scripts/ci/check_links.py README.md MASTER_PLAN.md docs plans   # 0 brok
 
 Owner rejects a license default; an authoritative license text cannot be obtained; a policy statement
 would contradict the planning pack without an approved ADR.
+
+## Progress (2026-12-16)
+
+| Task | Evidence |
+|---|---|
+| T1 | commit `3a8abcb`: 30 files, every sha256 equal to the 2026-12-11 list, `sha256sum -c docs/SEED_SHA256SUMS` passes |
+| T2 | commit `7855d19`: checkout path and section 5, revision 1.0 → 1.1 with a history line |
+| T3, T4, T5, T6, T8 | commit `4239e0f` |
+| T7 | `reuse lint`: 0 missing, 0 unused, 0 bad, every tracked file covered, "compliant with version 3.3 of the REUSE Specification"; `gitleaks git --staged`: no leaks; `check_links.py`: 0 broken relative links |
+
+### Beyond the planning pack — listed for owner confirmation
+
+The policy documents restate the pack. The following statements are not in it and
+are confirmed (or changed) by the owner in the bootstrap pull request:
+
+1. `LICENSING.md`: the dependency allow-list for Rust crates (MIT, Apache-2.0 with
+   or without LLVM exception, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, Unicode-3.0,
+   CC0-1.0) and "sources: crates.io only". The pack gives the licence defaults only.
+2. `LICENSING.md`, `REUSE.toml`: trivial repository configuration and `Cargo.lock`
+   are placed under CC0-1.0.
+3. `GOVERNANCE.md` §6: succession is "not arranged yet", with three steps the owner
+   will take before the first external maintainer joins. The pack only asks for a
+   succession and escalation path.
+4. `SECURITY.md`: "supported versions: none, the default branch on a best-effort
+   basis", the described handling of a report (triage, private fix, advisory, credit)
+   and the good-faith research statement.
+5. `CLEAN_ROOM.md` §6: the procedure for a suspected contamination.
+6. `CONTRIBUTING.md`: branch names (`feature/<story-id>-<topic>`, `fix/<topic>`),
+   Conventional Commits subjects of at most 72 characters, and the pull request
+   title as the commit subject of the squash.
+7. `.github/pull_request_template.md` asks for a "Performance and scalability"
+   statement; the UCommOS pack does not require one.
+8. `.github/ISSUE_TEMPLATE/*`: a bug report form and a "proposed story" form, with
+   blank issues disabled.
+9. After the backlog import, `docs/backlog/README.md` still says that the entries
+   are "planned, not created GitHub issues". A third reviewed edit of the pack
+   updates that sentence once the import is verified.
+
+### Third-party texts in `LICENSES/`
+
+| File | Source | sha256 |
+|---|---|---|
+| `Apache-2.0.txt` (and root `LICENSE-APACHE`) | apache.org, byte-identical to fsfe/reuse-tool | `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30` |
+| `MIT.txt` | SPDX License List `text/MIT.txt` | `b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5` |
+| `CC-BY-4.0.txt` | creativecommons.org `legalcode.txt` | `9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411` |
+| `CC0-1.0.txt` | creativecommons.org, byte-identical to the SPDX and fsfe texts | `a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499` |

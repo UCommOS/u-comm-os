@@ -9,15 +9,15 @@
 
 ## Tasks (tests first)
 
-- [ ] T1 `scripts/ci/dco_check.py` with `scripts/ci/tests/test_dco_check.py` (spec §12.1 `TestDco`).
+- [x] T1 `scripts/ci/dco_check.py` with `scripts/ci/tests/test_dco_check.py` (spec §12.1 `TestDco`).
       Inputs are read from environment variables and validated as 40-hex before use — event payloads are
       data, never shell.
-- [ ] T2 `.github/workflows/ci.yml` exactly as spec §4.5: names, runners, permissions, timeouts, no
+- [x] T2 `.github/workflows/ci.yml` exactly as spec §4.5: names, runners, permissions, timeouts, no
       secrets, no `pull_request_target`, no path filters.
-- [ ] T3 Resolve each third-party action to a full commit SHA; audit source, inputs and license; record
+- [x] T3 Resolve each third-party action to a full commit SHA; audit source, inputs and license; record
       them in `docs/operations/ci-dependencies.md`. `.github/dependabot.yml` for `cargo` and
       `github-actions` (weekly).
-- [ ] T4 Local lint of the workflow files with the same pinned tool versions (actionlint, zizmor
+- [x] T4 Local lint of the workflow files with the same pinned tool versions (actionlint, zizmor
       offline); run the tooling tests.
 - [ ] T5 Commit, push the branch, `gh pr create --draft` with the template filled in and
       `Closes #<S00.01.02>`, `Closes #<S00.02.01>`, `Closes #<S00.02.02>`, `Closes #<S00.02.03>`.
@@ -76,3 +76,31 @@ Expected: five checks, all `success`, on the head SHA; the `test-aarch64` job lo
 
 A required check cannot be made green without weakening it; an action cannot be pinned or audited; the
 independent review finds a blocking policy violation; the owner withholds approval.
+
+## Progress (2026-12-16)
+
+| Task | Evidence |
+|---|---|
+| T1 | commit `1e0490f`: `scripts/ci/dco_check.py`, 12 tests; on this branch's own commits the check passes |
+| T2 | commit `1e0490f`: `.github/workflows/ci.yml` as spec §4.5 |
+| T3 | commit `1e0490f`: `docs/operations/ci-dependencies.md` — see the deviation below; `.github/dependabot.yml` cargo and github-actions, weekly, 7-day cooldown |
+| T4 | locally with the pinned versions: `actionlint` 1.7.12 clean, `zizmor --offline` 1.33.1 "No findings to report" (both had findings on the first draft: a YAML error and a missing Dependabot cooldown); 119 tooling tests pass |
+
+### Deviation from spec §4.5, for owner confirmation
+
+The spec names five third-party actions to pin by commit SHA (checkout, REUSE,
+cargo-deny, actionlint, zizmor). The audit of the actions found that
+`fsfe/reuse-action` builds on the floating image tag `fsfe/reuse:6`, and that
+`cargo-deny-action` ships cargo-deny 0.22.2 and downloads it without a checksum
+check. The workflow therefore keeps **`actions/checkout` v7.0.1 as the only
+third-party action** and installs REUSE 6.3.0, zizmor 1.33.1, actionlint 1.7.12
+and cargo-deny 0.22.3 in the jobs at exact versions, with binaries checked
+against sha256. This follows K5 ("fewer third-party actions to audit") more
+strictly than the spec's wording.
+
+### Deviation in the pull request links, for owner confirmation
+
+The spec's T5 lists `Closes #…` for four stories. `AGENTS.md` step 6 and
+`docs/08` make a story Done only after the post-merge checks pass, and two of the
+four (`S00.02.02`, `S00.02.03`) are not complete at merge time. The pull request
+therefore links all four with `Refs` and the owner closes each story with evidence.

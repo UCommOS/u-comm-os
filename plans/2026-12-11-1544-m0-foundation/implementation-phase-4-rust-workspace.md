@@ -9,18 +9,18 @@
 
 ## Tasks (tests first)
 
-- [ ] T1 Pin the toolchain: check the newest stable channel that `rustup` provides for both
+- [x] T1 Pin the toolchain: check the newest stable channel that `rustup` provides for both
       `x86_64-unknown-linux-gnu` and `aarch64-unknown-linux-gnu`; write `rust-toolchain.toml`
       (`channel = "<exact version>"`, `components = ["rustfmt", "clippy"]`, `profile = "minimal"`).
       Toolchains are installed only through `rustup`.
-- [ ] T2 Workspace files (table below). Create `crates/ucomm-cli` with `src/lib.rs` tests for
+- [x] T2 Workspace files (table below). Create `crates/ucomm-cli` with `src/lib.rs` tests for
       `version_line()` and `target_triple()` and `tests/cli.rs` for the binary; run `cargo test` → fails
       (no implementation) → implement → green.
-- [ ] T3 `cargo generate-lockfile`; confirm `Cargo.lock` lists no third-party package.
-- [ ] T4 Local checks, all on the workstation (x86_64):
+- [x] T3 `cargo generate-lockfile`; confirm `Cargo.lock` lists no third-party package.
+- [x] T4 Local checks, all on the workstation (x86_64):
       `cargo fmt --all -- --check` · `cargo clippy --locked --all-targets -- -D warnings` ·
       `cargo test --locked --all-targets` · `cargo deny --locked check`.
-- [ ] T5 Commit (`feat(ucomm-cli): …`, signed-off). The aarch64 half of AC3 is proven by Phase 5's CI run.
+- [x] T5 Commit (`feat(ucomm-cli): …`, signed-off). The aarch64 half of AC3 is proven by Phase 5's CI run.
 
 ## File changes
 
@@ -57,3 +57,13 @@ cargo run --quiet -- --version
 ## Stop conditions
 
 The pinned channel is unavailable for either target; a third-party dependency would be required.
+
+## Progress (2026-12-16)
+
+| Task | Evidence |
+|---|---|
+| T1 | `rustup check`: stable 1.99.1 → **1.100.1** available; the official 1.100.1 channel manifest lists `x86_64-unknown-linux-gnu` and `aarch64-unknown-linux-gnu`. Installed as a separate toolchain through rustup from a mirror whose manifest is byte-identical to the official one (sha256 `5b7037ae…d273`). `rustc 1.100.1 (20ddd0171 2026-11-25)` |
+| T2 | commit `2584faa`: tests first (5 unit tests failed against stubs, the integration tests failed against an empty `main`), then the implementation: 5 unit and 4 integration tests pass |
+| T3 | `Cargo.lock` lists one package, the workspace crate; `cargo metadata --locked` → 1 package |
+| T4 | on the workstation (x86_64): `cargo fmt --all -- --check` clean; `cargo clippy --locked --all-targets -- -D warnings` clean; `cargo test --locked --all-targets` 9 passed; `cargo deny --locked check`: advisories, bans, licenses, sources ok; `cargo run -- --version` → `ucomm 0.0.0 (x86_64-unknown-linux-gnu)`; usage error exits 2 |
+| T5 | commit `2584faa`; the aarch64 half of AC3 is proven by the CI run of Phase 5 |
