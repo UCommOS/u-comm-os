@@ -2,7 +2,7 @@
 
 [Master index](../../MASTER_PLAN.md) · [JSON backlog](backlog.json) · [GitHub import procedure](../08-github-project.md)
 
-**16 Epics · 32 Features · 70 User Stories.** All entries are planned, not created GitHub issues. Stable IDs must remain unchanged; dependencies reference story IDs. Priorities: P0 initial dual objectives, P1 desktop compatibility, P2 mobile/expansion. Risk R0/R1/R2 follows AI policy. Detailed acceptance and test requirements are in the linked epic files and JSON. Research completion is not support; optional experiments do not block required gates. M4 feasibility research may overlap M3 only after M2 gate.
+**16 Epics · 32 Features · 70 User Stories.** The entries were imported into GitHub Issues on 2026-12-16 with `scripts/github`; the ID → issue map is [issue-map.json](issue-map.json). GitHub Issues are the live ledger and this seed is the plan of record. Stable IDs must remain unchanged; dependencies reference story IDs. Priorities: P0 initial dual objectives, P1 desktop compatibility, P2 mobile/expansion. Risk R0/R1/R2 follows AI policy. Detailed acceptance and test requirements are in the linked epic files and JSON. Research completion is not support; optional experiments do not block required gates. M4 feasibility research may overlap M3 only after M2 gate.
 
 | Epic | Milestone | Stories | Detail |
 |---|---|---:|---|
