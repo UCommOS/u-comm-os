@@ -26,12 +26,13 @@
       mapping" table of Phase 2. Existing fields win; duplicates are never created.
       2026-12-16, partial: issue types are `Task`, `Bug`, `Feature` — no `Epic`/`Story`, so the importer uses
       the `type:*` label fallback (K7) unless the owner creates them. Project discovery waits for T2.
-- [ ] T5 D3 outcome. With the default (exception) the agent creates the issue drafted below and the owner
+- [x] T5 D3 outcome. With the default (exception) the agent creates the issue drafted below and the owner
       adds an explicit approving comment. With a second maintainer, record the handle instead.
-      D3: exception chosen. The issue is created after the Phase 2 import (it is not a seed node).
-- [ ] T6 Once Phase 2 has created the `S00.01.01` issue: link the inspection record and this spec from
+      D3: exception chosen. Issue #119 was created on 2026-12-16 with the drafted text; it states that it is not in force until the owner's explicit approving comment. That comment is still pending.
+- [x] T6 Once Phase 2 has created the `S00.01.01` issue: link the inspection record and this spec from
       the issue; the owner's approval comment is the evidence; the story moves to Done as an accepted
       report.
+      Evidence comment on #49 (2026-12-16). The owner closes the story after the merge and the post-merge checks.
 
 ## Exit criteria
 

@@ -19,13 +19,16 @@
       `github-actions` (weekly).
 - [x] T4 Local lint of the workflow files with the same pinned tool versions (actionlint, zizmor
       offline); run the tooling tests.
-- [ ] T5 Commit, push the branch, `gh pr create --draft` with the template filled in and
+- [x] T5 Commit, push the branch, `gh pr create --draft` with the template filled in and
       `Closes #<S00.01.02>`, `Closes #<S00.02.01>`, `Closes #<S00.02.02>`, `Closes #<S00.02.03>`.
-- [ ] T6 Watch the run for the exact head SHA on both runners; fix root causes (never relax a check);
+      Draft pull request #120, opened 2026-12-16 with `Refs #50`, `Refs #52`, `Refs #51`, `Refs #53` (see the deviation below).
+- [x] T6 Watch the run for the exact head SHA on both runners; fix root causes (never relax a check);
       capture run URL and the job log lines showing `uname -m`.
-- [ ] T7 Independent review: a separate read-only agent session reviews the diff against the plan and
+      Run 49728198168 on `34814bd8f896`: five checks `success`. `test-x86_64`: `uname -m` → `x86_64`, `rustc 1.100.1`, 10 tests, `ucomm 0.0.0 (x86_64-unknown-linux-gnu)`. `test-aarch64` on `ubuntu-24.04-arm`: `uname -m` → `aarch64`, rustup installed the pinned toolchain, `rustc 1.100.1`, 10 tests, `ucomm 0.0.0 (aarch64-unknown-linux-gnu)`. `policy`: 14 commits DCO-checked, 0 broken links, 121 tooling tests, zizmor and actionlint clean. `license-security`: REUSE 100/100, cargo-deny 0.22.3.
+- [x] T7 Independent review: a separate read-only agent session reviews the diff against the plan and
       the policy files and posts findings (path/line/severity/rationale) as an advisory PR review marked
       as AI-generated. Address or answer every finding in the PR.
+      Two sessions: the importer (before the import) and the rest of the pull request. Findings and resolutions are posted on #120 as an advisory review labelled AI-generated; every finding is addressed in `b51c6b0`, `a5c4ba1`, `890bd91` and `4961b54`.
 - [ ] T8 `gh pr ready`. **Checkpoint C**: owner reviews the full diff, approves and squash-merges (or
       instructs the controller to merge once every gate is green).
 - [ ] T9 Post-merge: `push` run on `main` green; record its URL; delete the remote branch (if

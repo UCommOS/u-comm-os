@@ -258,3 +258,17 @@ call succeeded through the local egress proxy, which later GitHub calls use.
 | GitHub writes | Exactly one: `git push -u origin main` at 09:44:25 CST (plain push). API check afterwards: `commits/main` sha equals local `HEAD`; `isEmpty` = `false`; default branch `main` |
 | Worktree | `~/Repos/worktrees/2026-12-16-0944-ucommos-m0-foundation`, branch `feature/m0-foundation` from `origin/main` at `d499cca`; this `plans/` directory moved into it; the session now works there |
 | Not done | No issue, label, milestone, ruleset, Project or repository setting was created or changed; no token or permission change (D5: owner grants `project` scope later) |
+
+## 15. Actions taken on 2026-12-16 (Phases 2–5)
+
+| Kind | Detail |
+|---|---|
+| Checkpoint B | The owner approved the import for plan sha256 `ed4fb77883edbc0474e1423297ba34312346cf5203f16daf0c66f4ccd08de7c1` and chose `type:*` labels |
+| Backlog import | `apply` 12:36–13:25 CST: 370 writes — 7 milestones, 26 labels, 118 issues, 102 sub-issue links, 117 blocked-by links — each with a journal entry `ok`; 0 unknown outcomes, 0 recoveries, 0 errors |
+| Verification | `verify`: `ok=true` (118 issues with marker, 102 parent links, 117 blocked-by links, 0 problems). The same plan applied again: 0 written, 370 skipped. A new `plan` from live state: 0 operations, 0 findings |
+| Exception issue | #119 created (decision D3); not in force until the owner's approving comment |
+| Story evidence | Comment with the evidence links on #49 (`S00.01.01`) |
+| Branch and pull request | `feature/m0-foundation` pushed; draft pull request #120 opened on `34814bd8f8967fec408abfb6d642916686b8a78d` |
+| CI | Run 49728198168 on that commit: `policy`, `format-lint`, `test-x86_64`, `test-aarch64`, `license-security` all `success`; `uname -m` printed `x86_64` and `aarch64` on the respective runners |
+| Reviews | Two independent read-only sessions; their findings and the commits that address them are recorded on #120 as an AI-generated advisory review |
+| Not done | No ruleset, repository setting or Project item was created or changed; no token or permission change. `main` is unprotected until Phase 6 (risk R10) |
