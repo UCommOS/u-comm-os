@@ -65,6 +65,28 @@ class TestCheckLinks(unittest.TestCase):
         self.write("plans/task/inspection-record.md", "text\n")
         self.assertEqual(self.broken(), [("docs/deep/page.md", 1, "missing.md")])
 
+    def test_missing_root_is_an_error_not_a_pass(self):
+        # A renamed directory must fail the check instead of checking nothing.
+        with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()) as err:
+            code = check_links.main([str(self.root / "no-such-directory"), str(self.root)])
+        self.assertEqual(code, 2)
+        self.assertIn("no-such-directory", err.getvalue())
+        self.assertNotIn("0 broken", out.getvalue())
+
+    def test_unusual_but_valid_markdown(self):
+        self.write("README.md", '[a](foo_(bar).md) [b](<b c.md>) [![alt](img.png)](link.md)\n\n[guide]: real.md "The guide"\n')
+        for name in ("foo_(bar).md", "b c.md", "img.png", "link.md", "real.md"):
+            self.write(name, "text\n")
+        self.assertEqual(self.broken(), [])  # none of these is a false positive
+
+        self.write("README.md", '[a](foo_(bar).md) [b](<b c.md>) [![alt](img.png)](link.md)\n\n[guide]: real.md "The guide"\n[x](zzz.md)\n')
+        (self.root / "img.png").unlink()
+        (self.root / "link.md").unlink()
+        self.assertEqual(
+            self.broken(),
+            [("README.md", 1, "img.png"), ("README.md", 1, "link.md"), ("README.md", 4, "zzz.md")],  # none is missed
+        )
+
     def test_main_exit_codes(self):
         self.write("README.md", "[b](missing.md)\n")
         out = io.StringIO()

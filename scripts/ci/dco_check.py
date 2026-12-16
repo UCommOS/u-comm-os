@@ -48,7 +48,11 @@ def evaluate(commits) -> list:
         parents = commit["parents"]
         parent_count = len(parents.split()) if isinstance(parents, str) else len(parents)
         if parent_count > 1:
-            continue  # a merge commit carries no change of its own
+            # A merge commit carries no change of its own — but an "evil merge"
+            # could. This repository merges by squash only and the owner reads
+            # every diff, so merge commits are not expected on a pull request at
+            # all; one that appears is reviewed as a whole.
+            continue
         signoffs = [line.split(":", 1)[1].strip() for line in trailers(commit["message"]) if line.split(":", 1)[0].lower() == "signed-off-by"]
         emails = [match.group(1).lower() for match in (EMAIL.search(signoff) for signoff in signoffs) if match]
         if not signoffs:

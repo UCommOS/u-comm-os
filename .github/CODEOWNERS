@@ -1,8 +1,8 @@
 # Code owners (docs/06-repository.md, GOVERNANCE.md section 5).
 #
 # Only handles verified on GitHub are listed. While the organisation has one
-# member this file is informative: it documents ownership and becomes a required
-# review as soon as a second owner exists (story S02.02.03).
+# member this file is informative: it documents ownership. It becomes a required
+# review when a second owner exists and story S02.02.03 raises the ruleset.
 
 # CI, agent workflow, merge and release policy
 /.github/                @desmondc9

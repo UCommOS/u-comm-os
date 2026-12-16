@@ -8,8 +8,13 @@ use std::process::ExitCode;
 const USAGE_ERROR: u8 = 2;
 
 fn main() -> ExitCode {
-    let owned: Vec<String> = env::args().skip(1).collect();
-    let args: Vec<&str> = owned.iter().map(String::as_str).collect();
+    // `args_os` never panics: an argument that is not valid UTF-8 cannot be a
+    // flag this command knows, so it is a usage error like any other.
+    let args: Vec<String> = env::args_os()
+        .skip(1)
+        .map(|arg| arg.to_string_lossy().into_owned())
+        .collect();
+    let args: Vec<&str> = args.iter().map(String::as_str).collect();
     match args.as_slice() {
         ["--version"] => {
             println!("{}", ucomm_cli::version_line());

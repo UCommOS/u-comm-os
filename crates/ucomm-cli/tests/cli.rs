@@ -67,3 +67,17 @@ fn unknown_arguments_and_no_arguments_exit_with_2() {
         assert!(stderr(&output).contains("Usage"), "{args:?}");
     }
 }
+
+#[cfg(unix)]
+#[test]
+fn an_argument_that_is_not_utf8_is_a_usage_error_not_a_crash() {
+    use std::ffi::OsStr;
+    use std::os::unix::ffi::OsStrExt;
+
+    let output = Command::new(env!("CARGO_BIN_EXE_ucomm"))
+        .arg(OsStr::from_bytes(b"--\xff\xfe"))
+        .output()
+        .expect("the ucomm binary starts");
+    assert_eq!(output.status.code(), Some(2));
+    assert!(stderr(&output).contains("Usage"));
+}

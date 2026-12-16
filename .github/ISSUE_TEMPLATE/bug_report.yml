@@ -40,18 +40,17 @@ body:
     id: architecture
     attributes:
       label: Architecture
+      description: Optional. "both" when the problem appears on x86_64 and on aarch64.
       options:
         - x86_64
         - aarch64
         - both
         - not architecture-specific
-    validations:
-      required: true
   - type: textarea
     id: environment
     attributes:
       label: Environment
-      description: Operating system, Rust toolchain (`rustc --version`), Python version, anything unusual.
+      description: Operating system, architecture, Rust toolchain (`rustc --version`), Python version, anything unusual.
   - type: input
     id: story
     attributes:

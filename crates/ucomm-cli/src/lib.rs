@@ -8,7 +8,7 @@
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// The target triple the binary was built for (set by `build.rs`).
-pub const TARGET_TRIPLE: &str = env!("UCOMM_TARGET_TRIPLE");
+const TARGET_TRIPLE: &str = env!("UCOMM_TARGET_TRIPLE");
 
 /// The target triple the binary was built for, e.g. `x86_64-unknown-linux-gnu`.
 pub fn target_triple() -> &'static str {
