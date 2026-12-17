@@ -157,6 +157,12 @@ and T5), and `gh auth refresh -h github.com -s project` run by the owner (T6 and
 done by the agent: the first is the owner's policy decision and must not be recorded under the
 owner's name by a bot (GOVERNANCE.md §4), the second is a permission change (D5).
 
+Housekeeping done on the same day, none of it part of the blocked tasks: the worktree of the bootstrap
+pull request is removed because the pull request's own status says `MERGED`; the approved plan and the
+dry-run report are preserved outside the repository ([evidence/README.md](evidence/README.md)); the
+evidence comment on #49 links to the merge commit instead of the deleted branch
+([inspection-record.md](inspection-record.md) §18).
+
 ### Change of the staging level
 
 The spec and the rule definition below stage the ruleset with `enforcement: evaluate`. `evaluate` is only

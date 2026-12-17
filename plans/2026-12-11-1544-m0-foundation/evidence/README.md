@@ -12,5 +12,17 @@ Not stored here because they hold no further information: the journal of the sec
 `apply` (371 lines, every operation `skipped` because already present) and the plan
 built afterwards from live state (0 operations).
 
+The approved plan and the dry-run report are not in the repository. A copy of the whole
+import directory — `plan.json`, `report.md`, both journals, the verify report, the
+second plan and report, `apply.log` — is kept in the ignored directory
+`.ucomm-backlog/m0-issues-2026-12-16/` of the main checkout `~/Repos/desmondc9-u-comm-os`,
+copied there on 2026-12-17 before the worktree of the bootstrap pull request was
+removed (10 files, equal `sha256sum`). Checked on that copy:
+
+    jq -cjS . plan.json | sha256sum
+    ed4fb77883edbc0474e1423297ba34312346cf5203f16daf0c66f4ccd08de7c1
+
+That is the `plan_sha256` of the `apply_start` line in `import-journal.jsonl`.
+
 A second run of the importer over the same seed reports exactly these numbers when
 nothing has changed on GitHub since.
