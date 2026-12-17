@@ -34,6 +34,10 @@
 - [ ] T7 Views: create through the API if the Project API supports it; otherwise commit
       `docs/backlog/github-project-views.md` with exact filter/group/sort specifications for the eleven
       views and report them as manual steps.
+      The API supports part of it (schema introspection, 2026-12-17, [inspection-record.md](inspection-record.md)
+      §17): a view's name, layout, filter and visible fields can be created with `createProjectV2View`
+      and changed with `updateProjectV2View`. No mutation sets group-by or sort-by, so those two settings
+      are reported as manual steps for each view that needs them.
 
 ### Gate (S00.02.04)
 
@@ -137,6 +141,21 @@ not met).
 | R2 exception | issue #119 exists; the owner announced the approving comment; until it is there the ruleset and the settings are not applied, because the governance adopted in #120 requires the recorded exception before R2 work starts |
 | Project part (T6, T7) | blocked: `gh project view 1 --owner UCommOS` still answers `missing required scopes [read:project]` |
 | Evidence | `evidence/import-journal.jsonl` and `evidence/import-verify.json` of this task directory |
+
+### Re-inspection 2026-12-17
+
+Read-only ([inspection-record.md](inspection-record.md) §17); the state is the one recorded above.
+
+| Item | State on 2026-12-17 |
+|---|---|
+| T3, T4, T5 | not started. No ruleset exists; the repository settings are unchanged. They wait for the owner's approving comment on #119, which still has none |
+| T6, T7 | blocked: the token still has no `project` scope. T7 is now known to go through the API for name, layout, filter and visible fields |
+| T8–T11 | wait for T3–T7 |
+
+What resumes them, in the order that unblocks the most: the owner's comment on #119 (T3, then T4
+and T5), and `gh auth refresh -h github.com -s project` run by the owner (T6 and T7). Neither is
+done by the agent: the first is the owner's policy decision and must not be recorded under the
+owner's name by a bot (GOVERNANCE.md §4), the second is a permission change (D5).
 
 ### Change of the staging level
 

@@ -282,3 +282,16 @@ call succeeded through the local egress proxy, which later GitHub calls use.
 | Post-merge | CI run 49737502115 on `main` (`push`): five checks `success`. Two Dependabot update jobs ran (`cargo`, `github-actions`) and opened no pull request |
 | Branches | remote `feature/m0-foundation` deleted; the main checkout fast-forwarded to `0a253725`; a new worktree `2026-12-16-1447-ucommos-m0-protection` on `feature/m0-protection-and-gate` from `origin/main` for Phase 6 |
 | Not verifiable by the agent | whether the issue forms render as forms (the "New issue" page needs a signed-in browser); the owner confirms it |
+
+## 17. Actions taken on 2026-12-17 (Phase 6 re-inspection, read-only)
+
+| Kind | Detail |
+|---|---|
+| Reads | `GET …/rulesets`, `GET …/issues/119` and its timeline and comments, `GET …/` (repository), `gh auth status`, GraphQL schema introspection, `git ls-remote origin refs/heads/main` — all through the local egress proxy |
+| Ruleset | none exists: `GET …/rulesets` returns `[]` |
+| Repository settings | unchanged since §13; every item of the approved list except the two already marked *set* is still pending |
+| `main` | `0a2537256c4f084fd48bc32d489fec38c9ab97ff`, the squash commit of #120; no open pull request |
+| Exception issue #119 | still open with **0 comments**; the timeline shows only the Project automation and two cross-references. The exception is therefore still not in force (GOVERNANCE.md §4) and the ruleset and the settings are still not applied |
+| Token | scopes unchanged (`repo`, `workflow`, `read:org`, `gist`, `admin:public_key`, `write:packages`); no `project` scope. `projectItems` on an issue answers `INSUFFICIENT_SCOPES`, so the Project part stays blocked |
+| Project views API | the schema has `createProjectV2View` (`projectId`, `name`, `layout`, `configuration.visibleFieldIds`) and `updateProjectV2View` (`viewId`, `name`, `layout`, `filter`, `configuration.visibleFieldIds`); `ProjectV2View` reads `groupByFields`, `sortByFields` and `verticalGroupByFields`, but no mutation sets them. Layouts: `TABLE_LAYOUT`, `BOARD_LAYOUT`, `ROADMAP_LAYOUT` |
+| Writes | none on GitHub; this record and the Phase 6 plan updated in the task worktree |
