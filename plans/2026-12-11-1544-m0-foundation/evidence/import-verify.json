@@ -1,0 +1,21 @@
+{
+  "backlog_sha256": "ff7cfa38cbaf68fbebffdad9ebeecf5846a4943e946696eea13b04e2a43afebc",
+  "checked_at": "2026-12-16T05:29:33Z",
+  "ok": true,
+  "problems": [],
+  "project": {
+    "reason": "Project verification was not requested",
+    "status": "not-applicable"
+  },
+  "repository": "UCommOS/u-comm-os",
+  "summary": {
+    "dependencies_ok": 70,
+    "dependency_links_ok": 117,
+    "epics": 16,
+    "features": 32,
+    "issues_with_marker": 118,
+    "parent_links_ok": 102,
+    "records": 118,
+    "stories": 70
+  }
+}

@@ -272,3 +272,37 @@ call succeeded through the local egress proxy, which later GitHub calls use.
 | CI | Run 49728198168 on that commit: `policy`, `format-lint`, `test-x86_64`, `test-aarch64`, `license-security` all `success`; `uname -m` printed `x86_64` and `aarch64` on the respective runners |
 | Reviews | Two independent read-only sessions; their findings and the commits that address them are recorded on #120 as an AI-generated advisory review |
 | Not done | No ruleset, repository setting or Project item was created or changed; no token or permission change. `main` is unprotected until Phase 6 (risk R10) |
+
+## 16. Actions taken on 2026-12-16 (Checkpoint C and the merge)
+
+| Kind | Detail |
+|---|---|
+| Checkpoint C | The owner reviewed head `20c842b99aef` of #120, instructed the agent to squash-merge, approved applying the committed ruleset and settings files in Phase 6, and announced the approving comment on the exception issue #119 |
+| Merge | #120 merged at 14:44:28 CST by the agent on that instruction (`gh pr merge --squash --match-head-commit 20c842b…`), squash commit `0a2537256c4f084fd48bc32d489fec38c9ab97ff`; instruction recorded as a comment on #120 |
+| Post-merge | CI run 49737502115 on `main` (`push`): five checks `success`. Two Dependabot update jobs ran (`cargo`, `github-actions`) and opened no pull request |
+| Branches | remote `feature/m0-foundation` deleted; the main checkout fast-forwarded to `0a253725`; a new worktree `2026-12-16-1447-ucommos-m0-protection` on `feature/m0-protection-and-gate` from `origin/main` for Phase 6 |
+| Not verifiable by the agent | whether the issue forms render as forms (the "New issue" page needs a signed-in browser); the owner confirms it |
+
+## 17. Actions taken on 2026-12-17 (Phase 6 re-inspection, read-only)
+
+| Kind | Detail |
+|---|---|
+| Reads | `GET …/rulesets`, `GET …/issues/119` and its timeline and comments, `GET …/` (repository), `gh auth status`, GraphQL schema introspection, `git ls-remote origin refs/heads/main` — all through the local egress proxy |
+| Ruleset | none exists: `GET …/rulesets` returns `[]` |
+| Repository settings | unchanged since §13; every item of the approved list except the two already marked *set* is still pending |
+| `main` | `0a2537256c4f084fd48bc32d489fec38c9ab97ff`, the squash commit of #120; no open pull request |
+| Exception issue #119 | still open with **0 comments**; the timeline shows only the Project automation and two cross-references. The exception is therefore still not in force (GOVERNANCE.md §4) and the ruleset and the settings are still not applied |
+| Token | scopes unchanged (`repo`, `workflow`, `read:org`, `gist`, `admin:public_key`, `write:packages`); no `project` scope. `projectItems` on an issue answers `INSUFFICIENT_SCOPES`, so the Project part stays blocked |
+| Project views API | the schema has `createProjectV2View` (`projectId`, `name`, `layout`, `configuration.visibleFieldIds`) and `updateProjectV2View` (`viewId`, `name`, `layout`, `filter`, `configuration.visibleFieldIds`); `ProjectV2View` reads `groupByFields`, `sortByFields` and `verticalGroupByFields`, but no mutation sets them. Layouts: `TABLE_LAYOUT`, `BOARD_LAYOUT`, `ROADMAP_LAYOUT` |
+| Writes of the re-inspection | none on GitHub; this record and the Phase 6 plan updated in the task worktree (`551bbe2`) |
+
+## 18. Actions taken on 2026-12-17 (housekeeping after the merge)
+
+None of these belongs to the blocked tasks T3–T7. Each was read back after it was done.
+
+| Kind | Detail |
+|---|---|
+| Worktree of the bootstrap pull request | `git worktree remove` of `2026-12-16-0944-ucommos-m0-foundation` and `git branch -D feature/m0-foundation`, after `gh pr view 120` answered `MERGED` (by `desmondc9` at 06:44:28Z, merge commit `0a2537256c4f084fd48bc32d489fec38c9ab97ff`) and `git status --porcelain` printed nothing there. `git worktree list` afterwards shows the main checkout and this worktree only |
+| Local import artifacts | the ignored `.ucomm-backlog/` of that worktree — the approved `plan.json`, the dry-run `report.md`, both journals, the verify report, the second plan and report, `apply.log` — copied to `.ucomm-backlog/m0-issues-2026-12-16/` in the main checkout `~/Repos/desmondc9-u-comm-os` before the removal (ignored there too). 10 files, equal `sha256sum` for each. On the copy, `jq -cjS . plan.json \| sha256sum` gives `ed4fb77883edbc0474e1423297ba34312346cf5203f16daf0c66f4ccd08de7c1`, the hash approved at Checkpoint B |
+| Evidence comment on #49 | edited (`issues/comments/7760706614`). Its two document links pointed at `blob/feature/m0-foundation/…` and returned 404 once the branch was deleted; they point at `blob/0a253725…/plans/…` now (both 200), and the comment ends with a dated note that says so. No other evidence comment links to the deleted branch |
+| Not done | everything that waits for the owner, as in §17 |
